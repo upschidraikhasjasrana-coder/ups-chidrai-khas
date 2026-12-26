@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UPS Chidrai Khas | Student Portal 2026-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+  .fancy-btn { transition: all 0.18s ease; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
+  .fancy-btn:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18); }
+  .fancy-btn:active { transform: translateY(0px); }
+  .sig-img { mix-blend-mode: multiply; filter: contrast(1.4) brightness(1.08); }
+  .card-hover { transition: all 0.18s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1); }
+
+  /* A4 Bulk ID Card Print Styles */
+  .id-card-box {
+    width: 90mm;
+    height: 60mm;
+    border: 1.5px solid #1e3a8a;
+    border-radius: 6px;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .a4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 90mm);
+    gap: 6mm 8mm;
+    justify-content: center;
+    padding: 4mm;
+  }
+  .photo-click-zone:hover .photo-overlay { opacity: 1; }
+  .photo-overlay { opacity: 0; transition: opacity 0.15s ease; }
+
+  @media print {
+    body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .no-print { display: none !important; }
+    #printArea { display: block !important; position: static !important; width: 100% !important; background: #fff !important; }
+    .id-card-box { box-shadow: none !important; border: 1.5px dashed #334155 !important; }
+    .a4-grid { gap: 5mm 6mm; padding: 2mm; }
+    @page { size: A4 portrait; margin: 8mm; }
+  }
+
+  @keyframes bdayFlash {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55); transform: scale(1); }
+    50% { box-shadow: 0 0 14px 3px rgba(245, 158, 11, 0.65); transform: scale(1.012); }
+  }
+  .bday-flash {
+    animation: bdayFlash 1.6s ease-in-out infinite;
+  }
+  @keyframes bdayTextBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .bday-blink {
+    animation: bdayTextBlink 1.2s ease-in-out infinite;
+  }
+
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-5 right-5 z-[120] hidden bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 no-print">
+  <span>✅</span><span id="toastMsg">Done!</span>
+</div>
+
+<!-- Shared Top Navigation Bar -->
+<nav class="bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md no-print sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 h-11 overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap text-xs font-bold">
+      <a href="index.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🏠 Home</a>
+      <a href="students.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow">🎓 Students</a>
+      <a href="mdm.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🍛 MDM</a>
+      <a href="reports.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">📁 Reports</a>
+      <a href="grants.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">💰 Grants</a>
+      <a href="events.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🎉 Events</a>
+    </div>
+    <span class="hidden md:inline text-[11px] font-semibold text-amber-300 whitespace-nowrap">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<!-- Header with BIG School Logo + Nipun Bharat Logo -->
+<header class="bg-gradient-to-r from-indigo-950 via-blue-900 to-purple-900 text-white shadow-lg no-print sticky top-11 z-30">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- School Logo (Enlarged) + Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-lg flex-shrink-0 overflow-hidden flex items-center justify-center ring-2 ring-amber-300" id="headerLogoWrap">
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+          <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="100" cy="100" r="66" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <path id="topArc" d="M 26,100 A 74,74 0 0,1 174,100" fill="none"/>
+          <path id="botArc" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+          <path id="innerArc" d="M 46,102 A 54,54 0 0,0 154,102" fill="none"/>
+          <text font-size="16" font-weight="800" fill="#0f172a" letter-spacing="1"><textPath href="#topArc" startOffset="50%" text-anchor="middle">UPS CHIDRAI KHAS</textPath></text>
+          <text font-size="11.5" font-weight="700" fill="#0f172a"><textPath href="#botArc" startOffset="50%" text-anchor="middle">COME TO LEARN, GO TO SERVE</textPath></text>
+          <text font-size="9.5" font-weight="800" fill="#0f172a"><textPath href="#innerArc" startOffset="50%" text-anchor="middle">UDISE - 09160805402</textPath></text>
+          <polygon points="18,95 21,102 28,102 22,106 24,113 18,109 12,113 14,106 8,102 15,102" fill="#1d4ed8"/>
+          <polygon points="182,95 185,102 192,102 186,106 188,113 182,109 176,113 178,106 172,102 179,102" fill="#1d4ed8"/>
+          <circle cx="100" cy="96" r="22" fill="none" stroke="#f59e0b" stroke-width="5"/>
+          <line x1="100" y1="62" x2="100" y2="70" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="74" y1="74" x2="80" y2="80" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="126" y1="74" x2="120" y2="80" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="100,72 108,88 92,88" fill="#1e3a8a"/>
+          <rect x="93" y="88" width="14" height="16" fill="#f59e0b"/>
+          <rect x="93" y="104" width="14" height="5" fill="#1e3a8a"/>
+          <path d="M62,112 Q82,106 100,118 Q118,106 138,112 L134,126 Q116,120 100,130 Q84,120 66,126 Z" fill="#1d4ed8"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight">UPS CHIDRAI KHAS</h1>
+          <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">बेसिक शिक्षा विभाग, उ.प्र.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] sm:text-xs text-blue-100 font-medium mt-0.5">
+          <span>UDISE: <strong class="text-amber-300">09160895402</strong></span>
+          <span>Session: <strong class="text-emerald-300">2026-27</strong></span>
+          <span>Principal: <strong class="text-pink-200">Brajbala</strong></span>
+          <span class="hidden md:inline text-blue-200">Block- Jasrana, Firozabad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Nipun Bharat Emblem + Action Buttons -->
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Nipun Bharat SVG Badge -->
+      <div class="hidden sm:flex items-center gap-1.5 bg-white/95 text-slate-900 rounded-xl px-2.5 py-1 shadow-md border border-amber-300" title="निपुण भारत मिशन">
+        <svg viewBox="0 0 60 60" class="w-9 h-9">
+          <circle cx="30" cy="30" r="28" fill="#fff" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M10,30 A20,20 0 0,1 50,30" fill="#ff9933"/>
+          <path d="M10,30 A20,20 0 0,0 50,30" fill="#138808"/>
+          <circle cx="30" cy="30" r="10" fill="#ffffff"/>
+          <path d="M22,32 Q30,26 38,32 L36,38 Q30,34 24,38 Z" fill="#1e3a8a"/>
+          <circle cx="30" cy="24" r="3.5" fill="#f59e0b"/>
+        </svg>
+        <div class="leading-tight pr-0.5">
+          <div class="text-[11px] font-extrabold text-orange-600">निपुण भारत</div>
+          <div class="text-[8px] font-bold text-green-700">समग्र शिक्षा, उ.प्र.</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="openBulkIDModal()" class="fancy-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">🪪 A4 ID Cards</button>
+        <button onclick="openSummaryModal()" class="fancy-btn bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">📊 Summary</button>
+        <button onclick="exportFullExcel()" class="fancy-btn bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg" title="Export Complete Updated Excel">📥 Excel</button>
+        <button onclick="openBirthdayModal()" id="bdayHeaderBtn" class="fancy-btn bg-gradient-to-r from-pink-500 to-amber-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg" title="Today & This Month Birthdays">🎂 Birthdays <span id="bdayHeaderCount" class="ml-1 bg-white text-pink-700 px-1.5 py-0.2 rounded-full text-[10px]">0</span></button>
+        <button onclick="openNoticeModal()" class="fancy-btn bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg" title="Bulk WhatsApp Notice Sender">📢 Notice</button>
+        <button onclick="exportAllVCF()" class="fancy-btn bg-gradient-to-r from-teal-400 to-cyan-500 text-slate-950 font-bold text-xs px-2.5 py-1.5 rounded-lg" title="Save All Parent Contacts (.vcf)">📇 .vcf</button>
+        <button onclick="openBackupModal()" class="fancy-btn bg-gradient-to-r from-lime-400 to-green-500 text-slate-950 font-bold text-xs px-2.5 py-1.5 rounded-lg" title="Backup & Restore Full Data + Photos">💾 Backup</button>
+        <button onclick="openBrandingModal()" class="fancy-btn bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg">🖼️ Logo/Sign</button>
+        <button onclick="openAddStudentModal()" class="fancy-btn bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg">➕ Add</button>
+        <button onclick="openPinModal()" id="pinBtn" class="fancy-btn bg-slate-800 border border-slate-600 text-amber-300 font-bold text-xs px-2.5 py-1.5 rounded-lg">🔒 PIN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Compact Workspace -->
+<main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 flex-1 no-print">
+
+  <!-- Compact Birthday Alert Banner (Today & This Month) -->
+  <div id="bdayHomeBanner" onclick="openBirthdayModal()" class="cursor-pointer mb-2.5 bg-gradient-to-r from-pink-100 via-amber-50 to-rose-100 border-2 border-pink-400 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm hover:shadow transition">
+    <div class="flex items-center gap-2 text-xs">
+      <span class="text-lg">🎂</span>
+      <div>
+        <strong class="text-pink-800">जन्मदिन अलर्ट (Birthday Alerts):</strong>
+        <span id="bdayBannerText" class="text-slate-700 font-medium ml-1">लोड हो रहा है...</span>
+      </div>
+    </div>
+    <span class="text-[11px] font-bold bg-pink-600 text-white px-2.5 py-1 rounded-full">View & Wish →</span>
+  </div>
+
+  <!-- Ultra-Compact Stats Strip -->
+  <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 mb-3">
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-indigo-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Total</div><div id="statTotal" class="text-base font-extrabold text-indigo-700 leading-tight">64</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-blue-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Boys</div><div id="statBoys" class="text-base font-extrabold text-blue-600 leading-tight">33</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-pink-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Girls</div><div id="statGirls" class="text-base font-extrabold text-pink-600 leading-tight">31</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-amber-100"><div class="text-[10px] font-bold text-slate-500 uppercase">CWSN</div><div id="statCwsn" class="text-base font-extrabold text-amber-600 leading-tight">2</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-emerald-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Cls 6</div><div id="statC6" class="text-base font-extrabold text-emerald-700 leading-tight">21</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-cyan-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Cls 7</div><div id="statC7" class="text-base font-extrabold text-cyan-700 leading-tight">23</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-purple-100"><div class="text-[10px] font-bold text-slate-500 uppercase">Cls 8</div><div id="statC8" class="text-base font-extrabold text-purple-700 leading-tight">20</div></div>
+    <div class="bg-white rounded-lg p-1.5 text-center shadow-sm border border-slate-200"><div class="text-[10px] font-bold text-slate-500 uppercase">Photos</div><div id="statPhotos" class="text-base font-extrabold text-teal-600 leading-tight">0</div></div>
+  </div>
+
+  <!-- Search & Colorful Filter Bar -->
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2.5 mb-3">
+    <div class="flex flex-col md:flex-row gap-2 items-stretch md:items-center">
+      <div class="relative flex-1 min-w-[200px]">
+        <input id="searchInput" type="text" placeholder="Search Name, SR No, Father, Mother, PEN, APAAR, Mobile..."
+          class="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 font-medium" />
+        <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+        <button id="clearSearch" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm font-bold">✕</button>
+      </div>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button onclick="setView('grid')" id="btnGrid" class="fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-indigo-600 text-white">🗂️ Cards</button>
+        <button onclick="setView('table')" id="btnTable" class="fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-slate-200 text-slate-800">📋 Table</button>
+        <button onclick="resetFilters()" class="fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-rose-500 text-white">↻ Reset</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
+      <span class="text-[11px] font-bold text-slate-500 uppercase mr-0.5">Class:</span>
+      <button onclick="setFilter('cls','ALL')" data-filter="cls:ALL" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white">All</button>
+      <button onclick="setFilter('cls','Class 6')" data-filter="cls:Class 6" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Class 6</button>
+      <button onclick="setFilter('cls','Class 7')" data-filter="cls:Class 7" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800">Class 7</button>
+      <button onclick="setFilter('cls','Class 8')" data-filter="cls:Class 8" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800">Class 8</button>
+      <span class="text-slate-300 mx-1">|</span>
+      <span class="text-[11px] font-bold text-slate-500 uppercase mr-0.5">Caste:</span>
+      <button onclick="setFilter('caste','ALL')" data-filter="caste:ALL" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white">All</button>
+      <button onclick="setFilter('caste','4-OBC')" data-filter="caste:4-OBC" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">OBC</button>
+      <button onclick="setFilter('caste','2-SC')" data-filter="caste:2-SC" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">SC</button>
+      <button onclick="setFilter('caste','1-GENERAL')" data-filter="caste:1-GENERAL" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">General</button>
+      <span class="text-slate-300 mx-1">|</span>
+      <button onclick="setFilter('gender','Female')" data-filter="gender:Female" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-800">👧 Girls</button>
+      <button onclick="setFilter('gender','Male')" data-filter="gender:Male" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">👦 Boys</button>
+      <button onclick="setFilter('cwsn','Yes')" data-filter="cwsn:Yes" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-orange-100 text-orange-800">♿ CWSN</button>
+      <button onclick="setFilter('wa','Yes')" data-filter="wa:Yes" class="filter-chip fancy-btn text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-800">🟢 WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="gridView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+
+  <div id="tableView" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-slate-800 text-white uppercase tracking-wide text-[11px]">
+          <th class="p-2.5">SR</th><th class="p-2.5">Roll</th><th class="p-2.5">Student Name</th>
+          <th class="p-2.5">Class</th><th class="p-2.5">Caste</th><th class="p-2.5">DOB / Age</th>
+          <th class="p-2.5">Father's Name</th><th class="p-2.5">Mobile</th><th class="p-2.5 text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+    </table>
+  </div>
+
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-xl border border-slate-200">
+    <div class="text-4xl mb-2">🔍</div>
+    <p class="text-slate-600 font-semibold text-sm">Koi student nahi mila.</p>
+  </div>
+</main>
+
+<footer class="text-center text-xs text-slate-600 py-3 border-t border-slate-200 bg-white no-print">
+  <strong>UPS Chidrai Khas</strong> (UDISE: 09160895402) • <strong>निपुण भारत मिशन, उत्तर प्रदेश</strong> • Principal: <strong>Brajbala</strong> • Designed By- <strong>Mukesh Kumar</strong> • Live Age: <span id="todayDateLbl"></span>
+</footer>
+
+<!-- Hidden Photo File Input (Camera + Gallery) -->
+<input type="file" id="studentPhotoInput" accept="image/*" class="hidden" onchange="onStudentPhotoSelected(event)" />
+
+<!-- Student Detail Popup Modal -->
+<div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200">
+    <div class="bg-gradient-to-r from-indigo-800 to-blue-700 text-white p-4 rounded-t-2xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Clickable Avatar / Photo with Camera & Gallery trigger -->
+        <div class="relative w-14 h-16 rounded-lg overflow-hidden bg-white/20 border-2 border-white/80 flex-shrink-0 cursor-pointer photo-click-zone" onclick="triggerPhotoUpload(selectedStudent.srNo)" title="Click to add/change photo">
+          <div id="mPhotoWrap" class="w-full h-full flex items-center justify-center font-extrabold text-xl"></div>
+          <div class="photo-overlay absolute inset-0 bg-black/50 flex items-center justify-center text-[10px] font-bold text-white text-center leading-tight">📷<br>Photo</div>
+        </div>
+        <div class="min-w-0">
+          <h2 id="mName" class="text-lg font-extrabold truncate"></h2>
+          <p id="mSub" class="text-xs text-blue-100 font-medium"></p>
+          <div class="flex gap-1.5 mt-1">
+            <button onclick="triggerPhotoUpload(selectedStudent.srNo, true)" class="text-[10px] bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded">📸 Camera</button>
+            <button onclick="triggerPhotoUpload(selectedStudent.srNo, false)" class="text-[10px] bg-white text-indigo-900 font-bold px-2 py-0.5 rounded">🖼️ Gallery</button>
+            <button onclick="removeStudentPhoto(selectedStudent.srNo)" class="text-[10px] bg-rose-500 text-white font-bold px-2 py-0.5 rounded">✕</button>
+          </div>
+        </div>
+      </div>
+      <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold flex-shrink-0">✕</button>
+    </div>
+    <div class="p-4">
+      <div id="mFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      <div id="mSiblings" class="mt-3 hidden bg-indigo-50 border border-indigo-200 rounded-xl p-3"></div>
+      <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100">
+        <button onclick="copyAllDetails()" class="fancy-btn bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📋 Copy Complete</button>
+        <a id="mWhatsapp" target="_blank" class="fancy-btn bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">💬 WhatsApp</a>
+        <button id="mWaToggleBtn" onclick="toggleStudentWA(selectedStudent.srNo)" class="fancy-btn bg-green-100 text-green-900 border border-green-300 text-xs font-bold px-3 py-2 rounded-lg">WhatsApp: -</button>
+        <a id="mCall" class="fancy-btn bg-sky-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📞 Call Parent</a>
+        <button onclick="printSingleIDCard()" class="fancy-btn bg-amber-500 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg">🪪 Print ID Card</button>
+        <button onclick="editCurrentStudent()" class="fancy-btn bg-violet-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">✏️ Edit</button>
+        <button onclick="deleteCurrentStudent()" class="fancy-btn bg-rose-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk A4 ID Card Generator Modal -->
+<div id="bulkIDModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden">
+    <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold">🪪 Bulk Student ID Cards (A4 Print Format)</h2>
+        <p class="text-xs font-semibold opacity-90">Tip: Kisi bhi ID card ke Photo Box par click karke Camera/Gallery se photo lagayein!</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="bulkClassSelect" onchange="renderBulkIDPreview()" class="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+          <option value="ALL">All Students</option>
+          <option value="Class 6">Class 6 Only</option>
+          <option value="Class 7">Class 7 Only</option>
+          <option value="Class 8">Class 8 Only</option>
+          <option value="FILTERED">Currently Filtered</option>
+        </select>
+        <button onclick="printBulkIDCards()" class="fancy-btn bg-slate-900 text-white text-xs font-bold px-4 py-1.5 rounded-lg">🖨️ Print A4 Now</button>
+        <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-black/15 hover:bg-black/25 flex items-center justify-center font-bold">✕</button>
+      </div>
+    </div>
+    <div class="p-4 overflow-y-auto bg-slate-200 flex-1">
+      <div id="bulkPreviewContainer" class="a4-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Backup & Restore Modal -->
+<div id="backupModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-base font-extrabold text-slate-800">💾 Backup & Restore Data</h2>
+      <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+    </div>
+    <div class="space-y-3 text-xs">
+      <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+        <div class="font-bold text-emerald-900 mb-1">1. Full JSON Backup (Data + Student Photos + Logo/Sign)</div>
+        <button onclick="downloadFullBackup()" class="fancy-btn bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-lg w-full">⬇️ Download Backup (.json)</button>
+      </div>
+      <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+        <div class="font-bold text-blue-900 mb-1">2. Restore Backup (.json file)</div>
+        <input type="file" accept=".json" onchange="restoreFullBackup(event)" class="w-full" />
+      </div>
+      <div class="p-3 bg-cyan-50 border border-cyan-200 rounded-xl">
+        <div class="font-bold text-cyan-900 mb-1">3. Complete Updated Excel (.xlsx)</div>
+        <button onclick="exportFullExcel()" class="fancy-btn bg-cyan-600 text-white font-bold px-3.5 py-2 rounded-lg w-full">📊 Download Full Excel (All 64+ Records)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Branding Modal -->
+<div id="brandingModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-base font-extrabold text-slate-800">🖼️ School Logo & Principal Sign</h2>
+      <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+    </div>
+    <div class="space-y-3">
+      <div class="p-3 bg-slate-50 rounded-xl border"><label class="block text-xs font-bold mb-1">School Logo</label><input type="file" accept="image/*" onchange="handleAssetUpload(event, 'ups_logo_data')" class="text-xs w-full" /></div>
+      <div class="p-3 bg-slate-50 rounded-xl border"><label class="block text-xs font-bold mb-1">Principal Signature</label><input type="file" accept="image/*" onchange="handleAssetUpload(event, 'ups_sig_data')" class="text-xs w-full" /></div>
+      <div class="flex justify-end gap-2"><button onclick="clearCustomAssets()" class="fancy-btn bg-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg">Reset Default</button><button onclick="closeAllModals()" class="fancy-btn bg-indigo-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg">Done</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Report Modal -->
+<div id="summaryModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-5 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-3 pb-2 border-b">
+      <div><h2 class="text-lg font-extrabold text-indigo-900">📊 Class & Caste-wise Summary (2026-27)</h2><p class="text-xs text-slate-500">UPS Chidrai Khas • UDISE: 09160895402</p></div>
+      <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+    </div>
+    <div id="summaryTableWrap"></div>
+  </div>
+</div>
+
+<!-- Add / Edit Student Modal -->
+<div id="formModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-5 max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-3 pb-2 border-b">
+      <h2 id="formTitle" class="text-base font-extrabold text-indigo-900">➕ Add New Student</h2>
+      <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+    </div>
+    <form id="studentForm" onsubmit="saveStudent(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      <input type="hidden" id="editIndex" value="-1" />
+      <div><label class="font-bold text-slate-600">Student Name*</label><input required id="fName" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">SR / Admission No*</label><input required id="fSrNo" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Roll No</label><input id="fRollNo" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Class*</label><select id="fCls" class="w-full mt-1 p-2 border rounded-lg"><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div>
+      <div><label class="font-bold text-slate-600">Gender*</label><select id="fGender" class="w-full mt-1 p-2 border rounded-lg"><option>Female</option><option>Male</option></select></div>
+      <div><label class="font-bold text-slate-600">Social Category*</label><select id="fCaste" class="w-full mt-1 p-2 border rounded-lg"><option>4-OBC</option><option>2-SC</option><option>1-GENERAL</option><option>3-ST</option></select></div>
+      <div><label class="font-bold text-slate-600">DOB (DD/MM/YYYY)</label><input id="fDob" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Date of Admission</label><input id="fDoa" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Father's Name</label><input id="fFather" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Mother's Name</label><input id="fMother" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">Mobile No</label><input id="fMobile" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">CWSN</label><select id="fCwsn" class="w-full mt-1 p-2 border rounded-lg"><option>No</option><option>Yes</option></select></div>
+      <div><label class="font-bold text-slate-600">Student Unique No</label><input id="fUniqueNo" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div><label class="font-bold text-slate-600">PEN</label><input id="fPen" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div class="sm:col-span-2"><label class="font-bold text-slate-600">APAAR ID</label><input id="fApaar" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div class="sm:col-span-2"><label class="font-bold text-slate-600">Student Address</label><input id="fAddress" class="w-full mt-1 p-2 border rounded-lg" /></div>
+      <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAllModals()" class="fancy-btn bg-slate-200 px-4 py-2 rounded-lg font-bold">Cancel</button>
+        <button type="submit" class="fancy-btn bg-indigo-600 text-white px-5 py-2 rounded-lg font-bold">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin PIN Modal -->
+<div id="pinModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-5 text-center">
+    <h2 class="text-base font-extrabold mb-1">🔒 Admin PIN</h2>
+    <p class="text-xs text-slate-500 mb-3">Default PIN: <strong>1234</strong></p>
+    <input id="pinInput" type="password" maxlength="8" placeholder="Enter PIN" class="w-full text-center tracking-widest text-lg font-bold p-2 border rounded-lg mb-3" />
+    <div class="flex gap-2 justify-center">
+      <button onclick="closeAllModals()" class="fancy-btn bg-slate-200 px-4 py-2 rounded-lg text-xs font-bold">Cancel</button>
+      <button onclick="verifyPin()" class="fancy-btn bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-bold">Unlock</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- WhatsApp Notice Sender Modal -->
+<div id="noticeModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+    <div class="bg-gradient-to-r from-green-600 to-emerald-700 text-white p-4 flex items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold">📢 WhatsApp Notice Sender (Queue Mode)</h2>
+        <p class="text-[11px] text-green-100">सूचना लिखें और एक-एक करके या केवल WhatsApp (Yes) अभिभावकों को भेजें</p>
+      </div>
+      <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold">✕</button>
+    </div>
+    <div class="p-4 overflow-y-auto flex-1 space-y-3">
+      <div class="flex flex-wrap gap-2 items-center text-xs">
+        <label class="font-bold text-slate-700">किसको भेजें:</label>
+        <select id="noticeTargetSelect" onchange="updateNoticeQueue()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold bg-slate-50">
+          <option value="WA_YES">केवल WhatsApp = Yes वाले</option>
+          <option value="ALL">सभी अभिभावक (All)</option>
+          <option value="Class 6">केवल Class 6</option>
+          <option value="Class 7">केवल Class 7</option>
+          <option value="Class 8">केवल Class 8</option>
+          <option value="FILTERED">वर्तमान Filter के अनुसार</option>
+        </select>
+        <span id="noticeCountBadge" class="bg-green-100 text-green-800 font-extrabold px-2.5 py-1 rounded-full">0 अभिभावक</span>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">सूचना / मैसेज (Hindi या English में):</label>
+        <textarea id="noticeText" rows="4" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 bg-slate-50"
+          placeholder="उदाहरण: अभिभावकों को सूचित किया जाता है कि कल विद्यालय प्रातः 9:00 बजे से खुलेगा। सभी बच्चे यूनिफॉर्म में समय से उपस्थित हों। — प्रधानाध्यापिका (UPS Chidrai Khas)"></textarea>
+        <p class="text-[10px] text-slate-500 mt-1">Tip: यदि आप मैसेज में <strong>{name}</strong> लिखेंगे तो हर बच्चे का नाम अपने आप जुड़ जाएगा।</p>
+      </div>
+      <div id="noticeQueueBox" class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold text-slate-800">Queue Progress: <span id="noticeProgressLbl">0 / 0</span></div>
+          <div class="flex gap-1.5">
+            <button onclick="noticeStep(-1)" class="fancy-btn bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg">← Prev</button>
+            <button onclick="noticeStep(1)" class="fancy-btn bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg">Next →</button>
+          </div>
+        </div>
+        <div id="noticeCurrentCard" class="bg-white border border-green-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button onclick="exportAllVCF()" class="fancy-btn bg-teal-500 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg">📇 सभी नंबर फोन में सेव करें (.vcf)</button>
+        <button onclick="closeAllModals()" class="fancy-btn bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2 rounded-lg ml-auto">बंद करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Birthday Alerts & Wishes Modal -->
+<div id="birthdayModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+    <div class="bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white p-4 flex items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold">🎂 जन्मदिन सूची व शुभकामना संदेश</h2>
+        <p class="text-[11px] text-pink-50">आज और इस महीने के जन्मदिन — एक क्लिक में WhatsApp पर बधाई भेजें</p>
+      </div>
+      <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold">✕</button>
+    </div>
+    <div class="p-4 overflow-y-auto flex-1 space-y-4">
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wide text-pink-700 mb-2">🎉 आज के जन्मदिन (Today's Birthdays)</h3>
+        <div id="bdayTodayList" class="space-y-2"></div>
+      </div>
+      <div class="pt-2 border-t border-slate-100">
+        <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-700 mb-2">📅 इस महीने के जन्मदिन (This Month)</h3>
+        <div id="bdayMonthList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea" class="hidden"></div>
+
+<script>
+const DEFAULT_STUDENTS = [{"sno": 1, "rollNo": "1", "srNo": "328", "doa": "06/08/2021", "name": "Kumari Deeksha", "gender": "Female", "cls": "Class 6", "dob": "06/02/2015", "caste": "4-OBC", "cwsn": "No", "father": "Shyampal", "mother": "Mamta Devi", "uniqueNo": "235988758", "pen": "21559127529", "apaar": "476735968982", "mobile": "6354434834", "address": "chidrai Khas"}, {"sno": 2, "rollNo": "2", "srNo": "329", "doa": "09/08/2021", "name": "Lalita", "gender": "Female", "cls": "Class 6", "dob": "04/06/2012", "caste": "4-OBC", "cwsn": "No", "father": "Jaydan singh", "mother": "Pravesh kumari", "uniqueNo": "243096824", "pen": "21664404158", "apaar": "518225440684", "mobile": "7599125261", "address": "chidrai khas"}, {"sno": 3, "rollNo": "3", "srNo": "330", "doa": "05/07/2021", "name": "Roshani", "gender": "Female", "cls": "Class 6", "dob": "03/08/2013", "caste": "4-OBC", "cwsn": "No", "father": "Jaydan singh", "mother": "Pravesh kumari", "uniqueNo": "180515198", "pen": "21501714638", "apaar": "320644354669", "mobile": "7599125261", "address": "chidrai Khas"}, {"sno": 4, "rollNo": "4", "srNo": "332", "doa": "09/08/2021", "name": "vandana", "gender": "Female", "cls": "Class 6", "dob": "15/08/2015", "caste": "2-SC", "cwsn": "No", "father": "Dharmesh kumar", "mother": "Sangita Devi", "uniqueNo": "243036456", "pen": "21000440794", "apaar": "466021173752", "mobile": "7505744578", "address": "chidrai Khas"}, {"sno": 5, "rollNo": "5", "srNo": "336", "doa": "08/07/2024", "name": "Nikki", "gender": "Female", "cls": "Class 6", "dob": "08/05/2014", "caste": "4-OBC", "cwsn": "No", "father": "Mahipal", "mother": "Kamala devi", "uniqueNo": "42409955", "pen": "21299282246", "apaar": "792966062046", "mobile": "9193981260", "address": "Nagla samanti jamalipur"}, {"sno": 6, "rollNo": "6", "srNo": "340", "doa": "02/08/2021", "name": "Tanu", "gender": "Female", "cls": "Class 6", "dob": "14/04/2015", "caste": "4-OBC", "cwsn": "No", "father": "Dharmendra singh", "mother": "Sudha", "uniqueNo": "310849823", "pen": "21504024516", "apaar": "394690294240", "mobile": "7300729495", "address": ""}, {"sno": 7, "rollNo": "7", "srNo": "341", "doa": "01/04/2021", "name": "Vaishnavi", "gender": "Female", "cls": "Class 6", "dob": "24/08/2017", "caste": "4-OBC", "cwsn": "No", "father": "Manoj Kumar", "mother": "Preeti", "uniqueNo": "255039277", "pen": "21015755994", "apaar": "923022017339", "mobile": "7895737795", "address": ""}, {"sno": 8, "rollNo": "8", "srNo": "344", "doa": "08/04/2021", "name": "Beshanvi", "gender": "Female", "cls": "Class 6", "dob": "21/12/2015", "caste": "4-OBC", "cwsn": "No", "father": "ARVIND KUMAR", "mother": "MAMTA DEVI", "uniqueNo": "229549519", "pen": "21215221837", "apaar": "629478078116", "mobile": "9634706009", "address": "VILLAGE- N. PIPAL, POST- KUTAKPUR JASRANA FIROZABAD"}, {"sno": 9, "rollNo": "9", "srNo": "345", "doa": "08/04/2021", "name": "Radhika Kumari", "gender": "Female", "cls": "Class 6", "dob": "03/02/2014", "caste": "1-GENERAL", "cwsn": "No", "father": "DHRUV", "mother": "SANDHYA DEVI", "uniqueNo": "428314501", "pen": "21566903517", "apaar": "822303288516", "mobile": "8006262570", "address": "VILLAGE- GHAGHAU KALAN, POST- DARAPUR MILAVALI , JASRANA FIROZABAD"}, {"sno": 10, "rollNo": "10", "srNo": "346", "doa": "01/04/2024", "name": "Kumari Manavi", "gender": "Female", "cls": "Class 6", "dob": "21/06/2015", "caste": "4-OBC", "cwsn": "No", "father": "Pramod Kumar", "mother": "Rushi", "uniqueNo": "45927746", "pen": "21096252763", "apaar": "536735935966", "mobile": "9759905004", "address": "Village- Chidrai Khas, Jasrana"}, {"sno": 11, "rollNo": "11", "srNo": "331", "doa": "05/07/2021", "name": "Vishal", "gender": "Male", "cls": "Class 6", "dob": "01/08/2012", "caste": "4-OBC", "cwsn": "Yes", "father": "Sanjeev kumar", "mother": "Uma Devi", "uniqueNo": "293031303", "pen": "21016878233", "apaar": "182582011892", "mobile": "9690212306", "address": "chidrai Khas"}, {"sno": 12, "rollNo": "12", "srNo": "333", "doa": "04/09/2021", "name": "Aaditya Kumar", "gender": "Male", "cls": "Class 6", "dob": "05/07/2015", "caste": "4-OBC", "cwsn": "No", "father": "Chandrabhan", "mother": "Poonam", "uniqueNo": "182665436", "pen": "21016494429", "apaar": "124100848592", "mobile": "9012474750", "address": "chidrai Khas"}, {"sno": 13, "rollNo": "13", "srNo": "334", "doa": "02/07/2021", "name": "Anand Kumar", "gender": "Male", "cls": "Class 6", "dob": "18/01/2015", "caste": "2-SC", "cwsn": "No", "father": "Shyam Singh", "mother": "Ranjana Devi", "uniqueNo": "153748017", "pen": "21547571386", "apaar": "873708976240", "mobile": "7830348592", "address": "chidrai Khas"}, {"sno": 14, "rollNo": "14", "srNo": "335", "doa": "02/09/2021", "name": "Akash", "gender": "Male", "cls": "Class 6", "dob": "14/04/2015", "caste": "4-OBC", "cwsn": "No", "father": "Rambhadur", "mother": "Shashi prabha", "uniqueNo": "174694968", "pen": "21644053661", "apaar": "825854697093", "mobile": "8954219075", "address": ""}, {"sno": 15, "rollNo": "15", "srNo": "337", "doa": "01/04/2024", "name": "Anshu", "gender": "Male", "cls": "Class 6", "dob": "14/05/2013", "caste": "4-OBC", "cwsn": "No", "father": "Sher Singh", "mother": "Seema", "uniqueNo": "45927830", "pen": "21606180524", "apaar": "502824520797", "mobile": "6927270372", "address": "Village- Chidrai Khas, Jasrana"}, {"sno": 16, "rollNo": "16", "srNo": "338", "doa": "02/07/2021", "name": "Dev", "gender": "Male", "cls": "Class 6", "dob": "01/01/2015", "caste": "4-OBC", "cwsn": "No", "father": "Jitendra singh", "mother": "Bavita Devi", "uniqueNo": "189563173", "pen": "21376924812", "apaar": "376192863636", "mobile": "7011702790", "address": "chidrai Khas"}, {"sno": 17, "rollNo": "17", "srNo": "339", "doa": "01/07/2021", "name": "Prashant Kumar", "gender": "Male", "cls": "Class 6", "dob": "12/07/2015", "caste": "4-OBC", "cwsn": "No", "father": "Sonbeer", "mother": "Vineeta devi", "uniqueNo": "108654628", "pen": "21434976259", "apaar": "426221116318", "mobile": "7880561285", "address": ""}, {"sno": 18, "rollNo": "18", "srNo": "342", "doa": "07/07/2021", "name": "Atul Kumar", "gender": "Male", "cls": "Class 6", "dob": "01/08/2015", "caste": "2-SC", "cwsn": "No", "father": "Subhash Chandra", "mother": "Chandravati Devi", "uniqueNo": "295316009", "pen": "21600153612", "apaar": "710702557985", "mobile": "8958403585", "address": "chidrai Khas"}, {"sno": 19, "rollNo": "19", "srNo": "343", "doa": "09/07/2021", "name": "Prashant", "gender": "Male", "cls": "Class 6", "dob": "04/01/2015", "caste": "4-OBC", "cwsn": "No", "father": "Shunil Kumar", "mother": "Anuradha", "uniqueNo": "193714357", "pen": "21136574375", "apaar": "342117747308", "mobile": "7417075641", "address": "chidrai Khas"}, {"sno": 20, "rollNo": "20", "srNo": "348", "doa": "13/08/2021", "name": "Aman", "gender": "Male", "cls": "Class 6", "dob": "26/02/2014", "caste": "4-OBC", "cwsn": "No", "father": "Kshetra Pal", "mother": "Gayatri", "uniqueNo": "362418569", "pen": "21145283279", "apaar": "329704179289", "mobile": "8006262716", "address": "chidrai Khas"}, {"sno": 21, "rollNo": "21", "srNo": "349", "doa": "08/09/2026", "name": "HarshBabu", "gender": "Male", "cls": "Class 6", "dob": "14/04/2014", "caste": "4-OBC", "cwsn": "No", "father": "Mahaveer Singh", "mother": "Munni Devi", "uniqueNo": "49937080", "pen": "23036670401", "apaar": "191022203004", "mobile": "9411267299", "address": "Village- Nagla Samanti, Post- Patti, Jasrana, Firozabad"}, {"sno": 22, "rollNo": "1", "srNo": "301", "doa": "01/04/2025", "name": "Alipta", "gender": "Female", "cls": "Class 7", "dob": "01/01/2015", "caste": "2-SC", "cwsn": "No", "father": "ASHOK KUMAR", "mother": "REENA DEVI", "uniqueNo": "241385726", "pen": "21201876599", "apaar": "867537419138", "mobile": "7017838623", "address": "chidrai Khas"}, {"sno": 23, "rollNo": "2", "srNo": "302", "doa": "01/04/2025", "name": "Radhika", "gender": "Female", "cls": "Class 7", "dob": "18/08/2014", "caste": "2-SC", "cwsn": "No", "father": "PADAMVIR", "mother": "REKHA DEVI", "uniqueNo": "244938182", "pen": "21497218868", "apaar": "132400906701", "mobile": "9568082611", "address": "chidrai Khas"}, {"sno": 24, "rollNo": "3", "srNo": "303", "doa": "02/04/2025", "name": "Saloni", "gender": "Female", "cls": "Class 7", "dob": "25/09/2014", "caste": "2-SC", "cwsn": "No", "father": "MANSINGH", "mother": "REENA DEVI", "uniqueNo": "304592349", "pen": "21304382398", "apaar": "504867094221", "mobile": "9536032520", "address": "chidrai Khas"}, {"sno": 25, "rollNo": "4", "srNo": "305", "doa": "07/04/2025", "name": "Nandanee", "gender": "Female", "cls": "Class 7", "dob": "02/03/2015", "caste": "4-OBC", "cwsn": "No", "father": "JITENDRA", "mother": "RADHA", "uniqueNo": "232125784", "pen": "21235523383", "apaar": "872634350241", "mobile": "8006238965", "address": "Nagla Pandey Jasrana firozabad"}, {"sno": 26, "rollNo": "5", "srNo": "306", "doa": "07/04/2025", "name": "Neelam", "gender": "Female", "cls": "Class 7", "dob": "22/11/2013", "caste": "4-OBC", "cwsn": "No", "father": "GAYA PRASAD", "mother": "PREMLATA", "uniqueNo": "303561201", "pen": "21233328319", "apaar": "833765436687", "mobile": "9627357512", "address": "chidrai Khas"}, {"sno": 27, "rollNo": "6", "srNo": "312", "doa": "21/04/2025", "name": "Jyoti", "gender": "Female", "cls": "Class 7", "dob": "01/01/2018", "caste": "4-OBC", "cwsn": "No", "father": "Virendra singh", "mother": "Shri devi", "uniqueNo": "101718088", "pen": "21367615501", "apaar": "835756844381", "mobile": "9759336129", "address": "vill nagla samanti post patti"}, {"sno": 28, "rollNo": "7", "srNo": "313", "doa": "24/04/2025", "name": "Rujabina", "gender": "Female", "cls": "Class 7", "dob": "02/06/2014", "caste": "4-OBC", "cwsn": "Yes", "father": "Akiluddin", "mother": "Afsana", "uniqueNo": "192809338", "pen": "21162779348", "apaar": "135987995646", "mobile": "7217570264", "address": "vill nagla samanti post patti"}, {"sno": 29, "rollNo": "8", "srNo": "315", "doa": "06/05/2025", "name": "Astha chauhan", "gender": "Female", "cls": "Class 7", "dob": "22/09/2013", "caste": "1-GENERAL", "cwsn": "No", "father": "PRADEEP CHAUHAN", "mother": "GIRJA DEVI", "uniqueNo": "177193220", "pen": "21091111817", "apaar": "104462336370", "mobile": "8006434788", "address": "Village Chidrai Khas, Post Patti, Jasrana"}, {"sno": 30, "rollNo": "9", "srNo": "316", "doa": "06/05/2025", "name": "Manvi", "gender": "Female", "cls": "Class 7", "dob": "02/07/2014", "caste": "4-OBC", "cwsn": "No", "father": "Nabal Singh", "mother": "Nanhi Devi", "uniqueNo": "45068168", "pen": "23301523872", "apaar": "240668839767", "mobile": "9837456565", "address": "Village Chidrai"}, {"sno": 31, "rollNo": "10", "srNo": "318", "doa": "08/05/2025", "name": "Kunti", "gender": "Female", "cls": "Class 7", "dob": "06/07/2013", "caste": "1-GENERAL", "cwsn": "No", "father": "SHRI DHAN SINGH", "mother": "SMT SARMILA DEVI", "uniqueNo": "324763264", "pen": "21726165335", "apaar": "327106705758", "mobile": "7617528378", "address": "VILLAGE- GHAGHAU KALAN , POST- DARAPUR MILAVALI , JASRANA , FIROZABAD"}, {"sno": 32, "rollNo": "11", "srNo": "319", "doa": "08/05/2025", "name": "Navya", "gender": "Female", "cls": "Class 7", "dob": "03/06/2013", "caste": "4-OBC", "cwsn": "No", "father": "Sukhvir", "mother": "Meera", "uniqueNo": "243849917", "pen": "21105439941", "apaar": "752730927814", "mobile": "7817838595", "address": "chidrai Khas"}, {"sno": 33, "rollNo": "12", "srNo": "320", "doa": "09/05/2025", "name": "Navya Kumari", "gender": "Female", "cls": "Class 7", "dob": "02/06/2017", "caste": "2-SC", "cwsn": "No", "father": "HUKUM SINGH", "mother": "SANTOSHI", "uniqueNo": "232067645", "pen": "21076750344", "apaar": "979773367956", "mobile": "9759176807", "address": "nagla Pandey Jasrana firozabad"}, {"sno": 34, "rollNo": "13", "srNo": "324", "doa": "08/07/2020", "name": "Kareena", "gender": "Female", "cls": "Class 7", "dob": "01/01/2015", "caste": "4-OBC", "cwsn": "No", "father": "KUSHALPAL", "mother": "PREETI", "uniqueNo": "282386816", "pen": "21746762239", "apaar": "256007540518", "mobile": "9528343063", "address": "chidrai Khas"}, {"sno": 35, "rollNo": "14", "srNo": "325", "doa": "05/04/2020", "name": "Reena", "gender": "Female", "cls": "Class 7", "dob": "01/02/2014", "caste": "4-OBC", "cwsn": "No", "father": "AJAY KUMAR", "mother": "MEERA", "uniqueNo": "290235890", "pen": "21645897153", "apaar": "860020226499", "mobile": "9627357512", "address": "chidrai Khas"}, {"sno": 36, "rollNo": "15", "srNo": "326", "doa": "09/07/2025", "name": "Lajo", "gender": "Female", "cls": "Class 7", "dob": "01/01/2015", "caste": "4-OBC", "cwsn": "No", "father": "Avadhesh", "mother": "Premlata", "uniqueNo": "45687132", "pen": "21013354837", "apaar": "577068425895", "mobile": "8859348914", "address": "Village- Nagla Pandey, Post- Darapur Milavali, Jasrana, Firozabad"}, {"sno": 37, "rollNo": "16", "srNo": "304", "doa": "03/04/2025", "name": "Manesh Kumar", "gender": "Male", "cls": "Class 7", "dob": "01/01/2013", "caste": "4-OBC", "cwsn": "No", "father": "Indal Singh", "mother": "Rekha", "uniqueNo": "145916529", "pen": "21501543553", "apaar": "631816973715", "mobile": "9634917963", "address": "Village NaglanPandey Post Darapur Milavali"}, {"sno": 38, "rollNo": "17", "srNo": "307", "doa": "11/04/2025", "name": "Virendra", "gender": "Male", "cls": "Class 7", "dob": "14/02/2014", "caste": "4-OBC", "cwsn": "No", "father": "MUKESH", "mother": "GUDDI", "uniqueNo": "352985522", "pen": "21506955226", "apaar": "717644467369", "mobile": "8006383794", "address": "chidrai Khas"}, {"sno": 39, "rollNo": "18", "srNo": "308", "doa": "11/04/2025", "name": "Ankul Kumar", "gender": "Male", "cls": "Class 7", "dob": "23/12/2012", "caste": "2-SC", "cwsn": "No", "father": "SHYAM SINGH", "mother": "RANJANA", "uniqueNo": "303139372", "pen": "21002384705", "apaar": "756651197916", "mobile": "7830348592", "address": "chidrai Khas"}, {"sno": 40, "rollNo": "19", "srNo": "310", "doa": "15/04/2025", "name": "Pravesh", "gender": "Male", "cls": "Class 7", "dob": "25/07/2018", "caste": "4-OBC", "cwsn": "No", "father": "PRAMVEER", "mother": "RAKHI DEVI", "uniqueNo": "231907703", "pen": "21067415177", "apaar": "888698368717", "mobile": "8475069763", "address": "Nagla Pandey Jasrana firozabad"}, {"sno": 41, "rollNo": "20", "srNo": "311", "doa": "15/04/2025", "name": "Mohan", "gender": "Male", "cls": "Class 7", "dob": "15/08/2018", "caste": "4-OBC", "cwsn": "No", "father": "INDAL SINGH", "mother": "REKHA DEVI", "uniqueNo": "231976489", "pen": "21175559403", "apaar": "463334662784", "mobile": "9634917963", "address": ""}, {"sno": 42, "rollNo": "21", "srNo": "314", "doa": "24/04/2025", "name": "Faheem", "gender": "Male", "cls": "Class 7", "dob": "14/04/2015", "caste": "4-OBC", "cwsn": "No", "father": "ILAYAS", "mother": "JARINA VEGAM", "uniqueNo": "187796886", "pen": "21607563410", "apaar": "174932950155", "mobile": "9627737030", "address": ""}, {"sno": 43, "rollNo": "22", "srNo": "317", "doa": "08/05/2025", "name": "Rinku", "gender": "Male", "cls": "Class 7", "dob": "27/06/2015", "caste": "2-SC", "cwsn": "No", "father": "UDAYPAL", "mother": "RAMLAXMI DEVI", "uniqueNo": "232020583", "pen": "21364060728", "apaar": "636931190868", "mobile": "9456447792", "address": "nagla Pandey Jasrana firozabad"}, {"sno": 44, "rollNo": "23", "srNo": "321", "doa": "09/05/2025", "name": "Sumit Kumar", "gender": "Male", "cls": "Class 7", "dob": "10/04/2015", "caste": "4-OBC", "cwsn": "No", "father": "JEEVARAM SINGH", "mother": "GEETA DEVI", "uniqueNo": "231947977", "pen": "21288560603", "apaar": "547843894451", "mobile": "8954005991", "address": "Nagla Pandey"}, {"sno": 45, "rollNo": "1", "srNo": "290", "doa": "30/04/2024", "name": "Rashi", "gender": "Female", "cls": "Class 8", "dob": "01/01/2013", "caste": "4-OBC", "cwsn": "No", "father": "Hiralal", "mother": "Kiran", "uniqueNo": "209578700", "pen": "21150741535", "apaar": "435058535884", "mobile": "7579328842", "address": "chidrai Khas"}, {"sno": 46, "rollNo": "2", "srNo": "292", "doa": "13/05/2024", "name": "Kumari Tanisha", "gender": "Female", "cls": "Class 8", "dob": "02/06/2013", "caste": "4-OBC", "cwsn": "No", "father": "SUNHARI LAL", "mother": "Raj kumari", "uniqueNo": "245375060", "pen": "21259394298", "apaar": "267281020307", "mobile": "9761247922", "address": "chidrai Khas"}, {"sno": 47, "rollNo": "3", "srNo": "293", "doa": "13/05/2024", "name": "Sonam", "gender": "Female", "cls": "Class 8", "dob": "25/12/2012", "caste": "4-OBC", "cwsn": "No", "father": "Ravilal", "mother": "Suhaga", "uniqueNo": "102880292", "pen": "21162796745", "apaar": "924109560315", "mobile": "7599313056", "address": "chidarai khas post patti Jasrana Firozabad"}, {"sno": 48, "rollNo": "4", "srNo": "294", "doa": "04/07/2024", "name": "Priyanka", "gender": "Female", "cls": "Class 8", "dob": "08/04/2013", "caste": "4-OBC", "cwsn": "No", "father": "Anar singh", "mother": "Mithlesh", "uniqueNo": "315251362", "pen": "21512566322", "apaar": "192304526734", "mobile": "9759380064", "address": "chidrai Khas"}, {"sno": 49, "rollNo": "5", "srNo": "323", "doa": "17/05/2025", "name": "BHARTI", "gender": "Female", "cls": "Class 8", "dob": "05/03/2012", "caste": "4-OBC", "cwsn": "No", "father": "OM PRAKASH", "mother": "CHANDRAPRABHA", "uniqueNo": "45373285", "pen": "21658470415", "apaar": "811583837042", "mobile": "8126411626", "address": "VILLAGE- CHIDRAI KHAS, POST- PATTI, JASRANA, FIROZABAD"}, {"sno": 50, "rollNo": "6", "srNo": "327", "doa": "09/07/2025", "name": "Ananya", "gender": "Female", "cls": "Class 8", "dob": "01/01/2014", "caste": "4-OBC", "cwsn": "No", "father": "Avadhesh", "mother": "Premlata", "uniqueNo": "45687016", "pen": "21327621041", "apaar": "605134399938", "mobile": "8859348914", "address": "Village- Nagla Pandey, Post- Darapur Milavali, Jasrana, Firozabad"}, {"sno": 51, "rollNo": "7", "srNo": "283", "doa": "12/04/2024", "name": "Bhanu", "gender": "Male", "cls": "Class 8", "dob": "22/06/2012", "caste": "1-GENERAL", "cwsn": "No", "father": "Manoj kumar", "mother": "Rekha Devi", "uniqueNo": "177309830", "pen": "21032354994", "apaar": "166950997223", "mobile": "8191008673", "address": "n vishnu firozabad"}, {"sno": 52, "rollNo": "8", "srNo": "284", "doa": "12/04/2024", "name": "Ranu", "gender": "Male", "cls": "Class 8", "dob": "10/06/2013", "caste": "1-GENERAL", "cwsn": "No", "father": "Manoj kumar", "mother": "Rekha Devi", "uniqueNo": "177334306", "pen": "21168870724", "apaar": "997431340606", "mobile": "8191008673", "address": "n vishnu firozabad"}, {"sno": 53, "rollNo": "8", "srNo": "347", "doa": "18/05/2026", "name": "Vishal", "gender": "Male", "cls": "Class 8", "dob": "14/05/2011", "caste": "4-OBC", "cwsn": "No", "father": "Mahaveer singh", "mother": "Munni Devi", "uniqueNo": "48780134", "pen": "23064839460", "apaar": "734345979178", "mobile": "9627887980", "address": "Village nagla samnti jasrana"}, {"sno": 54, "rollNo": "9", "srNo": "285", "doa": "19/04/2024", "name": "Himanshu", "gender": "Male", "cls": "Class 8", "dob": "01/01/2014", "caste": "4-OBC", "cwsn": "No", "father": "Vijaypal", "mother": "Saraswati", "uniqueNo": "312219932", "pen": "21547814017", "apaar": "741312697839", "mobile": "8454341401", "address": "chidrai Khas"}, {"sno": 55, "rollNo": "10", "srNo": "286", "doa": "22/04/2024", "name": "Ganesh", "gender": "Male", "cls": "Class 8", "dob": "10/01/2015", "caste": "4-OBC", "cwsn": "No", "father": "Balveer", "mother": "Seema", "uniqueNo": "284079802", "pen": "21499112952", "apaar": "609516852842", "mobile": "9758271102", "address": "Village Nagla pandey post darapur milavali"}, {"sno": 56, "rollNo": "12", "srNo": "288", "doa": "25/04/2024", "name": "Sanup", "gender": "Male", "cls": "Class 8", "dob": "10/09/2013", "caste": "2-SC", "cwsn": "No", "father": "Udaypal", "mother": "Laxmi devi", "uniqueNo": "184007736", "pen": "21716379183", "apaar": "870388406920", "mobile": "9556447792", "address": "village nagla pandey post darapur milavali"}, {"sno": 57, "rollNo": "13", "srNo": "289", "doa": "26/04/2024", "name": "Anurag", "gender": "Male", "cls": "Class 8", "dob": "01/11/2011", "caste": "2-SC", "cwsn": "No", "father": "Yogesh", "mother": "Phulwasa", "uniqueNo": "139139415", "pen": "21235218494", "apaar": "257777496361", "mobile": "9536052774", "address": "chidrai Khas"}, {"sno": 58, "rollNo": "14", "srNo": "291", "doa": "30/04/2024", "name": "Prem Singh", "gender": "Male", "cls": "Class 8", "dob": "01/01/2010", "caste": "4-OBC", "cwsn": "No", "father": "Indal Singh", "mother": "Rekha", "uniqueNo": "392951334", "pen": "21691613137", "apaar": "408431682330", "mobile": "9634917963", "address": ""}, {"sno": 59, "rollNo": "15", "srNo": "295", "doa": "06/07/2024", "name": "Vikash", "gender": "Male", "cls": "Class 8", "dob": "14/04/2013", "caste": "4-OBC", "cwsn": "No", "father": "Ram Bahadur", "mother": "Shashi prabha", "uniqueNo": "290473166", "pen": "21496249585", "apaar": "784683065724", "mobile": "8954219075", "address": ""}, {"sno": 60, "rollNo": "16", "srNo": "296", "doa": "06/07/2024", "name": "Anmol", "gender": "Male", "cls": "Class 8", "dob": "14/05/2014", "caste": "4-OBC", "cwsn": "No", "father": "Sukha wasi", "mother": "Mithalesh", "uniqueNo": "268663736", "pen": "21413065095", "apaar": "625408795123", "mobile": "7505492891", "address": "village nagla samanti post patti"}, {"sno": 61, "rollNo": "17", "srNo": "297", "doa": "09/07/2024", "name": "Anshul Kumar", "gender": "Male", "cls": "Class 8", "dob": "18/09/2015", "caste": "4-OBC", "cwsn": "No", "father": "Sanjiv Kumar", "mother": "Kalpana Devi", "uniqueNo": "263681433", "pen": "21141960296", "apaar": "560940159282", "mobile": "6398199652", "address": "vill nagla samanti post patti"}, {"sno": 62, "rollNo": "18", "srNo": "300", "doa": "30/07/2024", "name": "vishal", "gender": "Male", "cls": "Class 8", "dob": "15/07/2013", "caste": "4-OBC", "cwsn": "No", "father": "Ramdin", "mother": "Mithlesh", "uniqueNo": "103352648", "pen": "23283674528", "apaar": "977810165637", "mobile": "6397677979", "address": "vill nagla samanti post patti"}, {"sno": 63, "rollNo": "19", "srNo": "322", "doa": "17/05/2025", "name": "DHARMENDRA", "gender": "Male", "cls": "Class 8", "dob": "08/08/2011", "caste": "4-OBC", "cwsn": "No", "father": "MUKESH", "mother": "GUDDI", "uniqueNo": "45373273", "pen": "21536676590", "apaar": "123201953535", "mobile": "8006383794", "address": "VILLAGE- CHIDRAI KHAS, POST- PATTI, JASRANA, FIROZABAD"}, {"sno": 64, "rollNo": "-", "srNo": "287", "doa": "24/04/2024", "name": "Shambhu", "gender": "Male", "cls": "Class 8", "dob": "01/01/2014", "caste": "2-SC", "cwsn": "No", "father": "Ashok", "mother": "Rina", "uniqueNo": "364538546", "pen": "21006525194", "apaar": "794682106856", "mobile": "7017838623", "address": "chidrai Khas"}];
+const STORAGE_KEY = 'ups_chidrai_khas_students_v4';
+const PHOTOS_KEY = 'ups_chidrai_khas_photos_v1';
+const WA_KEY = 'ups_chidrai_khas_wa_status_v1';
+let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+let studentPhotos = JSON.parse(localStorage.getItem(PHOTOS_KEY) || '{}');
+let waStatus = JSON.parse(localStorage.getItem(WA_KEY) || '{}'); // { [srNo]: 'Yes' | 'No' }
+let currentFilters = { cls: 'ALL', caste: 'ALL', gender: 'ALL', cwsn: 'ALL', wa: 'ALL' };
+let noticeQueue = [];
+let noticeIdx = 0;
+
+function getWAStatus(srNo) { return waStatus[String(srNo)] || ''; }
+function toggleStudentWA(srNo, event) {
+  if (event) event.stopPropagation();
+  const k = String(srNo);
+  const cur = waStatus[k] || '';
+  waStatus[k] = (cur === 'Yes') ? 'No' : 'Yes';
+  localStorage.setItem(WA_KEY, JSON.stringify(waStatus));
+  showToast(`SR ${srNo} WhatsApp: ${waStatus[k]}`);
+  render();
+  if (selectedStudent && String(selectedStudent.srNo) === k) updateDetailWABtn(k);
+}
+function updateDetailWABtn(srNo) {
+  const btn = document.getElementById('mWaToggleBtn');
+  if (!btn) return;
+  const st = getWAStatus(srNo);
+  if (st === 'Yes') {
+    btn.textContent = '🟢 WhatsApp: YES';
+    btn.className = 'fancy-btn bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg';
+  } else if (st === 'No') {
+    btn.textContent = '⚪ WhatsApp: NO';
+    btn.className = 'fancy-btn bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg';
+  } else {
+    btn.textContent = 'WhatsApp? (Mark Yes/No)';
+    btn.className = 'fancy-btn bg-green-50 text-green-900 border border-green-300 text-xs font-bold px-3 py-2 rounded-lg';
+  }
+}
+const WA_SVG_ICON = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 inline-block fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.08c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>`;
+let selectedStudent = null;
+let photoTargetSr = null;
+let adminUnlocked = false;
+const ADMIN_PIN = '1234';
+
+const DEFAULT_LOGO_SVG = document.getElementById('headerLogoWrap').innerHTML;
+const DEFAULT_SIG_SVG = `<svg viewBox="0 0 180 55" class="h-7 w-auto mx-auto">
+  <path d="M18,42 C10,18 32,8 36,22 C39,31 24,33 34,35 C42,37 45,25 50,31 C54,36 62,22 68,30 C74,38 78,24 85,22 C92,20 88,40 96,35 C104,30 112,10 116,28 C119,38 128,22 135,28 C142,34 150,18 162,26" fill="none" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68,43 L135,34" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+const NIPUN_MINI_SVG = `<svg viewBox="0 0 60 60" style="width:16px;height:16px;flex-shrink:0;">
+  <circle cx="30" cy="30" r="28" fill="#fff" stroke="#1e3a8a" stroke-width="2"/>
+  <path d="M10,30 A20,20 0 0,1 50,30" fill="#ff9933"/>
+  <path d="M10,30 A20,20 0 0,0 50,30" fill="#138808"/>
+  <circle cx="30" cy="30" r="10" fill="#fff"/>
+  <path d="M22,32 Q30,26 38,32 L36,38 Q30,34 24,38 Z" fill="#1e3a8a"/>
+</svg>`;
+
+function getLogoHTML(cls='w-full h-full object-contain') {
+  const saved = localStorage.getItem('ups_logo_data');
+  return saved ? `<img src="${saved}" class="${cls}" alt="Logo"/>` : DEFAULT_LOGO_SVG;
+}
+function getSigHTML(cls='h-7 w-auto mx-auto sig-img') {
+  const saved = localStorage.getItem('ups_sig_data');
+  return saved ? `<img src="${saved}" class="${cls}" alt="Sign"/>` : DEFAULT_SIG_SVG;
+}
+function applyHeaderLogo() {
+  document.getElementById('headerLogoWrap').innerHTML = getLogoHTML('w-full h-full object-cover rounded-full');
+}
+function handleAssetUpload(e, key) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { localStorage.setItem(key, r.result); applyHeaderLogo(); showToast('Saved!'); };
+  r.readAsDataURL(file);
+}
+function clearCustomAssets() {
+  localStorage.removeItem('ups_logo_data'); localStorage.removeItem('ups_sig_data');
+  applyHeaderLogo(); showToast('Default SVG restored');
+}
+
+// Student Photo Camera / Gallery Upload (auto-compressed)
+function triggerPhotoUpload(srNo, useCamera=false) {
+  photoTargetSr = String(srNo);
+  const inp = document.getElementById('studentPhotoInput');
+  if (useCamera) inp.setAttribute('capture', 'user');
+  else inp.removeAttribute('capture');
+  inp.value = '';
+  inp.click();
+}
+function onStudentPhotoSelected(e) {
+  const file = e.target.files[0];
+  if (!file || !photoTargetSr) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 240;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+      studentPhotos[photoTargetSr] = dataUrl;
+      localStorage.setItem(PHOTOS_KEY, JSON.stringify(studentPhotos));
+      showToast('📸 Photo saved for SR ' + photoTargetSr);
+      render();
+      if (selectedStudent && String(selectedStudent.srNo) === photoTargetSr) {
+        document.getElementById('mPhotoWrap').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover"/>`;
+      }
+      if (!document.getElementById('bulkIDModal').classList.contains('hidden')) renderBulkIDPreview();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeStudentPhoto(srNo) {
+  delete studentPhotos[String(srNo)];
+  localStorage.setItem(PHOTOS_KEY, JSON.stringify(studentPhotos));
+  render();
+  if (selectedStudent) document.getElementById('mPhotoWrap').innerHTML = (selectedStudent.name||'?')[0].toUpperCase();
+  if (!document.getElementById('bulkIDModal').classList.contains('hidden')) renderBulkIDPreview();
+  showToast('Photo removed');
+}
+
+function calcCurrentAge(dobStr) {
+  if (!dobStr) return '-';
+  const parts = dobStr.split(/[\/-]/);
+  if (parts.length !== 3) return '-';
+  const d = parseInt(parts[0],10), m = parseInt(parts[1],10)-1, y = parseInt(parts[2],10);
+  if (isNaN(d)||isNaN(m)||isNaN(y)) return '-';
+  const dob = new Date(y,m,d), now = new Date();
+  let yrs = now.getFullYear()-dob.getFullYear(), mos = now.getMonth()-dob.getMonth();
+  if (now.getDate() < dob.getDate()) mos--;
+  if (mos < 0) { yrs--; mos += 12; }
+  return `${yrs}y ${mos}m`;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 2200);
+}
+function copyText(txt, label='Text') {
+  if (!txt) return;
+  navigator.clipboard.writeText(String(txt)).then(() => showToast(`${label} copied!`));
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  return students.filter(s => {
+    if (currentFilters.cls !== 'ALL' && s.cls !== currentFilters.cls) return false;
+    if (currentFilters.caste !== 'ALL' && s.caste !== currentFilters.caste) return false;
+    if (currentFilters.gender !== 'ALL' && s.gender !== currentFilters.gender) return false;
+    if (currentFilters.cwsn !== 'ALL' && s.cwsn !== currentFilters.cwsn) return false;
+    if (currentFilters.wa === 'Yes' && getWAStatus(s.srNo) !== 'Yes') return false;
+    if (q) {
+      const hay = `${s.name} ${s.srNo} ${s.father} ${s.mother} ${s.pen} ${s.apaar} ${s.mobile} ${s.uniqueNo} ${s.address || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = students.length;
+  document.getElementById('statBoys').textContent = students.filter(s => s.gender==='Male').length;
+  document.getElementById('statGirls').textContent = students.filter(s => s.gender==='Female').length;
+  document.getElementById('statCwsn').textContent = students.filter(s => s.cwsn==='Yes').length;
+  document.getElementById('statC6').textContent = students.filter(s => s.cls==='Class 6').length;
+  document.getElementById('statC7').textContent = students.filter(s => s.cls==='Class 7').length;
+  document.getElementById('statC8').textContent = students.filter(s => s.cls==='Class 8').length;
+  document.getElementById('statPhotos').textContent = Object.keys(studentPhotos).length;
+  if (typeof updateBirthdayBanner === 'function') updateBirthdayBanner();
+}
+
+function render() {
+  const filtered = getFiltered();
+  updateStats();
+  const grid = document.getElementById('gridView');
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  if (!filtered.length) { grid.innerHTML=''; tbody.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  const clsColors = { 'Class 6':'bg-emerald-100 text-emerald-800 border-emerald-200','Class 7':'bg-cyan-100 text-cyan-800 border-cyan-200','Class 8':'bg-purple-100 text-purple-800 border-purple-200' };
+  const casteColors = { '4-OBC':'bg-amber-100 text-amber-800','2-SC':'bg-blue-100 text-blue-800','1-GENERAL':'bg-rose-100 text-rose-800' };
+
+  grid.innerHTML = filtered.map(s => {
+    const p = studentPhotos[String(s.srNo)];
+    const av = p ? `<img src="${p}" class="w-9 h-9 rounded-full object-cover border border-indigo-200 flex-shrink-0"/>` :
+      `<div class="w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-xs text-white flex-shrink-0 ${s.gender==='Female'?'bg-gradient-to-br from-pink-500 to-rose-500':'bg-gradient-to-br from-blue-500 to-indigo-600'}">${(s.name||'?')[0].toUpperCase()}</div>`;
+    return `
+    <div onclick="openDetail('${s.srNo}','${s.name.replace(/'/g,"\\'")}')" class="card-hover cursor-pointer bg-white rounded-xl border border-slate-200 p-3 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-2 min-w-0">${av}
+            <div class="min-w-0"><h3 class="font-bold text-sm text-slate-900 truncate leading-tight">${s.name}</h3>
+              <div class="text-[11px] text-slate-500 font-medium">SR: <strong class="text-slate-700">${s.srNo}</strong> • Roll: <strong>${s.rollNo}</strong></div></div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${clsColors[s.cls]||'bg-slate-100'} flex-shrink-0">${s.cls}</span>
+        </div>
+        <div class="text-[11px] text-slate-600 space-y-0.5 mt-1.5">
+          <div class="truncate">👨 ${s.father}</div>
+          <div>🎂 ${s.dob} <strong class="text-indigo-700">(${calcCurrentAge(s.dob)})</strong></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
+        <div class="flex gap-1">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${casteColors[s.caste]||'bg-slate-100'}">${s.caste.replace(/^\d+-/,'')}</span>
+          ${s.cwsn==='Yes'?'<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-500 text-white">CWSN</span>':''}
+        </div>
+        <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+          ${getWAStatus(s.srNo)==='Yes' ? `<a href="https://wa.me/91${s.mobile}" target="_blank" title="WhatsApp Message" class="w-5 h-5 rounded-full bg-green-600 text-white flex items-center justify-center hover:scale-110 transition">${WA_SVG_ICON}</a>` : ''}
+          <button onclick="toggleStudentWA('${s.srNo}', event)" title="Mark WhatsApp Yes/No" class="text-[9px] font-bold px-1.5 py-0.5 rounded ${getWAStatus(s.srNo)==='Yes'?'bg-green-100 text-green-800 border border-green-300':'bg-slate-100 text-slate-500 border border-slate-200'}">${getWAStatus(s.srNo)==='Yes'?'WA✓':(getWAStatus(s.srNo)==='No'?'No':'WA?')}</button>
+          <a href="tel:${s.mobile}" class="text-[11px] font-bold text-emerald-700 hover:underline">📞 ${s.mobile}</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  tbody.innerHTML = filtered.map(s => `
+    <tr class="hover:bg-indigo-50/50 cursor-pointer" onclick="openDetail('${s.srNo}','${s.name.replace(/'/g,"\\'")}')">
+      <td class="p-2.5 font-bold text-indigo-700">${s.srNo}</td><td class="p-2.5">${s.rollNo}</td>
+      <td class="p-2.5 font-bold text-slate-900">${s.name}</td><td class="p-2.5">${s.cls}</td>
+      <td class="p-2.5">${s.caste}</td><td class="p-2.5">${s.dob} (${calcCurrentAge(s.dob)})</td>
+      <td class="p-2.5">${s.father}</td><td class="p-2.5 whitespace-nowrap">${getWAStatus(s.srNo)==='Yes' ? `<a onclick="event.stopPropagation()" href="https://wa.me/91${s.mobile}" target="_blank" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-green-600 text-white mr-1" title="WhatsApp">${WA_SVG_ICON}</a>`:''}${s.mobile}</td>
+      <td class="p-2.5 text-center"><button class="text-[11px] bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-md">View</button></td>
+    </tr>`).join('');
+}
+
+function setFilter(key, val) {
+  currentFilters[key] = (currentFilters[key] === val && key !== 'cls' && key !== 'caste') ? 'ALL' : val;
+  render();
+}
+function resetFilters() {
+  currentFilters = { cls:'ALL', caste:'ALL', gender:'ALL', cwsn:'ALL', wa:'ALL' };
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearSearch').classList.add('hidden');
+  render();
+}
+function setView(v) {
+  document.getElementById('gridView').classList.toggle('hidden', v !== 'grid');
+  document.getElementById('tableView').classList.toggle('hidden', v !== 'table');
+  document.getElementById('btnGrid').className = v==='grid' ? 'fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-indigo-600 text-white' : 'fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-slate-200 text-slate-800';
+  document.getElementById('btnTable').className = v==='table' ? 'fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-indigo-600 text-white' : 'fancy-btn text-xs font-bold px-3 py-2 rounded-lg bg-slate-200 text-slate-800';
+}
+function openModal(id) { closeAllModals(); document.getElementById(id).classList.remove('hidden'); history.pushState({modal:id},''); }
+function closeAllModals() { ['detailModal','bulkIDModal','backupModal','brandingModal','summaryModal','formModal','pinModal','noticeModal','birthdayModal'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+window.addEventListener('popstate', closeAllModals);
+
+function openDetail(srNo, name) {
+  selectedStudent = students.find(s => s.srNo == srNo && s.name === name) || students.find(s => s.srNo == srNo);
+  if (!selectedStudent) return;
+  const s = selectedStudent;
+  document.getElementById('mName').textContent = s.name;
+  document.getElementById('mSub').textContent = `${s.cls} • SR No: ${s.srNo} • Roll: ${s.rollNo} • Age: ${calcCurrentAge(s.dob)}`;
+  const p = studentPhotos[String(s.srNo)];
+  document.getElementById('mPhotoWrap').innerHTML = p ? `<img src="${p}" class="w-full h-full object-cover"/>` : (s.name||'?')[0].toUpperCase();
+  const fields = [
+    ['Student Name', s.name], ['SR / Admission No', s.srNo], ['Class', s.cls], ['Roll No', s.rollNo],
+    ['Date of Birth', `${s.dob} (${calcCurrentAge(s.dob)})`], ['Date of Admission', s.doa],
+    ['Gender', s.gender], ['Social Category', s.caste], ['CWSN', s.cwsn], ['Mobile No', s.mobile],
+    ["Father's Name", s.father], ["Mother's Name", s.mother], ['Student Unique No', s.uniqueNo],
+    ['PEN', s.pen], ['APAAR ID', s.apaar], ['Address', s.address || '-']
+  ];
+  const COPYABLE_KEYS = new Set(['Student Name', 'Mobile No', 'PEN', 'APAAR ID']);
+  document.getElementById('mFields').innerHTML = fields.map(([k, v]) => {
+    const canCopy = COPYABLE_KEYS.has(k);
+    const btnHtml = canCopy
+      ? `<button onclick="copyText('${String(v||'').replace(/'/g,"\\'")}','${k}')" class="text-[10px] bg-white border border-indigo-200 hover:bg-indigo-50 px-2 py-1 rounded font-bold text-indigo-700 flex-shrink-0">Copy</button>`
+      : '';
+    return `
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2">
+      <div class="min-w-0"><div class="text-[10px] font-bold text-slate-400 uppercase">${k}</div><div class="text-xs font-bold text-slate-800 truncate">${v||'-'}</div></div>
+      ${btnHtml}
+    </div>`;
+  }).join('');
+  const sibs = students.filter(x => x !== s && s.mobile && x.mobile === s.mobile);
+  const sibBox = document.getElementById('mSiblings');
+  if (sibs.length) {
+    sibBox.classList.remove('hidden');
+    sibBox.innerHTML = `<div class="text-[11px] font-bold text-indigo-900 mb-1">👨‍👩‍👧‍👦 Siblings (${s.mobile}):</div>` +
+      sibs.map(x => `<span onclick="openDetail('${x.srNo}','${x.name.replace(/'/g,"\\'")}')" class="cursor-pointer inline-block mr-1.5 text-xs font-bold bg-white border border-indigo-200 px-2 py-0.5 rounded-full text-indigo-700">${x.name} (${x.cls})</span>`).join('');
+  } else sibBox.classList.add('hidden');
+  document.getElementById('mWhatsapp').href = `https://wa.me/91${s.mobile}?text=${encodeURIComponent(`UPS CHIDRAI KHAS (09160895402)\nStudent: ${s.name}\nClass: ${s.cls} | SR: ${s.srNo}\nFather: ${s.father}\nDOB: ${s.dob}\nPEN: ${s.pen}\nAPAAR: ${s.apaar}`)}`;
+  document.getElementById('mCall').href = `tel:${s.mobile}`;
+  updateDetailWABtn(s.srNo);
+  openModal('detailModal');
+}
+function copyAllDetails() {
+  const s = selectedStudent; if (!s) return;
+  copyText(`UPS CHIDRAI KHAS (UDISE: 09160895402) | 2026-27\nName: ${s.name}\nSR: ${s.srNo} | Roll: ${s.rollNo}\nClass: ${s.cls} | Caste: ${s.caste}\nDOB: ${s.dob} (Age: ${calcCurrentAge(s.dob)})\nFather: ${s.father} | Mother: ${s.mother}\nUnique: ${s.uniqueNo} | PEN: ${s.pen} | APAAR: ${s.apaar}\nMobile: ${s.mobile}\nAddress: ${s.address || '-'}`, 'Complete details');
+}
+
+// Build ID Card with BIG Logo + Nipun Bharat + Clickable Photo + Principal Sign
+function buildIDCardHTML(s, qrId, clickable=false) {
+  const p = studentPhotos[String(s.srNo)];
+  const photoContent = p
+    ? `<img src="${p}" style="width:100%;height:100%;object-fit:cover;border-radius:3px;"/>`
+    : `<div style="width:11mm;height:11mm;border-radius:999px;background:#e0e7ff;color:#1e3a8a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;">${(s.name||'?')[0].toUpperCase()}</div><div style="font-size:5.5px;color:#64748b;margin-top:2px;font-weight:700;">CLICK FOR<br>PHOTO</div>`;
+  const clickAttr = clickable ? `onclick="triggerPhotoUpload('${s.srNo}')"` : '';
+  return `
+  <div class="id-card-box">
+    <div style="background:linear-gradient(90deg,#1e3a8a,#1d4ed8,#4c1d95);color:#fff;padding:3px 6px;display:flex;align-items:center;gap:5px;">
+      <div style="width:36px;height:36px;border-radius:999px;background:#fff;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:1px;border:1.5px solid #fde68a;">
+        ${getLogoHTML('w-full h-full object-cover rounded-full')}
+      </div>
+      <div style="line-height:1.12;min-width:0;flex:1;">
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.2px;">UPS CHIDRAI KHAS</div>
+        <div style="font-size:6.6px;font-weight:700;color:#fde68a;">UDISE: 09160895402 • Jasrana, Firozabad</div>
+        <div style="display:flex;align-items:center;gap:3px;font-size:6px;color:#bbf7d0;font-weight:700;margin-top:1px;">${NIPUN_MINI_SVG}<span>निपुण भारत मिशन, उत्तर प्रदेश</span></div>
+      </div>
+      <div style="background:#f59e0b;color:#0f172a;font-size:6.5px;font-weight:800;padding:1.5px 4px;border-radius:3px;">2026-27</div>
+    </div>
+
+    <div style="padding:4px 6px;display:flex;gap:6px;flex:1;align-items:center;">
+      <div ${clickAttr} class="photo-click-zone" style="width:20mm;height:24mm;border:1.2px solid #1e3a8a;border-radius:4px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;text-align:center;overflow:hidden;position:relative;cursor:${clickable?'pointer':'default'};" title="Click to add/change photo">
+        ${photoContent}
+      </div>
+      <div style="font-size:7.4px;line-height:1.32;color:#0f172a;flex:1;min-width:0;">
+        <div style="font-size:9px;font-weight:800;color:#1e3a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</div>
+        <div><strong>Class:</strong> ${s.cls} | <strong>Roll:</strong> ${s.rollNo}</div>
+        <div><strong>SR:</strong> ${s.srNo} | <strong>DOB:</strong> ${s.dob}</div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>F:</strong> ${s.father}</div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>M:</strong> ${s.mother}</div>
+        <div><strong>Mob:</strong> ${s.mobile}</div>
+        <div style="font-size:6.6px;"><strong>PEN:</strong> ${s.pen}</div>
+        <div style="font-size:6.6px;"><strong>APAAR:</strong> ${s.apaar}</div>
+      </div>
+      <div id="${qrId}" style="width:42px;height:42px;flex-shrink:0;align-self:flex-end;"></div>
+    </div>
+
+    <div style="background:#f1f5f9;border-top:1px solid #cbd5e1;padding:1.5px 6px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div style="font-size:6.2px;font-weight:700;color:#475569;">Age: ${calcCurrentAge(s.dob)} • ${s.caste.replace(/^\d+-/,'')}</div>
+      <div style="text-align:center;line-height:1;">
+        <div style="height:20px;display:flex;align-items:center;justify-content:center;">${getSigHTML('h-5 w-auto sig-img')}</div>
+        <div style="font-size:6.3px;font-weight:800;color:#1e3a8a;">Principal: Brajbala</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openBulkIDModal() { openModal('bulkIDModal'); renderBulkIDPreview(); }
+function getBulkList() {
+  const m = document.getElementById('bulkClassSelect').value;
+  if (m==='ALL') return students;
+  if (m==='FILTERED') return getFiltered();
+  return students.filter(s => s.cls === m);
+}
+function renderBulkIDPreview() {
+  const list = getBulkList();
+  document.getElementById('bulkPreviewContainer').innerHTML = list.map((s,i) => buildIDCardHTML(s, `qr_p_${i}`, true)).join('');
+  setTimeout(() => list.forEach((s,i) => {
+    const el = document.getElementById(`qr_p_${i}`);
+    if (el) { el.innerHTML=''; new QRCode(el, { text:`SR:${s.srNo}|${s.name}|${s.cls}|PEN:${s.pen}|APAAR:${s.apaar}`, width:40, height:40, correctLevel:QRCode.CorrectLevel.L }); }
+  }), 50);
+}
+function printBulkIDCards() { printCardsList(getBulkList()); }
+function printSingleIDCard() { if (selectedStudent) printCardsList([selectedStudent]); }
+function printCardsList(list) {
+  const pa = document.getElementById('printArea');
+  pa.innerHTML = `<div class="a4-grid">${list.map((s,i) => buildIDCardHTML(s, `qr_x_${i}`, false)).join('')}</div>`;
+  pa.classList.remove('hidden');
+  list.forEach((s,i) => {
+    const el = document.getElementById(`qr_x_${i}`);
+    if (el) new QRCode(el, { text:`SR:${s.srNo}|${s.name}|${s.cls}|PEN:${s.pen}|APAAR:${s.apaar}`, width:40, height:40, correctLevel:QRCode.CorrectLevel.L });
+  });
+  setTimeout(() => { window.print(); pa.classList.add('hidden'); }, 250);
+}
+
+// Summary
+function openSummaryModal() {
+  const classes = ['Class 6','Class 7','Class 8'];
+  let html = `<table class="w-full text-xs border-collapse border border-slate-300 text-center"><thead><tr class="bg-indigo-900 text-white"><th class="p-2 border">Class</th><th class="p-2 border">Boys</th><th class="p-2 border">Girls</th><th class="p-2 border">General</th><th class="p-2 border">SC</th><th class="p-2 border">OBC</th><th class="p-2 border">CWSN</th><th class="p-2 border">Total</th></tr></thead><tbody>`;
+  classes.forEach(c => {
+    const r = students.filter(s => s.cls===c);
+    html += `<tr><td class="p-2 border font-bold">${c}</td><td class="p-2 border">${r.filter(s=>s.gender==='Male').length}</td><td class="p-2 border">${r.filter(s=>s.gender==='Female').length}</td><td class="p-2 border">${r.filter(s=>s.caste==='1-GENERAL').length}</td><td class="p-2 border">${r.filter(s=>s.caste==='2-SC').length}</td><td class="p-2 border">${r.filter(s=>s.caste==='4-OBC').length}</td><td class="p-2 border">${r.filter(s=>s.cwsn==='Yes').length}</td><td class="p-2 border font-bold bg-slate-100">${r.length}</td></tr>`;
+  });
+  html += `<tr class="bg-amber-100 font-extrabold"><td class="p-2 border">GRAND TOTAL</td><td class="p-2 border">${students.filter(s=>s.gender==='Male').length}</td><td class="p-2 border">${students.filter(s=>s.gender==='Female').length}</td><td class="p-2 border">${students.filter(s=>s.caste==='1-GENERAL').length}</td><td class="p-2 border">${students.filter(s=>s.caste==='2-SC').length}</td><td class="p-2 border">${students.filter(s=>s.caste==='4-OBC').length}</td><td class="p-2 border">${students.filter(s=>s.cwsn==='Yes').length}</td><td class="p-2 border">${students.length}</td></tr></tbody></table>`;
+  document.getElementById('summaryTableWrap').innerHTML = html;
+  openModal('summaryModal');
+}
+
+// Full Updated Excel Export
+function exportFullExcel() {
+  const data = students.map((s,i) => ({
+    'S.No.': i+1, 'Roll No': s.rollNo, 'SR No': s.srNo, 'Date of Admission': s.doa,
+    'Student Name': s.name, 'Gender': s.gender, 'Class': s.cls, 'DOB': s.dob,
+    'Age (Current)': calcCurrentAge(s.dob), 'Social Category': s.caste, 'CWSN': s.cwsn,
+    "Father's Name": s.father, "Mother's Name": s.mother, 'Student Unique No': s.uniqueNo,
+    'PEN': s.pen, 'APAAR ID': s.apaar, 'Mobile No': s.mobile, 'Student Address': s.address || '',
+    'Photo Added': studentPhotos[String(s.srNo)] ? 'Yes' : 'No',
+    'WhatsApp Active': getWAStatus(s.srNo) || '-'
+  }));
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Student Master Data');
+  XLSX.writeFile(wb, 'UPS_Chidrai_Khas_Updated_2026_27.xlsx');
+  showToast('Full updated Excel downloaded!');
+}
+
+// Backup & Restore JSON
+function openBackupModal() { openModal('backupModal'); }
+function downloadFullBackup() {
+  const payload = {
+    app: 'UPS Chidrai Khas Student Portal',
+    exportedAt: new Date().toISOString(),
+    students,
+    studentPhotos,
+    waStatus,
+    logo: localStorage.getItem('ups_logo_data'),
+    sign: localStorage.getItem('ups_sig_data')
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `UPS_Chidrai_Khas_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('💾 Full backup saved!');
+}
+function restoreFullBackup(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (Array.isArray(d.students)) { students = d.students; localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }
+      if (d.studentPhotos) { studentPhotos = d.studentPhotos; localStorage.setItem(PHOTOS_KEY, JSON.stringify(studentPhotos)); }
+      if (d.waStatus) { waStatus = d.waStatus; localStorage.setItem(WA_KEY, JSON.stringify(waStatus)); }
+      if (d.logo) localStorage.setItem('ups_logo_data', d.logo);
+      if (d.sign) localStorage.setItem('ups_sig_data', d.sign);
+      
+applyHeaderLogo(); render(); updateBirthdayBanner(); closeAllModals();
+      showToast('✅ Backup restored successfully!');
+    } catch { showToast('Invalid backup file!'); }
+  };
+  r.readAsText(file);
+}
+
+// PIN & CRUD
+function openPinModal() { openModal('pinModal'); }
+function verifyPin() {
+  if (document.getElementById('pinInput').value === ADMIN_PIN) {
+    adminUnlocked = true; document.getElementById('pinBtn').textContent = '🔓 Unlocked';
+    closeAllModals(); showToast('Admin unlocked!');
+  } else showToast('Wrong PIN! Default: 1234');
+}
+function ensureAdmin() { if (!adminUnlocked) { openPinModal(); return false; } return true; }
+function openAddStudentModal() { if (!ensureAdmin()) return; document.getElementById('formTitle').textContent='➕ Add Student'; document.getElementById('editIndex').value='-1'; document.getElementById('studentForm').reset(); openModal('formModal'); }
+function editCurrentStudent() {
+  if (!ensureAdmin()||!selectedStudent) return;
+  const i = students.indexOf(selectedStudent);
+  document.getElementById('formTitle').textContent='✏️ Edit Student'; document.getElementById('editIndex').value=i;
+  document.getElementById('fName').value=selectedStudent.name; document.getElementById('fSrNo').value=selectedStudent.srNo;
+  document.getElementById('fRollNo').value=selectedStudent.rollNo; document.getElementById('fCls').value=selectedStudent.cls;
+  document.getElementById('fGender').value=selectedStudent.gender; document.getElementById('fCaste').value=selectedStudent.caste;
+  document.getElementById('fDob').value=selectedStudent.dob; document.getElementById('fDoa').value=selectedStudent.doa;
+  document.getElementById('fFather').value=selectedStudent.father; document.getElementById('fMother').value=selectedStudent.mother;
+  document.getElementById('fMobile').value=selectedStudent.mobile; document.getElementById('fCwsn').value=selectedStudent.cwsn;
+  document.getElementById('fUniqueNo').value=selectedStudent.uniqueNo; document.getElementById('fPen').value=selectedStudent.pen;
+  document.getElementById('fApaar').value=selectedStudent.apaar;
+  document.getElementById('fAddress').value=selectedStudent.address || '';
+  openModal('formModal');
+}
+function saveStudent(e) {
+  e.preventDefault();
+  const i = parseInt(document.getElementById('editIndex').value,10);
+  const rec = {
+    sno: i>=0 ? students[i].sno : students.length+1,
+    rollNo: document.getElementById('fRollNo').value.trim()||'-', srNo: document.getElementById('fSrNo').value.trim(),
+    doa: document.getElementById('fDoa').value.trim(), name: document.getElementById('fName').value.trim(),
+    gender: document.getElementById('fGender').value, cls: document.getElementById('fCls').value,
+    dob: document.getElementById('fDob').value.trim(), caste: document.getElementById('fCaste').value,
+    cwsn: document.getElementById('fCwsn').value, father: document.getElementById('fFather').value.trim(),
+    mother: document.getElementById('fMother').value.trim(), uniqueNo: document.getElementById('fUniqueNo').value.trim(),
+    pen: document.getElementById('fPen').value.trim(), apaar: document.getElementById('fApaar').value.trim(),
+    mobile: document.getElementById('fMobile').value.trim(),
+    address: document.getElementById('fAddress').value.trim()
+  };
+  if (i>=0) students[i]=rec; else students.push(rec);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+  closeAllModals(); render(); showToast('Student saved!');
+}
+function deleteCurrentStudent() {
+  if (!ensureAdmin()||!selectedStudent) return;
+  if (!confirm(`Delete ${selectedStudent.name}?`)) return;
+  students = students.filter(s => s !== selectedStudent);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+  closeAllModals(); render(); showToast('Deleted');
+}
+function openBrandingModal() { openModal('brandingModal'); }
+
+document.getElementById('searchInput').addEventListener('input', e => { document.getElementById('clearSearch').classList.toggle('hidden', !e.target.value); render(); });
+document.getElementById('clearSearch').addEventListener('click', () => { document.getElementById('searchInput').value=''; document.getElementById('clearSearch').classList.add('hidden'); render(); });
+document.getElementById('todayDateLbl').textContent = new Date().toLocaleDateString('en-IN');
+
+// WhatsApp Notice Sender Queue
+function openNoticeModal() {
+  openModal('noticeModal');
+  updateNoticeQueue();
+}
+function updateNoticeQueue() {
+  const mode = document.getElementById('noticeTargetSelect').value;
+  if (mode === 'WA_YES') noticeQueue = students.filter(s => getWAStatus(s.srNo) === 'Yes' && s.mobile);
+  else if (mode === 'ALL') noticeQueue = students.filter(s => s.mobile);
+  else if (mode === 'FILTERED') noticeQueue = getFiltered().filter(s => s.mobile);
+  else noticeQueue = students.filter(s => s.cls === mode && s.mobile);
+  noticeIdx = 0;
+  document.getElementById('noticeCountBadge').textContent = `${noticeQueue.length} अभिभावक`;
+  renderNoticeCurrent();
+}
+function noticeStep(delta) {
+  if (!noticeQueue.length) return;
+  noticeIdx = Math.max(0, Math.min(noticeQueue.length - 1, noticeIdx + delta));
+  renderNoticeCurrent();
+}
+function renderNoticeCurrent() {
+  const lbl = document.getElementById('noticeProgressLbl');
+  const box = document.getElementById('noticeCurrentCard');
+  if (!noticeQueue.length) {
+    lbl.textContent = '0 / 0';
+    box.innerHTML = `<div class="text-xs text-slate-500 font-semibold">इस श्रेणी में कोई नंबर नहीं मिला। (पहले छात्रों के कार्ड पर WA✓ मार्क करें या 'All' चुनें)</div>`;
+    return;
+  }
+  const s = noticeQueue[noticeIdx];
+  lbl.textContent = `${noticeIdx + 1} / ${noticeQueue.length}`;
+  const rawMsg = document.getElementById('noticeText').value.trim() || 'सूचना — UPS Chidrai Khas';
+  const finalMsg = rawMsg.replace(/\{name\}/gi, s.name);
+  const waUrl = `https://wa.me/91${String(s.mobile).replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(finalMsg)}`;
+  box.innerHTML = `
+    <div class="min-w-0">
+      <div class="font-extrabold text-sm text-slate-900 truncate">${s.name} <span class="text-xs font-bold text-indigo-700">(${s.cls})</span></div>
+      <div class="text-[11px] text-slate-600">👨 ${s.father} • 📞 ${s.mobile} • WhatsApp: <strong>${getWAStatus(s.srNo) || 'Unmarked'}</strong></div>
+    </div>
+    <div class="flex gap-1.5 flex-shrink-0">
+      <a href="${waUrl}" target="_blank" onclick="setTimeout(()=>noticeStep(1), 600)" class="fancy-btn bg-green-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1">${WA_SVG_ICON} Send & Next</a>
+    </div>`;
+}
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'noticeText') renderNoticeCurrent();
+});
+
+// Export All Parent Contacts as .vcf (vCard)
+function exportAllVCF() {
+  const seen = new Set();
+  const lines = [];
+  students.forEach(s => {
+    const mob = String(s.mobile || '').replace(/\D/g, '').slice(-10);
+    if (!mob || mob.length < 10) return;
+    const key = `${mob}_${s.name}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const fn = `${s.cls} - ${s.name} (${s.father || 'Parent'})`;
+    lines.push(
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${fn}`,
+      `TEL;TYPE=CELL:+91${mob}`,
+      `ORG:UPS Chidrai Khas`,
+      `NOTE:SR:${s.srNo} | Class:${s.cls} | Mother:${s.mother || ''}`,
+      'END:VCARD'
+    );
+  });
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'UPS_Chidrai_Khas_Parents_2026_27.vcf';
+  a.click();
+  showToast('📇 .vcf contacts file downloaded!');
+}
+
+// Birthday Alerts & Wishes
+function parseDOBDayMonth(dobStr) {
+  if (!dobStr) return null;
+  const parts = String(dobStr).split(/[\/-]/);
+  if (parts.length !== 3) return null;
+  const d = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10);
+  if (isNaN(d) || isNaN(m)) return null;
+  return { d, m };
+}
+function getBirthdaysData() {
+  const now = new Date();
+  const td = now.getDate(), tm = now.getMonth() + 1;
+  const todayList = [];
+  const monthList = [];
+  students.forEach(s => {
+    const dm = parseDOBDayMonth(s.dob);
+    if (!dm) return;
+    if (dm.m === tm) {
+      if (dm.d === td) todayList.push({ s, d: dm.d, m: dm.m });
+      else monthList.push({ s, d: dm.d, m: dm.m });
+    }
+  });
+  monthList.sort((a, b) => a.d - b.d);
+  return { todayList, monthList, tm };
+}
+function buildBdayWishLink(s) {
+  const mob = String(s.mobile || '').replace(/\D/g, '').slice(-10);
+  const msg = `🎉🎂 *जन्मदिन की हार्दिक शुभकामनाएँ!* 🎂🎉\n\nप्रिय *${s.name}* (${s.cls}),\nआपको आपके जन्मदिन की बहुत-बहुत बधाई! ईश्वर आपको स्वस्थ, खुशहाल और उज्ज्वल भविष्य प्रदान करें।\n\nसादर शुभकामनाएँ,\n*प्रधानाध्यापिका एवं समस्त स्टाफ*\n*UPS Chidrai Khas (UDISE: 09160895402)*`;
+  return `https://wa.me/91${mob}?text=${encodeURIComponent(msg)}`;
+}
+function updateBirthdayBanner() {
+  const { todayList, monthList } = getBirthdaysData();
+  const totalMonth = todayList.length + monthList.length;
+  const countEl = document.getElementById('bdayHeaderCount');
+  if (countEl) countEl.textContent = todayList.length > 0 ? `${todayList.length} आज` : `${totalMonth}`;
+  const textEl = document.getElementById('bdayBannerText');
+  if (!textEl) return;
+  const bannerEl = document.getElementById('bdayHomeBanner');
+  const hdrBtn = document.getElementById('bdayHeaderBtn');
+  if (todayList.length > 0) {
+    const names = todayList.map(x => `<strong class="text-pink-700">${x.s.name}</strong>`).join(', ');
+    textEl.innerHTML = `<span class="bday-blink inline-block font-extrabold text-pink-700">🎉 आज जन्मदिन:</span> ${names} • इस महीने कुल <strong>${totalMonth}</strong>`;
+    if (bannerEl) bannerEl.classList.add('bday-flash');
+    if (hdrBtn) hdrBtn.classList.add('bday-flash');
+  } else if (monthList.length > 0) {
+    const names = monthList.slice(0, 4).map(x => `${x.s.name} (${x.d}/${x.m})`).join(', ');
+    textEl.innerHTML = `<span class="bday-blink inline-block font-extrabold text-amber-700">✨ इस महीने ${monthList.length} बच्चों का जन्मदिन:</span> ${names}${monthList.length > 4 ? '...' : ''}`;
+    if (bannerEl) bannerEl.classList.add('bday-flash');
+    if (hdrBtn) hdrBtn.classList.add('bday-flash');
+  } else {
+    textEl.innerHTML = `इस महीने किसी छात्र का जन्मदिन नहीं है।`;
+    if (bannerEl) bannerEl.classList.remove('bday-flash');
+    if (hdrBtn) hdrBtn.classList.remove('bday-flash');
+  }
+}
+function openBirthdayModal() {
+  const { todayList, monthList } = getBirthdaysData();
+  const renderCard = (item, isToday) => {
+    const s = item.s;
+    const badge = isToday
+      ? `<span class="bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">TODAY 🎉</span>`
+      : `<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">${s.dob}</span>`;
+    return `
+    <div class="bg-slate-50 border ${isToday ? 'border-pink-300 bg-pink-50/60' : 'border-slate-200'} rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0 cursor-pointer" onclick="openDetail('${s.srNo}','${s.name.replace(/'/g,"\\'")}')">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-extrabold text-sm text-slate-900">${s.name}</span>
+          <span class="text-[11px] font-bold text-indigo-700">${s.cls}</span>
+          ${badge}
+        </div>
+        <div class="text-[11px] text-slate-600 mt-0.5">👨 ${s.father || '-'} • 📞 ${s.mobile || '-'}</div>
+      </div>
+      <a href="${buildBdayWishLink(s)}" target="_blank" class="fancy-btn bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 flex-shrink-0">
+        ${WA_SVG_ICON} Wish on WhatsApp
+      </a>
+    </div>`;
+  };
+  document.getElementById('bdayTodayList').innerHTML = todayList.length
+    ? todayList.map(x => renderCard(x, true)).join('')
+    : `<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">आज किसी भी छात्र का जन्मदिन नहीं है।</div>`;
+  document.getElementById('bdayMonthList').innerHTML = monthList.length
+    ? monthList.map(x => renderCard(x, false)).join('')
+    : `<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">इस महीने कोई अन्य जन्मदिन नहीं है।</div>`;
+  openModal('birthdayModal');
+}
+applyHeaderLogo(); render(); updateBirthdayBanner();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UPS Chidrai Khas | School Management Portal 2026-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+  .glass-card { background: rgba(30, 41, 59, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.18); }
+  .mod-card { transition: all 0.2s ease; }
+  .mod-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); }
+  @keyframes bdayGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45); }
+    50% { box-shadow: 0 0 18px 4px rgba(245, 158, 11, 0.55); }
+  }
+  .bday-glow { animation: bdayGlow 2s ease-in-out infinite; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+
+<!-- Shared Top Navigation Bar -->
+<nav class="bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md no-print sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 h-11 overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap text-xs font-bold">
+      <a href="index.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow">🏠 Home</a>
+      <a href="students.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🎓 Students</a>
+      <a href="mdm.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🍛 MDM</a>
+      <a href="reports.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">📁 Reports</a>
+      <a href="grants.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">💰 Grants</a>
+      <a href="events.html" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap transition text-slate-200 hover:bg-slate-800 hover:text-white">🎉 Events</a>
+    </div>
+    <span class="hidden md:inline text-[11px] font-semibold text-amber-300 whitespace-nowrap">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-6 flex-1 space-y-6">
+  <!-- Hero School Header Card -->
+  <section class="glass-card rounded-2xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+    <div class="absolute -right-16 -top-16 w-60 h-60 rounded-full bg-pink-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-16 -bottom-16 w-60 h-60 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+    <div class="relative flex flex-col md:flex-row items-center md:items-start justify-between gap-5">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1 shadow-xl ring-4 ring-amber-400/80 flex-shrink-0 flex items-center justify-center overflow-hidden" id="homeLogoWrap">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="100" cy="100" r="66" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <path id="topArcH" d="M 26,100 A 74,74 0 0,1 174,100" fill="none"/>
+            <path id="botArcH" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+            <text font-size="16" font-weight="800" fill="#0f172a" letter-spacing="1"><textPath href="#topArcH" startOffset="50%" text-anchor="middle">UPS CHIDRAI KHAS</textPath></text>
+            <text font-size="11.5" font-weight="700" fill="#0f172a"><textPath href="#botArcH" startOffset="50%" text-anchor="middle">COME TO LEARN, GO TO SERVE</textPath></text>
+            <circle cx="100" cy="96" r="22" fill="none" stroke="#f59e0b" stroke-width="5"/>
+            <polygon points="100,72 108,88 92,88" fill="#1e3a8a"/>
+            <rect x="93" y="88" width="14" height="16" fill="#f59e0b"/>
+            <path d="M62,112 Q82,106 100,118 Q118,106 138,112 L134,126 Q116,120 100,130 Q84,120 66,126 Z" fill="#1d4ed8"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">बेसिक शिक्षा विभाग, उत्तर प्रदेश</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-amber-200 to-pink-200 bg-clip-text text-transparent">UPS CHIDRAI KHAS</h1>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+            Block- Jasrana, District Firozabad • UDISE: <strong class="text-amber-300">09160805402</strong> • Session: <strong class="text-emerald-300">2026-27</strong>
+          </p>
+          <p class="text-xs text-slate-400 mt-1">Principal: <strong class="text-pink-300">Brajbala</strong> • Digital School Management System</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center md:items-end gap-2">
+        <div class="bg-slate-900/70 border border-slate-700 rounded-xl px-4 py-2 text-center md:text-right">
+          <div class="text-[11px] text-slate-400 font-semibold">आज की तारीख (Today)</div>
+          <div id="todayDateHome" class="text-sm sm:text-base font-extrabold text-amber-300"></div>
+        </div>
+        <a href="students.html" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:brightness-110 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-lg transition">
+          🚀 Open Student Portal →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Birthday Flash Banner -->
+  <a href="students.html" id="homeBdayBanner" class="hidden bday-glow block rounded-2xl p-3.5 bg-gradient-to-r from-pink-600/90 via-rose-500/90 to-amber-500/90 border border-amber-300/60 shadow-xl">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 text-white">
+        <span class="text-2xl">🎂</span>
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-100">Birthday Alert</div>
+          <div id="homeBdayText" class="text-sm font-bold"></div>
+        </div>
+      </div>
+      <span class="text-xs font-extrabold bg-white text-pink-700 px-3 py-1 rounded-full">View & Wish →</span>
+    </div>
+  </a>
+
+  <!-- Live Stats Strip -->
+  <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Total Students</div>
+      <div id="hTotal" class="text-3xl font-extrabold text-indigo-300 mt-1 tabular-nums">64</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Boys</div>
+      <div id="hBoys" class="text-3xl font-extrabold text-sky-300 mt-1 tabular-nums">33</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Girls</div>
+      <div id="hGirls" class="text-3xl font-extrabold text-pink-300 mt-1 tabular-nums">31</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Class 6</div>
+      <div id="hC6" class="text-3xl font-extrabold text-emerald-300 mt-1 tabular-nums">21</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Class 7</div>
+      <div id="hC7" class="text-3xl font-extrabold text-cyan-300 mt-1 tabular-nums">23</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 text-center">
+      <div class="text-xs font-bold text-slate-400 uppercase">Class 8</div>
+      <div id="hC8" class="text-3xl font-extrabold text-purple-300 mt-1 tabular-nums">20</div>
+    </div>
+  </section>
+
+  <!-- Quick Navigation Module Cards -->
+  <section>
+    <h2 class="text-base sm:text-lg font-extrabold text-white mb-3 flex items-center gap-2">
+      <span>📌</span><span>स्कूल प्रबंधन मॉड्यूल (All Modules)</span>
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="students.html" class="mod-card glass-card rounded-2xl p-5 border-l-4 border-indigo-400 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🎓</span>
+            <span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full">READY</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">Student Portal</h3>
+          <p class="text-xs text-slate-300 mt-1">सभी 64 छात्रों का रिकॉर्ड, Address, Search, A4 ID Cards, WhatsApp Notice, .vcf व Birthday Alerts।</p>
+        </div>
+        <span class="text-xs font-bold text-indigo-300">Open Students →</span>
+      </a>
+
+      <a href="mdm.html" class="mod-card glass-card rounded-2xl p-5 border-l-4 border-amber-400 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🍛</span>
+            <span class="text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">NEXT</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">MDM Register</h3>
+          <p class="text-xs text-slate-300 mt-1">दैनिक उपस्थिति, मेन्यू, राशन खपत (गेहूं/चावल/सब्जी/फल) और मासिक कन्वर्ज़न कॉस्ट रिपोर्ट।</p>
+        </div>
+        <span class="text-xs font-bold text-amber-300">Open MDM →</span>
+      </a>
+
+      <a href="grants.html" class="mod-card glass-card rounded-2xl p-5 border-l-4 border-emerald-400 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">💰</span>
+            <span class="text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2 py-0.5 rounded-full">DRIVE SYNC</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">School Grants</h3>
+          <p class="text-xs text-slate-300 mt-1">Composite / Library / Sports Grant का पूरा हिसाब, खर्च, बकाया और बिल/रसीद फोटो अपलोड।</p>
+        </div>
+        <span class="text-xs font-bold text-emerald-300">Open Grants →</span>
+      </a>
+
+      <a href="reports.html" class="mod-card glass-card rounded-2xl p-5 border-l-4 border-cyan-400 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">📁</span>
+            <span class="text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2 py-0.5 rounded-full">DRIVE SYNC</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">Reports Vault</h3>
+          <p class="text-xs text-slate-300 mt-1">तारीख-वार जमा की गई सभी सरकारी रिपोर्ट्स, PDF/Excel की कॉपी, सर्च व डाउनलोड।</p>
+        </div>
+        <span class="text-xs font-bold text-cyan-300">Open Reports →</span>
+      </a>
+
+      <a href="events.html" class="mod-card glass-card rounded-2xl p-5 border-l-4 border-pink-400 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🎉</span>
+            <span class="text-[10px] font-extrabold bg-pink-500/20 text-pink-300 border border-pink-400/40 px-2 py-0.5 rounded-full">PROGRAMS</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">Today Events</h3>
+          <p class="text-xs text-slate-300 mt-1">स्कूल प्रोग्राम, PTM, Mission LiFE और अन्य गतिविधियों की फोटो, तारीख और संक्षिप्त नोट्स।</p>
+        </div>
+        <span class="text-xs font-bold text-pink-300">Open Events →</span>
+      </a>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-slate-500 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">☁️</span>
+            <span class="text-[10px] font-extrabold bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full">GOOGLE CLOUD</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mt-2">Cloud Sync Status</h3>
+          <p class="text-xs text-slate-300 mt-1">Google Apps Script (`Code.gs`) जुड़ने के बाद रसीदें, रिपोर्ट्स और इवेंट फोटो सीधे स्कूल की Google Drive में सेव होंगी।</p>
+        </div>
+        <span class="text-xs font-bold text-slate-400">Ready for Apps Script</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-800 bg-slate-950/60">
+  <strong class="text-slate-200">UPS Chidrai Khas</strong> (UDISE: 09160805402) • Block Jasrana, Firozabad • Designed By- <strong class="text-amber-300">Mukesh Kumar</strong>
+</footer>
+
+<script>
+const STORAGE_KEY = 'ups_chidrai_khas_students_v4';
+const LOGO_KEY = 'ups_logo_data';
+
+// Today Date
+document.getElementById('todayDateHome').textContent = new Date().toLocaleDateString('hi-IN', {
+  weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+});
+
+// Load custom logo if uploaded in Student Portal
+const savedLogo = localStorage.getItem(LOGO_KEY);
+if (savedLogo) {
+  document.getElementById('homeLogoWrap').innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full" alt="Logo"/>`;
+}
+
+// Load live student stats from localStorage if available
+const savedStudents = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+if (Array.isArray(savedStudents) && savedStudents.length) {
+  document.getElementById('hTotal').textContent = savedStudents.length;
+  document.getElementById('hBoys').textContent = savedStudents.filter(s => s.gender === 'Male').length;
+  document.getElementById('hGirls').textContent = savedStudents.filter(s => s.gender === 'Female').length;
+  document.getElementById('hC6').textContent = savedStudents.filter(s => s.cls === 'Class 6').length;
+  document.getElementById('hC7').textContent = savedStudents.filter(s => s.cls === 'Class 7').length;
+  document.getElementById('hC8').textContent = savedStudents.filter(s => s.cls === 'Class 8').length;
+
+  // Birthday flash check
+  const now = new Date();
+  const td = now.getDate(), tm = now.getMonth() + 1;
+  const todays = [];
+  const monthCount = savedStudents.filter(s => {
+    if (!s.dob) return false;
+    const p = String(s.dob).split(/[\/-]/);
+    if (p.length !== 3) return false;
+    const d = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (m === tm) {
+      if (d === td) todays.push(s.name);
+      return true;
+    }
+    return false;
+  }).length;
+
+  const banner = document.getElementById('homeBdayBanner');
+  const bText = document.getElementById('homeBdayText');
+  if (todays.length > 0) {
+    bText.textContent = `🎉 आज जन्मदिन: ${todays.join(', ')} (इस महीने कुल ${monthCount})`;
+    banner.classList.remove('hidden');
+  } else if (monthCount > 0) {
+    bText.textContent = `✨ इस महीने कुल ${monthCount} छात्रों का जन्मदिन है।`;
+    banner.classList.remove('hidden');
+  }
+}
+</script>
+</body>
+</html>

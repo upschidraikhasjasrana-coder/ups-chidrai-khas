@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School Grants Register | UPS Chidrai Khas 2026-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+  .glass-card { background: rgba(30, 41, 59, 0.82); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.2); }
+  .fancy-btn { transition: all 0.16s ease; }
+  .fancy-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } .glass-card { background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+
+<!-- Shared Top Navigation Bar -->
+<nav class="bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md no-print sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 h-11 overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap text-xs font-bold">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🏠 Home</a>
+      <a href="students.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎓 Students</a>
+      <a href="mdm.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🍛 MDM</a>
+      <a href="reports.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">📁 Reports</a>
+      <a href="grants.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow">💰 Grants</a>
+      <a href="events.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎉 Events</a>
+    </div>
+    <span class="hidden md:inline text-[11px] font-semibold text-amber-300 whitespace-nowrap">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 flex-1 space-y-5">
+  <!-- Header -->
+  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+        <span>💰</span><span>School Grants & Expenditure Register</span>
+      </h1>
+      <p class="text-xs text-slate-300 mt-0.5">UPS Chidrai Khas (UDISE: 09160805402) • Session 2026-27 • Bill/रसीद फोटो सीधे Google Drive में सेव करें</p>
+    </div>
+    <div class="flex flex-wrap gap-2 no-print">
+      <button onclick="openSettings()" class="fancy-btn bg-slate-800 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl">⚙️ Cloud URL</button>
+      <button onclick="syncFromCloud()" class="fancy-btn bg-sky-500 text-slate-950 text-xs font-bold px-3 py-2 rounded-xl">☁️ Sync Sheet</button>
+      <button onclick="exportExcel()" class="fancy-btn bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-2 rounded-xl">📥 Excel</button>
+      <button onclick="window.print()" class="fancy-btn bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl">🖨️ Print</button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-emerald-400">
+      <div class="text-xs font-bold text-slate-400 uppercase">कुल प्राप्त राशि (Total Received)</div>
+      <div id="sumReceived" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1 tabular-nums">₹0</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-rose-400">
+      <div class="text-xs font-bold text-slate-400 uppercase">कुल खर्च (Total Expense)</div>
+      <div id="sumExpense" class="text-2xl sm:text-3xl font-extrabold text-rose-300 mt-1 tabular-nums">₹0</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-amber-400">
+      <div class="text-xs font-bold text-slate-400 uppercase">शेष बकाया (Balance)</div>
+      <div id="sumBalance" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1 tabular-nums">₹0</div>
+    </div>
+  </div>
+
+  <!-- Entry Form -->
+  <section class="glass-card rounded-2xl p-4 sm:p-5 no-print">
+    <h2 class="text-sm sm:text-base font-extrabold text-amber-300 mb-3">➕ नई Grant / खर्च एंट्री जोड़ें (With Receipt Upload)</h2>
+    <form id="grantForm" onsubmit="saveGrant(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div>
+        <label class="font-bold text-slate-300">तारीख (Date)*</label>
+        <input required type="date" id="gDate" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">प्रकार (Type)*</label>
+        <select id="gType" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white">
+          <option value="Expense">खर्च (Expense)</option>
+          <option value="Received">प्राप्त राशि (Grant Received)</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">मद / Grant Head*</label>
+        <select id="gHead" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white">
+          <option>Composite Grant</option>
+          <option>Library Grant</option>
+          <option>Sports Grant</option>
+          <option>SMC / Maintenance</option>
+          <option>TLM Grant</option>
+          <option>Other Grant</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">राशि (₹ Amount)*</label>
+        <input required type="number" step="0.01" min="0" id="gAmount" placeholder="जैसे: 2500" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="font-bold text-slate-300">विवरण (Description / कहाँ खर्च हुआ)*</label>
+        <input required type="text" id="gDesc" placeholder="जैसे: स्टेशनरी व चॉक खरीदारी" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">भुगतान माध्यम / बिल नं.</label>
+        <div class="flex gap-1.5 mt-1">
+          <input type="text" id="gMode" placeholder="PFMS/UPI" value="PFMS/Bank" class="w-1/2 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+          <input type="text" id="gVoucher" placeholder="Bill No" class="w-1/2 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+        </div>
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">बिल / रसीद फोटो (Optional)</label>
+        <input type="file" id="gFile" accept="image/*,.pdf" class="w-full mt-1 p-1.5 rounded-lg bg-slate-900 border border-slate-600 text-slate-200" />
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span id="cloudStatusLbl" class="text-[11px] font-semibold text-slate-400">Local mode — Cloud URL जोड़कर सीधे Drive पर सेव करें।</span>
+        <button type="submit" id="saveBtn" class="fancy-btn bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg">
+          💾 Save Entry
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Filter & Ledger Table -->
+  <section class="glass-card rounded-2xl p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
+      <h2 class="text-sm sm:text-base font-extrabold text-white">📋 Grants Ledger (लेखा विवरण)</h2>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <select id="filterHead" onchange="renderTable()" class="p-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold">
+          <option value="ALL">All Heads</option>
+          <option>Composite Grant</option>
+          <option>Library Grant</option>
+          <option>Sports Grant</option>
+          <option>SMC / Maintenance</option>
+          <option>TLM Grant</option>
+          <option>Other Grant</option>
+        </select>
+        <input type="text" id="filterSearch" oninput="renderTable()" placeholder="Search..." class="p-1.5 px-2.5 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-slate-800/90 text-amber-300 uppercase text-[11px]">
+            <th class="p-2.5">Date</th>
+            <th class="p-2.5">Type</th>
+            <th class="p-2.5">Head</th>
+            <th class="p-2.5">Description</th>
+            <th class="p-2.5">Bill / Mode</th>
+            <th class="p-2.5 text-right">Amount</th>
+            <th class="p-2.5 text-center no-print">Receipt</th>
+            <th class="p-2.5 text-center no-print">Action</th>
+          </tr>
+        </thead>
+        <tbody id="grantTableBody" class="divide-y divide-slate-700/70"></tbody>
+      </table>
+    </div>
+    <div id="emptyRow" class="hidden text-center py-8 text-xs text-slate-400">अभी कोई Grant एंट्री नहीं है। ऊपर फॉर्म से जोड़ें।</div>
+  </section>
+</main>
+
+<!-- Settings Modal for Google Apps Script URL -->
+<div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-3">
+    <div class="flex justify-between items-center">
+      <h3 class="text-base font-extrabold text-amber-300">⚙️ Google Apps Script URL</h3>
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="text-slate-400 hover:text-white font-bold">✕</button>
+    </div>
+    <p class="text-xs text-slate-300">अपने <strong>Code.gs</strong> को Deploy करके मिला हुआ Web App URL यहाँ paste करें:</p>
+    <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 text-xs rounded-lg bg-slate-900 border border-slate-600 text-white" />
+    <div class="flex justify-end gap-2">
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-700 text-xs font-bold">Cancel</button>
+      <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-indigo-500 text-white text-xs font-bold">Save URL</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GRANTS_KEY = 'ups_grants_data_v1';
+const URL_KEY = 'ups_gas_webapp_url';
+let grants = JSON.parse(localStorage.getItem(GRANTS_KEY) || '[]');
+
+document.getElementById('gDate').value = new Date().toISOString().slice(0, 10);
+
+function getGasUrl() { return (localStorage.getItem(URL_KEY) || '').trim(); }
+function updateCloudStatus() {
+  const u = getGasUrl();
+  const lbl = document.getElementById('cloudStatusLbl');
+  if (u) {
+    lbl.textContent = '🟢 Google Drive + Sheet Connected';
+    lbl.className = 'text-[11px] font-bold text-emerald-300';
+  } else {
+    lbl.textContent = 'Local mode — "Cloud URL" पर क्लिक करके Code.gs जोड़ें।';
+    lbl.className = 'text-[11px] font-semibold text-slate-400';
+  }
+}
+
+function openSettings() {
+  document.getElementById('scriptUrlInput').value = getGasUrl();
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+function saveSettings() {
+  localStorage.setItem(URL_KEY, document.getElementById('scriptUrlInput').value.trim());
+  document.getElementById('settingsModal').classList.add('hidden');
+  updateCloudStatus();
+  alert('Google Apps Script URL saved!');
+}
+
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+async function saveGrant(e) {
+  e.preventDefault();
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const fileInput = document.getElementById('gFile');
+  const file = fileInput.files && fileInput.files[0];
+  let fileData = '', fileName = '';
+  if (file) {
+    fileData = await fileToBase64(file);
+    fileName = file.name;
+  }
+
+  const entry = {
+    id: 'GR-' + Date.now(),
+    date: document.getElementById('gDate').value,
+    type: document.getElementById('gType').value,
+    head: document.getElementById('gHead').value,
+    desc: document.getElementById('gDesc').value.trim(),
+    amount: parseFloat(document.getElementById('gAmount').value || '0'),
+    mode: document.getElementById('gMode').value.trim(),
+    voucherNo: document.getElementById('gVoucher').value.trim(),
+    fileName,
+    fileUrl: ''
+  };
+
+  const gasUrl = getGasUrl();
+  if (gasUrl) {
+    try {
+      const resp = await fetch(gasUrl, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addGrant', ...entry, fileData })
+      });
+      const json = await resp.json();
+      if (json && json.ok) {
+        entry.fileUrl = json.fileUrl || '';
+        if (json.fileName) entry.fileName = json.fileName;
+      }
+    } catch (err) {
+      console.warn('Cloud sync failed, saved locally:', err);
+    }
+  } else if (fileData && file.size < 600 * 1024) {
+    entry.fileUrl = fileData;
+  }
+
+  grants.unshift(entry);
+  localStorage.setItem(GRANTS_KEY, JSON.stringify(grants));
+  document.getElementById('grantForm').reset();
+  document.getElementById('gDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('gMode').value = 'PFMS/Bank';
+  btn.disabled = false;
+  btn.textContent = '💾 Save Entry';
+  renderTable();
+}
+
+async function syncFromCloud() {
+  const gasUrl = getGasUrl();
+  if (!gasUrl) { openSettings(); return; }
+  try {
+    const resp = await fetch(`${gasUrl}?action=list&sheet=Grants`);
+    const json = await resp.json();
+    if (json && json.ok && Array.isArray(json.rows)) {
+      grants = json.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0,10), type: r.Type, head: r.Head,
+        desc: r.Description, amount: Number(r.Amount || 0), mode: r.PaymentMode,
+        voucherNo: r.VoucherNo, fileName: r.FileName, fileUrl: r.FileURL
+      }));
+      localStorage.setItem(GRANTS_KEY, JSON.stringify(grants));
+      renderTable();
+      alert('Google Sheet से डेटा Sync हो गया!');
+    }
+  } catch (err) {
+    alert('Sync error: ' + err);
+  }
+}
+
+function deleteGrant(id) {
+  if (!confirm('इस एंट्री को हटाना चाहते हैं?')) return;
+  grants = grants.filter(g => g.id !== id);
+  localStorage.setItem(GRANTS_KEY, JSON.stringify(grants));
+  renderTable();
+}
+
+function renderTable() {
+  const head = document.getElementById('filterHead').value;
+  const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+  const filtered = grants.filter(g => {
+    if (head !== 'ALL' && g.head !== head) return false;
+    if (q && !`${g.desc} ${g.head} ${g.voucherNo} ${g.date}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const rec = grants.filter(g => g.type === 'Received').reduce((a,b) => a + Number(b.amount||0), 0);
+  const exp = grants.filter(g => g.type === 'Expense').reduce((a,b) => a + Number(b.amount||0), 0);
+  document.getElementById('sumReceived').textContent = '₹' + rec.toLocaleString('en-IN');
+  document.getElementById('sumExpense').textContent = '₹' + exp.toLocaleString('en-IN');
+  document.getElementById('sumBalance').textContent = '₹' + (rec - exp).toLocaleString('en-IN');
+
+  const tb = document.getElementById('grantTableBody');
+  const empty = document.getElementById('emptyRow');
+  if (!filtered.length) { tb.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+
+  tb.innerHTML = filtered.map(g => {
+    const isRec = g.type === 'Received';
+    const rLink = g.fileUrl
+      ? `<a href="${g.fileUrl}" target="_blank" class="bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2 py-0.5 rounded font-bold">View</a>`
+      : `<span class="text-slate-500">-</span>`;
+    return `<tr class="hover:bg-slate-800/50">
+      <td class="p-2.5 whitespace-nowrap">${g.date}</td>
+      <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isRec ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${isRec ? 'Received' : 'Expense'}</span></td>
+      <td class="p-2.5 font-semibold">${g.head}</td>
+      <td class="p-2.5">${g.desc}</td>
+      <td class="p-2.5 text-slate-300">${g.voucherNo || '-'} <span class="text-[10px] text-slate-400">(${g.mode || ''})</span></td>
+      <td class="p-2.5 text-right font-extrabold tabular-nums ${isRec ? 'text-emerald-300' : 'text-rose-300'}">${isRec ? '+' : '-'}₹${Number(g.amount||0).toLocaleString('en-IN')}</td>
+      <td class="p-2.5 text-center no-print">${rLink}</td>
+      <td class="p-2.5 text-center no-print"><button onclick="deleteGrant('${g.id}')" class="text-rose-400 hover:text-rose-300 font-bold">🗑️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function exportExcel() {
+  const rows = grants.map((g, i) => ({
+    'S.No.': i + 1, 'Date': g.date, 'Type': g.type, 'Head': g.head,
+    'Description': g.desc, 'Amount': g.amount, 'Mode': g.mode,
+    'Voucher No': g.voucherNo, 'Receipt Link': g.fileUrl || ''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Grants Register');
+  XLSX.writeFile(wb, 'UPS_Chidrai_Khas_Grants_2026_27.xlsx');
+}
+
+updateCloudStatus();
+renderTable();
+</script>
+</body>
+</html>
