@@ -958,179 +958,7 @@ function restoreFullBackup(e) {
       if (d.logo) localStorage.setItem('ups_logo_data', d.logo);
       if (d.sign) localStorage.setItem('ups_sig_data', d.sign);
       
-
-// ====== GOOGLE SHEET LIVE SYNC ======
-const CLOUD_URL_KEY = 'ups_chidrai_cloud_url';
-
-function getCloudUrl() {
-  return (localStorage.getItem(CLOUD_URL_KEY) || localStorage.getItem('ups_gas_url') || localStorage.getItem('ups_cloud_url') || '').trim();
-}
-function updateCloudBadge() {
-  const url = getCloudUrl();
-  const btn = document.getElementById('cloudBtn');
-  const box = document.getElementById('cloudStatusBox');
-  if (url) {
-    if (btn) {
-      btn.textContent = '🟢 Sheet Connected';
-      btn.className = 'fancy-btn bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg';
-    }
-    if (box) {
-      box.textContent = '🟢 Google Sheet Connected (Live Sync ON)';
-      box.className = 'p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-bold';
-    }
-  } else {
-    if (btn) {
-      btn.textContent = '☁️ Sheet Sync';
-      btn.className = 'fancy-btn bg-gradient-to-r from-sky-400 to-blue-600 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg';
-    }
-    if (box) {
-      box.textContent = '⚪ Not Connected — Paste Web App URL below';
-      box.className = 'p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 font-semibold';
-    }
-  }
-}
-function openCloudModal() {
-  document.getElementById('cloudUrlInput').value = getCloudUrl();
-  updateCloudBadge();
-  openModal('cloudModal');
-}
-function saveCloudUrl() {
-  const url = document.getElementById('cloudUrlInput').value.trim();
-  if (!url || !url.startsWith('https://script.google.com/')) {
-    showToast('⚠️ Valid Apps Script /exec URL paste karein!');
-    return;
-  }
-  localStorage.setItem(CLOUD_URL_KEY, url);
-  updateCloudBadge();
-  showToast('✅ Cloud URL saved! Syncing...');
-  syncStudentsFromSheet(true);
-}
-function mapRecToSheet(s, idx) {
-  return {
-    ID: s.id || ('ST-' + (s.srNo || (idx + 1))),
-    RollNo: s.rollNo || '-',
-    AdmissionNo: s.srNo || '',
-    AdmissionDate: s.doa || '',
-    StudentName: s.name || '',
-    Gender: s.gender || '',
-    Class: s.cls || '',
-    DOB: s.dob || '',
-    Category: s.caste || '',
-    FatherName: s.father || '',
-    MotherName: s.mother || '',
-    PEN: s.pen || '',
-    APAAR_ID: s.apaar || '',
-    MobileNo: s.mobile || '',
-    Address: s.address || '',
-    PhotoURL: s.photoUrl || ''
-  };
-}
-function mapSheetToRec(r, idx) {
-  return {
-    id: r.ID || r.id || ('ST-' + (r.AdmissionNo || (idx + 1))),
-    sno: idx + 1,
-    rollNo: r.RollNo || r.rollNo || '-',
-    srNo: String(r.AdmissionNo || r.srNo || ''),
-    doa: r.AdmissionDate || r.doa || '',
-    name: r.StudentName || r.name || '',
-    gender: r.Gender || r.gender || 'Female',
-    cls: r.Class || r.cls || 'Class 6',
-    dob: r.DOB || r.dob || '',
-    caste: r.Category || r.caste || '4-OBC',
-    cwsn: r.CWSN || r.cwsn || 'No',
-    father: r.FatherName || r.father || '',
-    mother: r.MotherName || r.mother || '',
-    uniqueNo: r.UniqueNo || r.uniqueNo || '',
-    pen: String(r.PEN || r.pen || ''),
-    apaar: String(r.APAAR_ID || r.apaar || ''),
-    mobile: String(r.MobileNo || r.mobile || ''),
-    address: r.Address || r.address || '',
-    photoUrl: r.PhotoURL || r.photoUrl || ''
-  };
-}
-async function syncStudentsFromSheet(showMsg=false) {
-  const url = getCloudUrl();
-  if (!url) { if (showMsg) openCloudModal(); return; }
-  try {
-    if (showMsg) showToast('🔄 Google Sheet se data aa raha hai...');
-    const res = await fetch(url + '?action=list&sheet=Students');
-    const json = await res.json();
-    if (json && json.ok && Array.isArray(json.rows)) {
-      if (json.rows.length > 0) {
-        students = json.rows.map((r, i) => mapSheetToRec(r, i));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-        render();
-        if (showMsg) showToast(`✅ ${students.length} students Sheet se sync ho gaye!`);
-      } else {
-        if (showMsg) showToast('ℹ️ Sheet abhi blank hai — "Upload All Students" button dabayein!');
-      }
-    }
-  } catch (err) {
-    if (showMsg) showToast('⚠️ Sync error: Internet ya Cloud URL check karein.');
-  }
-}
-async function pushSingleStudentToSheet(rec, action) {
-  const url = getCloudUrl();
-  if (!url) return;
-  try {
-    const payload = Object.assign({ action: action }, mapRecToSheet(rec, 0));
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    if (json && json.ok) showToast('✅ Google Sheet mein save ho gaya!');
-  } catch (err) {
-    showToast('⚠️ Sheet save fail — Local mein safe hai.');
-  }
-}
-async function deleteStudentFromSheet(id) {
-  const url = getCloudUrl();
-  if (!url) return;
-  try {
-    await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'deleteStudent', id: id })
-    });
-    showToast('✅ Google Sheet se delete ho gaya!');
-  } catch (err) {
-    showToast('⚠️ Sheet delete sync fail.');
-  }
-}
-async function pushAllStudentsToSheet() {
-  const url = getCloudUrl();
-  if (!url) { showToast('⚠️ Pehle Cloud URL save karein!'); return; }
-  const btn = document.getElementById('pushAllBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Uploading...'; }
-  try {
-    const payload = {
-      action: 'bulkImportStudents',
-      students: students.map((s, i) => mapRecToSheet(s, i))
-    };
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    if (json && json.ok) {
-      showToast(`🚀 ${json.imported} students Google Sheet mein upload ho gaye!`);
-      closeAllModals();
-    } else {
-      showToast('⚠️ Upload error: ' + (json.error || 'Check Code.gs'));
-    }
-  } catch (err) {
-    showToast('⚠️ Network/URL error!');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🚀 Upload All Students to Sheet'; }
-  }
-}
-// ====== END GOOGLE SHEET LIVE SYNC ======
-
-applyHeaderLogo(); render(); updateBirthdayBanner();
-updateCloudBadge(); syncStudentsFromSheet(false); closeAllModals();
+applyHeaderLogo(); render(); updateBirthdayBanner(); closeAllModals();
       showToast('✅ Backup restored successfully!');
     } catch { showToast('Invalid backup file!'); }
   };
@@ -1180,7 +1008,7 @@ function saveStudent(e) {
   if (i>=0) { rec.id = students[i].id || ('ST-' + (rec.srNo || Date.now())); students[i]=rec; }
   else { rec.id = 'ST-' + (rec.srNo || Date.now()); students.push(rec); }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-  closeAllModals(); render(); showToast('Student saved locally! Syncing to Sheet...');
+  closeAllModals(); render(); showToast('Student saved! Syncing to Sheet...');
   pushSingleStudentToSheet(rec, i>=0 ? 'updateStudent' : 'addStudent');
 }
 function deleteCurrentStudent() {
@@ -1189,7 +1017,7 @@ function deleteCurrentStudent() {
   const delId = selectedStudent.id || ('ST-' + selectedStudent.srNo);
   students = students.filter(s => s !== selectedStudent);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-  closeAllModals(); render(); showToast('Deleted locally! Updating Sheet...');
+  closeAllModals(); render(); showToast('Deleted! Updating Sheet...');
   deleteStudentFromSheet(delId);
 }
 function openBrandingModal() { openModal('brandingModal'); }
@@ -1360,6 +1188,178 @@ function openBirthdayModal() {
   openModal('birthdayModal');
 }
 applyHeaderLogo(); render(); updateBirthdayBanner();
+
+// ====== GOOGLE SHEET LIVE SYNC ======
+const CLOUD_URL_KEY = 'ups_chidrai_cloud_url';
+
+function getCloudUrl() {
+  return (localStorage.getItem(CLOUD_URL_KEY) || localStorage.getItem('ups_gas_url') || localStorage.getItem('ups_cloud_url') || '').trim();
+}
+function updateCloudBadge() {
+  const url = getCloudUrl();
+  const btn = document.getElementById('cloudBtn');
+  const box = document.getElementById('cloudStatusBox');
+  if (url) {
+    if (btn) {
+      btn.textContent = '🟢 Sheet Connected';
+      btn.className = 'fancy-btn bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg';
+    }
+    if (box) {
+      box.textContent = '🟢 Google Sheet Connected (Live Sync ON)';
+      box.className = 'p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-bold';
+    }
+  } else {
+    if (btn) {
+      btn.textContent = '☁️ Sheet Sync';
+      btn.className = 'fancy-btn bg-gradient-to-r from-sky-400 to-blue-600 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg';
+    }
+    if (box) {
+      box.textContent = '⚪ Not Connected — Paste Web App URL below';
+      box.className = 'p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 font-semibold';
+    }
+  }
+}
+function openCloudModal() {
+  document.getElementById('cloudUrlInput').value = getCloudUrl();
+  updateCloudBadge();
+  openModal('cloudModal');
+}
+function saveCloudUrl() {
+  const url = document.getElementById('cloudUrlInput').value.trim();
+  if (!url || !url.startsWith('https://script.google.com/')) {
+    showToast('⚠️ Valid Apps Script /exec URL paste karein!');
+    return;
+  }
+  localStorage.setItem(CLOUD_URL_KEY, url);
+  updateCloudBadge();
+  showToast('✅ Cloud URL saved! Syncing...');
+  syncStudentsFromSheet(true);
+}
+function mapRecToSheet(s, idx) {
+  return {
+    ID: s.id || ('ST-' + (s.srNo || (idx + 1))),
+    RollNo: s.rollNo || '-',
+    AdmissionNo: s.srNo || '',
+    AdmissionDate: s.doa || '',
+    StudentName: s.name || '',
+    Gender: s.gender || '',
+    Class: s.cls || '',
+    DOB: s.dob || '',
+    Category: s.caste || '',
+    FatherName: s.father || '',
+    MotherName: s.mother || '',
+    PEN: s.pen || '',
+    APAAR_ID: s.apaar || '',
+    MobileNo: s.mobile || '',
+    Address: s.address || '',
+    PhotoURL: s.photoUrl || ''
+  };
+}
+function mapSheetToRec(r, idx) {
+  return {
+    id: r.ID || r.id || ('ST-' + (r.AdmissionNo || (idx + 1))),
+    sno: idx + 1,
+    rollNo: r.RollNo || r.rollNo || '-',
+    srNo: String(r.AdmissionNo || r.srNo || ''),
+    doa: r.AdmissionDate || r.doa || '',
+    name: r.StudentName || r.name || '',
+    gender: r.Gender || r.gender || 'Female',
+    cls: r.Class || r.cls || 'Class 6',
+    dob: r.DOB || r.dob || '',
+    caste: r.Category || r.caste || '4-OBC',
+    cwsn: r.CWSN || r.cwsn || 'No',
+    father: r.FatherName || r.father || '',
+    mother: r.MotherName || r.mother || '',
+    uniqueNo: r.UniqueNo || r.uniqueNo || '',
+    pen: String(r.PEN || r.pen || ''),
+    apaar: String(r.APAAR_ID || r.apaar || ''),
+    mobile: String(r.MobileNo || r.mobile || ''),
+    address: r.Address || r.address || '',
+    photoUrl: r.PhotoURL || r.photoUrl || ''
+  };
+}
+async function syncStudentsFromSheet(showMsg=false) {
+  const url = getCloudUrl();
+  if (!url) { if (showMsg) openCloudModal(); return; }
+  try {
+    if (showMsg) showToast('🔄 Google Sheet se data aa raha hai...');
+    const res = await fetch(url + '?action=list&sheet=Students');
+    const json = await res.json();
+    if (json && json.ok && Array.isArray(json.rows)) {
+      if (json.rows.length > 0) {
+        students = json.rows.map((r, i) => mapSheetToRec(r, i));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+        render();
+        if (showMsg) showToast(`✅ ${students.length} students Sheet se sync ho gaye!`);
+      } else {
+        if (showMsg) showToast('ℹ️ Sheet abhi blank hai — "Upload All Students" button dabayein!');
+      }
+    }
+  } catch (err) {
+    if (showMsg) showToast('⚠️ Sync error: Internet ya Cloud URL check karein.');
+  }
+}
+async function pushSingleStudentToSheet(rec, action) {
+  const url = getCloudUrl();
+  if (!url) return;
+  try {
+    const payload = Object.assign({ action: action }, mapRecToSheet(rec, 0));
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json && json.ok) showToast('✅ Google Sheet mein save ho gaya!');
+  } catch (err) {
+    showToast('⚠️ Sheet save fail — Local mein safe hai.');
+  }
+}
+async function deleteStudentFromSheet(id) {
+  const url = getCloudUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'deleteStudent', id: id })
+    });
+    showToast('✅ Google Sheet se delete ho gaya!');
+  } catch (err) {
+    showToast('⚠️ Sheet delete sync fail.');
+  }
+}
+async function pushAllStudentsToSheet() {
+  const url = getCloudUrl();
+  if (!url) { showToast('⚠️ Pehle Cloud URL save karein!'); return; }
+  const btn = document.getElementById('pushAllBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Uploading...'; }
+  try {
+    const payload = {
+      action: 'bulkImportStudents',
+      students: students.map((s, i) => mapRecToSheet(s, i))
+    };
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      showToast(`🚀 ${json.imported} students Google Sheet mein upload ho gaye!`);
+      closeAllModals();
+    } else {
+      showToast('⚠️ Upload error: ' + (json.error || 'Check Code.gs'));
+    }
+  } catch (err) {
+    showToast('⚠️ Network/URL error!');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🚀 Upload All Students to Sheet'; }
+  }
+}
+// ====== END GOOGLE SHEET LIVE SYNC ======
+updateCloudBadge();
+syncStudentsFromSheet(false);
 </script>
 </body>
 </html>
