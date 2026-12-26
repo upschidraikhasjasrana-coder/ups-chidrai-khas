@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ups-chidrai-khas-v1';
+const CACHE_NAME = 'ups-chidrai-khas-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const ASSETS = [
   './reports.html',
   './grants.html',
   './events.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
