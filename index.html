@@ -14,6 +14,11 @@
   .mod-card { transition: all 0.2s ease; }
   .mod-card:hover { transform: translateY(-4px); border-color: rgba(244, 114, 182, 0.55); box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.35); }
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4f46e5" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="UPS Chidrai" />
 </head>
 <body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
 
@@ -336,6 +341,13 @@ updateClock();
 setInterval(updateClock, 30000);
 updateCloudBadge();
 renderDashboard();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

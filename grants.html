@@ -14,6 +14,11 @@
   .fancy-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
   @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } .glass-card { background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; } }
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4f46e5" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="UPS Chidrai" />
 </head>
 <body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
 
@@ -349,6 +354,13 @@ function exportExcel() {
 
 updateCloudStatus();
 renderTable();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
