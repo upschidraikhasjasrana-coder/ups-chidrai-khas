@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home Dashboard | UPS Chidrai Khas 2026-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+  .glass-card { background: rgba(30, 41, 59, 0.82); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.2); }
+  .fancy-btn { transition: all 0.18s ease; }
+  .fancy-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .mod-card { transition: all 0.2s ease; }
+  .mod-card:hover { transform: translateY(-4px); border-color: rgba(244, 114, 182, 0.55); box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.35); }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+
+<!-- Shared Top Navigation Bar -->
+<nav class="bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 h-11 overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap text-xs font-bold">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow">🏠 Home</a>
+      <a href="students.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎓 Students</a>
+      <a href="mdm.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🍛 MDM</a>
+      <a href="reports.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">📁 Reports</a>
+      <a href="grants.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">💰 Grants</a>
+      <a href="events.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎉 Events</a>
+    </div>
+    <span class="hidden md:inline text-[11px] font-semibold text-amber-300 whitespace-nowrap">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-6 flex-1 space-y-6">
+  <!-- Hero School Banner -->
+  <section class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-64 h-64 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold">
+          <span>🏫</span><span>परिषदीय उच्च प्राथमिक विद्यालय • Session 2026-27</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          UPS CHIDRAI KHAS
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Block- Jasrana, District Firozabad (U.P.) &nbsp;|&nbsp; <span class="text-cyan-300 font-bold">UDISE: 09160805402</span> &nbsp;|&nbsp; Class 6–8
+        </p>
+        <p id="liveDateClock" class="text-[11px] text-slate-400 font-semibold pt-0.5"></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openSettings()" class="fancy-btn bg-slate-800 border border-slate-600 text-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl shadow">⚙️ Cloud URL</button>
+        <button onclick="syncAllFromCloud()" id="syncAllBtn" class="fancy-btn bg-gradient-to-r from-indigo-500 to-pink-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg">☁️ Sync All Data</button>
+      </div>
+    </div>
+    <div class="relative mt-4 pt-3 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span id="cloudBadge" class="font-semibold text-slate-400">Checking Cloud status...</span>
+      <span class="text-slate-400 text-[11px]">Digital School Management Portal</span>
+    </div>
+  </section>
+
+  <!-- Live KPI Summary Strip -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <a href="mdm.html" class="glass-card rounded-2xl p-4 border-l-4 border-amber-400 hover:bg-slate-800/80 transition">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">इस माह MDM भोजन (Meals)</div>
+      <div id="kpiMdmMeals" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1 tabular-nums">0</div>
+      <div id="kpiMdmDays" class="text-[11px] text-slate-400 mt-0.5">0 कार्यदिवस दर्ज</div>
+    </a>
+    <a href="grants.html" class="glass-card rounded-2xl p-4 border-l-4 border-emerald-400 hover:bg-slate-800/80 transition">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">Grants शेष बकाया (Balance)</div>
+      <div id="kpiGrantBal" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1 tabular-nums">₹0</div>
+      <div id="kpiGrantSub" class="text-[11px] text-slate-400 mt-0.5">0 एंट्री दर्ज</div>
+    </a>
+    <a href="reports.html" class="glass-card rounded-2xl p-4 border-l-4 border-cyan-400 hover:bg-slate-800/80 transition">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कुल जमा रिपोर्ट्स (Vault)</div>
+      <div id="kpiReports" class="text-2xl sm:text-3xl font-extrabold text-cyan-300 mt-1 tabular-nums">0</div>
+      <div id="kpiReportsSub" class="text-[11px] text-slate-400 mt-0.5">0 Drive फाइलें</div>
+    </a>
+    <a href="events.html" class="glass-card rounded-2xl p-4 border-l-4 border-pink-400 hover:bg-slate-800/80 transition">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कुल इवेंट्स (Programs)</div>
+      <div id="kpiEvents" class="text-2xl sm:text-3xl font-extrabold text-pink-300 mt-1 tabular-nums">0</div>
+      <div id="kpiEventsSub" class="text-[11px] text-slate-400 mt-0.5">0 फोटो अपलोड</div>
+    </a>
+  </section>
+
+  <!-- 5 Core Modules Grid -->
+  <section class="space-y-3">
+    <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+      <span>🚀</span><span>School Modules (मुख्य मॉड्यूल)</span>
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="students.html" class="mod-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">🎓</div>
+          <h3 class="text-base font-extrabold text-white mt-3">Students Portal</h3>
+          <p class="text-xs text-slate-300 mt-1">छात्र खोज, कक्षा-वार फ़िल्टर, ID कार्ड प्रिंट, WhatsApp नोटिस और जन्मदिन अलर्ट।</p>
+        </div>
+        <span class="text-xs font-bold text-indigo-300">Open Students →</span>
+      </a>
+
+      <a href="mdm.html" class="mod-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">🍛</div>
+          <h3 class="text-base font-extrabold text-white mt-3">MDM Register & Stock</h3>
+          <p class="text-xs text-slate-300 mt-1">दैनिक मेन्यू (ऑटो), छात्र संख्या से गेहूँ/चावल व कन्वर्ज़न कॉस्ट कैलकुलेशन और मासिक Excel/Print।</p>
+        </div>
+        <span class="text-xs font-bold text-amber-300">Open MDM →</span>
+      </a>
+
+      <a href="reports.html" class="mod-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-2xl">📁</div>
+          <h3 class="text-base font-extrabold text-white mt-3">Reports Vault</h3>
+          <p class="text-xs text-slate-300 mt-1">तारीख-वार सरकारी रिपोर्ट्स (PDF/Excel/Image) Google Drive में सुरक्षित सेव और डाउनलोड करें।</p>
+        </div>
+        <span class="text-xs font-bold text-cyan-300">Open Reports →</span>
+      </a>
+
+      <a href="grants.html" class="mod-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl">💰</div>
+          <h3 class="text-base font-extrabold text-white mt-3">School Grants Register</h3>
+          <p class="text-xs text-slate-300 mt-1">Composite, Library, Sports व अन्य ग्रांट का लेखा-जोखा और बिल/रसीद फोटो अपलोड।</p>
+        </div>
+        <span class="text-xs font-bold text-emerald-300">Open Grants →</span>
+      </a>
+
+      <a href="events.html" class="mod-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-2xl">🎉</div>
+          <h3 class="text-base font-extrabold text-white mt-3">Today Events & Programs</h3>
+          <p class="text-xs text-slate-300 mt-1">स्कूल प्रोग्राम, PTM, Mission LiFE और गतिविधियों की फोटो, नोट्स व WhatsApp शेयर।</p>
+        </div>
+        <span class="text-xs font-bold text-pink-300">Open Events →</span>
+      </a>
+
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3 border-dashed border-slate-600/80">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-slate-700/60 border border-slate-500/40 flex items-center justify-center text-2xl">☁️</div>
+          <h3 class="text-base font-extrabold text-amber-300 mt-3">Cloud Setup & Backup</h3>
+          <p class="text-xs text-slate-300 mt-1">एक ही <strong class="text-white">Code.gs Web App URL</strong> से सभी मॉड्यूल स्कूल के Google Drive व Sheet से जुड़ते हैं।</p>
+        </div>
+        <button onclick="openSettings()" class="text-left text-xs font-bold text-amber-300 hover:underline">Configure Cloud URL →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activity Preview -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="glass-card rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-extrabold text-pink-300">🎉 नवीनतम कार्यक्रम (Recent Events)</h3>
+        <a href="events.html" class="text-[11px] font-bold text-slate-400 hover:text-white">View all →</a>
+      </div>
+      <div id="recentEvents" class="space-y-2 text-xs text-slate-300"></div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-extrabold text-cyan-300">📁 नवीनतम रिपोर्ट्स (Recent Reports)</h3>
+        <a href="reports.html" class="text-[11px] font-bold text-slate-400 hover:text-white">View all →</a>
+      </div>
+      <div id="recentReports" class="space-y-2 text-xs text-slate-300"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-slate-800/80 py-3 text-center text-[11px] text-slate-500">
+  UPS Chidrai Khas (UDISE: 09160805402) • Block Jasrana, Firozabad • Session 2026-27
+</footer>
+
+<!-- Settings Modal for Google Apps Script URL -->
+<div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-3">
+    <div class="flex justify-between items-center">
+      <h3 class="text-base font-extrabold text-amber-300">⚙️ Google Apps Script URL</h3>
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="text-slate-400 hover:text-white font-bold">✕</button>
+    </div>
+    <p class="text-xs text-slate-300">अपने <strong>Code.gs</strong> को Deploy करके मिला हुआ Web App URL यहाँ paste करें:</p>
+    <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 text-xs rounded-lg bg-slate-900 border border-slate-600 text-white" />
+    <div class="flex justify-end gap-2">
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-700 text-xs font-bold">Cancel</button>
+      <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-indigo-500 text-white text-xs font-bold">Save URL</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const URL_KEY = 'ups_gas_webapp_url';
+const GRANTS_KEY = 'ups_grants_data_v1';
+const MDM_KEY = 'ups_mdm_data_v1';
+const REPORTS_KEY = 'ups_reports_data_v1';
+const EVENTS_KEY = 'ups_events_data_v1';
+
+function getGasUrl() { return (localStorage.getItem(URL_KEY) || '').trim(); }
+
+function updateClock() {
+  const now = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+  document.getElementById('liveDateClock').textContent = now.toLocaleDateString('hi-IN', opts);
+}
+
+function updateCloudBadge() {
+  const u = getGasUrl();
+  const el = document.getElementById('cloudBadge');
+  if (u) {
+    el.textContent = '🟢 Google Sheet + Drive Connected (UPS_Chidrai_Khas_2026_27)';
+    el.className = 'font-bold text-emerald-300';
+  } else {
+    el.textContent = '🟡 Local mode — "Cloud URL" से अपना Code.gs लिंक जोड़ें।';
+    el.className = 'font-semibold text-amber-300';
+  }
+}
+
+function openSettings() {
+  document.getElementById('scriptUrlInput').value = getGasUrl();
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+
+function saveSettings() {
+  localStorage.setItem(URL_KEY, document.getElementById('scriptUrlInput').value.trim());
+  document.getElementById('settingsModal').classList.add('hidden');
+  updateCloudBadge();
+  alert('Google Apps Script URL saved! Ab sabhi pages Google Sheet se connect hain.');
+}
+
+function renderDashboard() {
+  const curMonth = new Date().toISOString().slice(0, 7);
+  const mdm = JSON.parse(localStorage.getItem(MDM_KEY) || '[]');
+  const grants = JSON.parse(localStorage.getItem(GRANTS_KEY) || '[]');
+  const reports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+  const events = JSON.parse(localStorage.getItem(EVENTS_KEY) || '[]');
+
+  // MDM KPI (current month)
+  const monthMdm = mdm.filter(r => (r.date || '').startsWith(curMonth));
+  const meals = monthMdm.reduce((a, b) => a + Number(b.students || 0), 0);
+  document.getElementById('kpiMdmMeals').textContent = meals.toLocaleString('en-IN');
+  document.getElementById('kpiMdmDays').textContent = `${monthMdm.length} कार्यदिवस दर्ज`;
+
+  // Grants KPI
+  const rec = grants.filter(g => g.type === 'Received').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const exp = grants.filter(g => g.type === 'Expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+  document.getElementById('kpiGrantBal').textContent = '₹' + (rec - exp).toLocaleString('en-IN');
+  document.getElementById('kpiGrantSub').textContent = `${grants.length} एंट्री दर्ज`;
+
+  // Reports KPI
+  document.getElementById('kpiReports').textContent = reports.length;
+  document.getElementById('kpiReportsSub').textContent = `${reports.filter(r => r.fileUrl).length} Drive फाइलें`;
+
+  // Events KPI
+  document.getElementById('kpiEvents').textContent = events.length;
+  document.getElementById('kpiEventsSub').textContent = `${events.filter(e => e.fileUrl).length} फोटो अपलोड`;
+
+  // Recent Events
+  const evBox = document.getElementById('recentEvents');
+  if (!events.length) {
+    evBox.innerHTML = `<div class="text-slate-500 py-2">अभी कोई इवेंट दर्ज नहीं है।</div>`;
+  } else {
+    evBox.innerHTML = events.slice(0, 3).map(e => `
+      <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-700/70 flex items-center justify-between gap-2">
+        <div class="truncate">
+          <div class="font-bold text-white truncate">${e.title}</div>
+          <div class="text-[11px] text-slate-400">${e.category || 'Program'}</div>
+        </div>
+        <span class="text-[10px] font-bold text-amber-300 whitespace-nowrap">${e.date || ''}</span>
+      </div>`).join('');
+  }
+
+  // Recent Reports
+  const rpBox = document.getElementById('recentReports');
+  if (!reports.length) {
+    rpBox.innerHTML = `<div class="text-slate-500 py-2">अभी कोई रिपोर्ट दर्ज नहीं है।</div>`;
+  } else {
+    rpBox.innerHTML = reports.slice(0, 3).map(r => `
+      <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-700/70 flex items-center justify-between gap-2">
+        <div class="truncate">
+          <div class="font-bold text-white truncate">${r.title}</div>
+          <div class="text-[11px] text-slate-400">${r.category || 'Report'}</div>
+        </div>
+        <span class="text-[10px] font-bold text-cyan-300 whitespace-nowrap">${r.date || ''}</span>
+      </div>`).join('');
+  }
+}
+
+async function syncAllFromCloud() {
+  const gasUrl = getGasUrl();
+  if (!gasUrl) { openSettings(); return; }
+  const btn = document.getElementById('syncAllBtn');
+  btn.disabled = true;
+  btn.textContent = 'Syncing...';
+  try {
+    const [gRes, mRes, rRes, eRes] = await Promise.all([
+      fetch(`${gasUrl}?action=list&sheet=Grants`).then(r => r.json()).catch(() => null),
+      fetch(`${gasUrl}?action=list&sheet=MDM`).then(r => r.json()).catch(() => null),
+      fetch(`${gasUrl}?action=list&sheet=Reports`).then(r => r.json()).catch(() => null),
+      fetch(`${gasUrl}?action=list&sheet=Events`).then(r => r.json()).catch(() => null)
+    ]);
+    if (gRes && gRes.ok && Array.isArray(gRes.rows)) {
+      localStorage.setItem(GRANTS_KEY, JSON.stringify(gRes.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0,10), type: r.Type, head: r.Head,
+        desc: r.Description, amount: Number(r.Amount || 0), mode: r.PaymentMode,
+        voucherNo: r.VoucherNo, fileName: r.FileName, fileUrl: r.FileURL
+      }))));
+    }
+    if (mRes && mRes.ok && Array.isArray(mRes.rows)) {
+      localStorage.setItem(MDM_KEY, JSON.stringify(mRes.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0,10), menu: r.Menu || '',
+        students: Number(r.Students || 0), wheatKg: Number(r.WheatKg || 0),
+        riceKg: Number(r.RiceKg || 0), conversionCost: Number(r.ConversionCost || 0),
+        fruitMilk: r.FruitMilk || '', remarks: r.Remarks || ''
+      }))));
+    }
+    if (rRes && rRes.ok && Array.isArray(rRes.rows)) {
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(rRes.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0,10), category: r.Category || 'General',
+        title: r.Title || '', remarks: r.Remarks || '', fileName: r.FileName || '', fileUrl: r.FileURL || ''
+      }))));
+    }
+    if (eRes && eRes.ok && Array.isArray(eRes.rows)) {
+      localStorage.setItem(EVENTS_KEY, JSON.stringify(eRes.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0,10), category: r.Category || 'School Program',
+        title: r.Title || '', note: r.Note || '', fileName: r.FileName || '', fileUrl: r.FileURL || ''
+      }))));
+    }
+    renderDashboard();
+    alert('सभी मॉड्यूल्स Google Sheet से Sync हो गए!');
+  } catch (err) {
+    alert('Sync error: ' + err);
+  }
+  btn.disabled = false;
+  btn.textContent = '☁️ Sync All Data';
+}
+
+updateClock();
+setInterval(updateClock, 30000);
+updateCloudBadge();
+renderDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MDM Register & Stock Tracker | UPS Chidrai Khas 2026-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+  .glass-card { background: rgba(30, 41, 59, 0.82); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.2); }
+  .fancy-btn { transition: all 0.16s ease; }
+  .fancy-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .glass-card { background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    table th, table td { border: 1px solid #94a3b8 !important; color: #000 !important; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+
+<!-- Shared Top Navigation Bar -->
+<nav class="bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md no-print sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 h-11 overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap text-xs font-bold">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🏠 Home</a>
+      <a href="students.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎓 Students</a>
+      <a href="mdm.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow">🍛 MDM</a>
+      <a href="reports.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">📁 Reports</a>
+      <a href="grants.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">💰 Grants</a>
+      <a href="events.html" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-200 hover:bg-slate-800 hover:text-white transition">🎉 Events</a>
+    </div>
+    <span class="hidden md:inline text-[11px] font-semibold text-amber-300 whitespace-nowrap">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 flex-1 space-y-5">
+  <!-- Header -->
+  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+        <span>🍛</span><span>MDM Register & Stock Tracker (कक्षा 6–8)</span>
+      </h1>
+      <p class="text-xs text-slate-300 mt-0.5">UPS Chidrai Khas (UDISE: 09160805402) • Session 2026-27 • दैनिक उपस्थिति, मेन्यू, राशन खपत और मासिक रिपोर्ट</p>
+    </div>
+    <div class="flex flex-wrap gap-2 no-print">
+      <button onclick="openSettings()" class="fancy-btn bg-slate-800 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl">⚙️ Cloud / Rates</button>
+      <button onclick="syncFromCloud()" class="fancy-btn bg-sky-500 text-slate-950 text-xs font-bold px-3 py-2 rounded-xl">☁️ Sync Sheet</button>
+      <button onclick="exportExcel()" class="fancy-btn bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-2 rounded-xl">📥 Excel</button>
+      <button onclick="window.print()" class="fancy-btn bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl">🖨️ Print A4</button>
+    </div>
+  </div>
+
+  <!-- Monthly Summary Strip -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-amber-400">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कुल छात्र-दिवस (Meals)</div>
+      <div id="sumStudents" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1 tabular-nums">0</div>
+      <div id="sumDaysLbl" class="text-[10px] text-slate-400 mt-0.5">0 कार्यदिवस</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-emerald-400">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कुल गेहूँ खपत (Wheat)</div>
+      <div id="sumWheat" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1 tabular-nums">0.00 kg</div>
+      <div class="text-[10px] text-slate-400 mt-0.5" id="wheatRateLbl">@ 150g / छात्र</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-cyan-400">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कुल चावल खपत (Rice)</div>
+      <div id="sumRice" class="text-2xl sm:text-3xl font-extrabold text-cyan-300 mt-1 tabular-nums">0.00 kg</div>
+      <div class="text-[10px] text-slate-400 mt-0.5" id="riceRateLbl">@ 150g / छात्र</div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-pink-400">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">कन्वर्ज़न कॉस्ट (Total)</div>
+      <div id="sumCost" class="text-2xl sm:text-3xl font-extrabold text-pink-300 mt-1 tabular-nums">₹0.00</div>
+      <div class="text-[10px] text-slate-400 mt-0.5" id="costRateLbl">@ ₹8.17 / छात्र</div>
+    </div>
+  </div>
+
+  <!-- Daily Entry Form -->
+  <section class="glass-card rounded-2xl p-4 sm:p-5 no-print">
+    <h2 class="text-sm sm:text-base font-extrabold text-amber-300 mb-3">➕ दैनिक MDM एंट्री जोड़ें (ऑटो कैलकुलेशन)</h2>
+    <form id="mdmForm" onsubmit="saveMDM(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div>
+        <label class="font-bold text-slate-300">तारीख (Date)*</label>
+        <input required type="date" id="mDate" onchange="autoSelectMenuByDay()" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">मेन्यू (Menu)*</label>
+        <input required type="text" id="mMenu" list="menuSuggestions" placeholder="जैसे: रोटी, सब्जी, सोयाबीन" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+        <datalist id="menuSuggestions">
+          <option value="रोटी, सोयाबीन-सब्जी व ताजे फल"></option>
+          <option value="दाल-चावल (सब्जी युक्त)"></option>
+          <option value="सब्जी-चावल व दूध"></option>
+          <option value="रोटी-दाल"></option>
+          <option value="तहरी (मौसमी सब्जी व सोयाबीन)"></option>
+          <option value="रोटी-सब्जी / दाल-चावल (शनिवार)"></option>
+        </datalist>
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">लाभार्थी छात्र संख्या (Students)*</label>
+        <input required type="number" min="0" id="mStudents" oninput="calcRationPreview()" placeholder="जैसे: 52" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">अनाज प्रकार (Grain Type)*</label>
+        <select id="mGrainType" onchange="calcRationPreview()" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white">
+          <option value="Wheat">गेहूँ (Wheat)</option>
+          <option value="Rice">चावल (Rice)</option>
+          <option value="Both">दोनों (50%-50%)</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">गेहूँ खपत (kg)</label>
+        <input type="number" step="0.001" min="0" id="mWheat" value="0" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-emerald-300 font-bold" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">चावल खपत (kg)</label>
+        <input type="number" step="0.001" min="0" id="mRice" value="0" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-cyan-300 font-bold" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">कन्वर्ज़न कॉस्ट (₹)</label>
+        <input type="number" step="0.01" min="0" id="mCost" value="0" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-pink-300 font-bold" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">फल / दूध (Fruit/Milk)</label>
+        <input type="text" id="mFruitMilk" placeholder="जैसे: केला / 200ml दूध" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div class="sm:col-span-2 lg:col-span-3">
+        <label class="font-bold text-slate-300">टिप्पणी (Remarks - Optional)</label>
+        <input type="text" id="mRemarks" placeholder="जैसे: चखने वाले अध्यापक / रसोइया उपस्थिति आदि" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div class="flex items-end justify-end">
+        <button type="submit" id="saveBtn" class="fancy-btn w-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg">
+          💾 Save MDM Entry
+        </button>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-700/60">
+        <span id="cloudStatusLbl" class="text-[11px] font-semibold text-slate-400">Local mode — "Cloud / Rates" पर क्लिक करके Google Sheet जोड़ें।</span>
+        <span id="dayHintLbl" class="text-[11px] font-bold text-amber-300"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Monthly Filter & Register Table -->
+  <section class="glass-card rounded-2xl p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
+      <h2 class="text-sm sm:text-base font-extrabold text-white">📋 MDM Register (मासिक विवरण)</h2>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <input type="month" id="filterMonth" onchange="renderTable()" class="p-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold" />
+        <button onclick="document.getElementById('filterMonth').value=''; renderTable();" class="px-2.5 py-1.5 rounded-lg bg-slate-700 text-slate-200 font-bold">All</button>
+      </div>
+    </div>
+    <div class="hidden print:block text-center mb-3">
+      <h2 class="text-lg font-extrabold">UPS CHIDRAI KHAS (UDISE: 09160805402) — MDM REGISTER 2026-27</h2>
+      <p class="text-xs">Block- Jasrana, District Firozabad | Upper Primary (Class 6–8)</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-slate-800/90 text-amber-300 uppercase text-[11px]">
+            <th class="p-2.5">Date</th>
+            <th class="p-2.5">Menu</th>
+            <th class="p-2.5 text-center">Students</th>
+            <th class="p-2.5 text-right">Wheat (kg)</th>
+            <th class="p-2.5 text-right">Rice (kg)</th>
+            <th class="p-2.5 text-right">Cost (₹)</th>
+            <th class="p-2.5">Fruit / Milk</th>
+            <th class="p-2.5">Remarks</th>
+            <th class="p-2.5 text-center no-print">Action</th>
+          </tr>
+        </thead>
+        <tbody id="mdmTableBody" class="divide-y divide-slate-700/70"></tbody>
+      </table>
+    </div>
+    <div id="emptyRow" class="hidden text-center py-8 text-xs text-slate-400">अभी इस माह की कोई MDM एंट्री नहीं है। ऊपर फॉर्म से जोड़ें।</div>
+  </section>
+</main>
+
+<!-- Settings Modal: Google Apps Script URL + MDM Norms -->
+<div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+  <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-3 text-xs">
+    <div class="flex justify-between items-center">
+      <h3 class="text-base font-extrabold text-amber-300">⚙️ Cloud URL & MDM Rates</h3>
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="text-slate-400 hover:text-white font-bold">✕</button>
+    </div>
+    <div>
+      <label class="font-bold text-slate-300">Google Apps Script Web App URL (Code.gs)</label>
+      <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+    </div>
+    <div class="grid grid-cols-2 gap-2.5">
+      <div>
+        <label class="font-bold text-slate-300">अनाज / छात्र (Gram)</label>
+        <input type="number" id="rateGrainInput" value="150" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+      <div>
+        <label class="font-bold text-slate-300">कन्वर्ज़न कॉस्ट (₹/छात्र)</label>
+        <input type="number" step="0.01" id="rateCostInput" value="8.17" class="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-600 text-white" />
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <button onclick="document.getElementById('settingsModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-700 font-bold">Cancel</button>
+      <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-indigo-500 text-white font-bold">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MDM_KEY = 'ups_mdm_data_v1';
+const URL_KEY = 'ups_gas_webapp_url';
+const RATES_KEY = 'ups_mdm_rates_v1';
+
+let mdmRows = JSON.parse(localStorage.getItem(MDM_KEY) || '[]');
+let rates = JSON.parse(localStorage.getItem(RATES_KEY) || '{"grainGrams":150,"costPerStudent":8.17}');
+
+const todayIso = new Date().toISOString().slice(0, 10);
+document.getElementById('mDate').value = todayIso;
+document.getElementById('filterMonth').value = todayIso.slice(0, 7);
+
+function getGasUrl() { return (localStorage.getItem(URL_KEY) || '').trim(); }
+
+function updateCloudStatus() {
+  const u = getGasUrl();
+  const lbl = document.getElementById('cloudStatusLbl');
+  if (u) {
+    lbl.textContent = '🟢 Google Sheet Connected (MDM Sheet)';
+    lbl.className = 'text-[11px] font-bold text-emerald-300';
+  } else {
+    lbl.textContent = 'Local mode — "Cloud / Rates" पर क्लिक करके Code.gs जोड़ें।';
+    lbl.className = 'text-[11px] font-semibold text-slate-400';
+  }
+  document.getElementById('wheatRateLbl').textContent = `@ ${rates.grainGrams}g / छात्र`;
+  document.getElementById('riceRateLbl').textContent = `@ ${rates.grainGrams}g / छात्र`;
+  document.getElementById('costRateLbl').textContent = `@ ₹${rates.costPerStudent} / छात्र`;
+}
+
+function openSettings() {
+  document.getElementById('scriptUrlInput').value = getGasUrl();
+  document.getElementById('rateGrainInput').value = rates.grainGrams;
+  document.getElementById('rateCostInput').value = rates.costPerStudent;
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+
+function saveSettings() {
+  localStorage.setItem(URL_KEY, document.getElementById('scriptUrlInput').value.trim());
+  rates = {
+    grainGrams: parseFloat(document.getElementById('rateGrainInput').value || '150'),
+    costPerStudent: parseFloat(document.getElementById('rateCostInput').value || '8.17')
+  };
+  localStorage.setItem(RATES_KEY, JSON.stringify(rates));
+  document.getElementById('settingsModal').classList.add('hidden');
+  updateCloudStatus();
+  calcRationPreview();
+}
+
+const DAY_MENUS = {
+  1: { menu: 'रोटी, सोयाबीन-सब्जी व ताजे फल', grain: 'Wheat', fm: 'ताजे फल', lbl: 'सोमवार' },
+  2: { menu: 'दाल-चावल (सब्जी युक्त)', grain: 'Rice', fm: '', lbl: 'मंगलवार' },
+  3: { menu: 'सब्जी-चावल व दूध', grain: 'Rice', fm: 'दूध', lbl: 'बुधवार' },
+  4: { menu: 'रोटी-दाल', grain: 'Wheat', fm: '', lbl: 'गुरुवार' },
+  5: { menu: 'तहरी (मौसमी सब्जी व सोयाबीन)', grain: 'Rice', fm: '', lbl: 'शुक्रवार' },
+  6: { menu: 'रोटी-सब्जी / दाल-चावल', grain: 'Both', fm: '', lbl: 'शनिवार' },
+  0: { menu: 'रविवार (अवकाश)', grain: 'Wheat', fm: '', lbl: 'रविवार' }
+};
+
+function autoSelectMenuByDay() {
+  const val = document.getElementById('mDate').value;
+  if (!val) return;
+  const d = new Date(val + 'T00:00:00').getDay();
+  const info = DAY_MENUS[d];
+  if (info) {
+    document.getElementById('mMenu').value = info.menu;
+    document.getElementById('mGrainType').value = info.grain;
+    document.getElementById('mFruitMilk').value = info.fm;
+    document.getElementById('dayHintLbl').textContent = `दिन: ${info.lbl} (ऑटो मेन्यू सेट)`;
+    calcRationPreview();
+  }
+}
+
+function calcRationPreview() {
+  const n = parseFloat(document.getElementById('mStudents').value || '0');
+  const gType = document.getElementById('mGrainType').value;
+  const totalKg = (n * rates.grainGrams) / 1000;
+  let w = 0, r = 0;
+  if (gType === 'Wheat') w = totalKg;
+  else if (gType === 'Rice') r = totalKg;
+  else { w = totalKg / 2; r = totalKg / 2; }
+  document.getElementById('mWheat').value = w.toFixed(3);
+  document.getElementById('mRice').value = r.toFixed(3);
+  document.getElementById('mCost').value = (n * rates.costPerStudent).toFixed(2);
+}
+
+async function saveMDM(e) {
+  e.preventDefault();
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const entry = {
+    id: 'MDM-' + document.getElementById('mDate').value + '-' + Date.now().toString().slice(-4),
+    date: document.getElementById('mDate').value,
+    menu: document.getElementById('mMenu').value.trim(),
+    students: Number(document.getElementById('mStudents').value || 0),
+    wheatKg: parseFloat(document.getElementById('mWheat').value || '0'),
+    riceKg: parseFloat(document.getElementById('mRice').value || '0'),
+    conversionCost: parseFloat(document.getElementById('mCost').value || '0'),
+    fruitMilk: document.getElementById('mFruitMilk').value.trim(),
+    remarks: document.getElementById('mRemarks').value.trim()
+  };
+
+  const gasUrl = getGasUrl();
+  if (gasUrl) {
+    try {
+      await fetch(gasUrl, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addMDM', ...entry })
+      });
+    } catch (err) {
+      console.warn('Cloud sync failed, saved locally:', err);
+    }
+  }
+
+  mdmRows.unshift(entry);
+  mdmRows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  localStorage.setItem(MDM_KEY, JSON.stringify(mdmRows));
+
+  document.getElementById('mStudents').value = '';
+  document.getElementById('mRemarks').value = '';
+  calcRationPreview();
+  btn.disabled = false;
+  btn.textContent = '💾 Save MDM Entry';
+  renderTable();
+}
+
+async function syncFromCloud() {
+  const gasUrl = getGasUrl();
+  if (!gasUrl) { openSettings(); return; }
+  try {
+    const resp = await fetch(`${gasUrl}?action=list&sheet=MDM`);
+    const json = await resp.json();
+    if (json && json.ok && Array.isArray(json.rows)) {
+      mdmRows = json.rows.map(r => ({
+        id: r.ID, date: String(r.Date || '').slice(0, 10), menu: r.Menu || '',
+        students: Number(r.Students || 0), wheatKg: Number(r.WheatKg || 0),
+        riceKg: Number(r.RiceKg || 0), conversionCost: Number(r.ConversionCost || 0),
+        fruitMilk: r.FruitMilk || '', remarks: r.Remarks || ''
+      }));
+      localStorage.setItem(MDM_KEY, JSON.stringify(mdmRows));
+      renderTable();
+      alert('Google Sheet से MDM डेटा Sync हो गया!');
+    }
+  } catch (err) {
+    alert('Sync error: ' + err);
+  }
+}
+
+function deleteMDM(id) {
+  if (!confirm('इस MDM एंट्री को हटाना चाहते हैं?')) return;
+  mdmRows = mdmRows.filter(x => x.id !== id);
+  localStorage.setItem(MDM_KEY, JSON.stringify(mdmRows));
+  renderTable();
+}
+
+function renderTable() {
+  const m = document.getElementById('filterMonth').value;
+  const filtered = m ? mdmRows.filter(r => (r.date || '').startsWith(m)) : mdmRows;
+
+  const tStu = filtered.reduce((a, b) => a + Number(b.students || 0), 0);
+  const tW = filtered.reduce((a, b) => a + Number(b.wheatKg || 0), 0);
+  const tR = filtered.reduce((a, b) => a + Number(b.riceKg || 0), 0);
+  const tC = filtered.reduce((a, b) => a + Number(b.conversionCost || 0), 0);
+
+  document.getElementById('sumStudents').textContent = tStu.toLocaleString('en-IN');
+  document.getElementById('sumDaysLbl').textContent = `${filtered.length} कार्यदिवस`;
+  document.getElementById('sumWheat').textContent = `${tW.toFixed(2)} kg`;
+  document.getElementById('sumRice').textContent = `${tR.toFixed(2)} kg`;
+  document.getElementById('sumCost').textContent = `₹${tC.toFixed(2)}`;
+
+  const tb = document.getElementById('mdmTableBody');
+  const empty = document.getElementById('emptyRow');
+  if (!filtered.length) { tb.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+
+  tb.innerHTML = filtered.map(r => `
+    <tr class="hover:bg-slate-800/50">
+      <td class="p-2.5 whitespace-nowrap font-bold">${r.date}</td>
+      <td class="p-2.5">${r.menu}</td>
+      <td class="p-2.5 text-center font-extrabold text-amber-300 tabular-nums">${r.students}</td>
+      <td class="p-2.5 text-right font-semibold text-emerald-300 tabular-nums">${Number(r.wheatKg||0).toFixed(3)}</td>
+      <td class="p-2.5 text-right font-semibold text-cyan-300 tabular-nums">${Number(r.riceKg||0).toFixed(3)}</td>
+      <td class="p-2.5 text-right font-extrabold text-pink-300 tabular-nums">₹${Number(r.conversionCost||0).toFixed(2)}</td>
+      <td class="p-2.5">${r.fruitMilk || '-'}</td>
+      <td class="p-2.5 text-slate-300">${r.remarks || '-'}</td>
+      <td class="p-2.5 text-center no-print"><button onclick="deleteMDM('${r.id}')" class="text-rose-400 hover:text-rose-300 font-bold">🗑️</button></td>
+    </tr>
+  `).join('');
+}
+
+function exportExcel() {
+  const m = document.getElementById('filterMonth').value;
+  const filtered = m ? mdmRows.filter(r => (r.date || '').startsWith(m)) : mdmRows;
+  const rows = filtered.map((r, i) => ({
+    'S.No.': i + 1, 'Date': r.date, 'Menu': r.menu, 'Students': r.students,
+    'Wheat (kg)': r.wheatKg, 'Rice (kg)': r.riceKg,
+    'Conversion Cost (Rs)': r.conversionCost, 'Fruit/Milk': r.fruitMilk, 'Remarks': r.remarks
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'MDM Register');
+  XLSX.writeFile(wb, `UPS_Chidrai_Khas_MDM_${m || 'All'}.xlsx`);
+}
+
+updateCloudStatus();
+autoSelectMenuByDay();
+renderTable();
+</script>
+</body>
+</html>
