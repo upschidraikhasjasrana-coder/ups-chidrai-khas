@@ -653,6 +653,7 @@ function removeStudentPhoto(srNo) {
 
 function calcCurrentAge(dobStr) {
   if (!dobStr) return '-';
+  dobStr = formatSheetDate(dobStr);
   const parts = dobStr.split(/[\/-]/);
   if (parts.length !== 3) return '-';
   const d = parseInt(parts[0],10), m = parseInt(parts[1],10)-1, y = parseInt(parts[2],10);
@@ -1255,17 +1256,39 @@ function mapRecToSheet(s, idx) {
     PhotoURL: s.photoUrl || ''
   };
 }
+function formatSheetDate(val) {
+  if (!val) return '';
+  const str = String(val).trim();
+  // Already in DD/MM/YYYY or DD-MM-YYYY
+  if (/^\d{1,2}[\/-]\d{1,2}[\/-]\d{4}$/.test(str)) {
+    const p = str.split(/[\/-]/);
+    return `${String(p[0]).padStart(2,'0')}/${String(p[1]).padStart(2,'0')}/${p[2]}`;
+  }
+  // ISO timestamp from Google Sheets (e.g. 2012-04-05T18:30:00.000Z) or YYYY-MM-DD
+  if (str.includes('T') || /^\d{4}-\d{1,2}-\d{1,2}$/.test(str)) {
+    const d = new Date(str);
+    if (!isNaN(d.getTime())) {
+      // Shift UTC to IST (+5:30) so 18:30Z becomes next day 00:00 IST
+      const ist = new Date(d.getTime() + (5.5 * 60 * 60 * 1000));
+      const dd = String(ist.getUTCDate()).padStart(2, '0');
+      const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+      const yyyy = ist.getUTCFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+  }
+  return str;
+}
 function mapSheetToRec(r, idx) {
   return {
     id: r.ID || r.id || ('ST-' + (r.AdmissionNo || (idx + 1))),
     sno: idx + 1,
     rollNo: r.RollNo || r.rollNo || '-',
     srNo: String(r.AdmissionNo || r.srNo || ''),
-    doa: r.AdmissionDate || r.doa || '',
+    doa: formatSheetDate(r.AdmissionDate || r.doa || ''),
     name: r.StudentName || r.name || '',
     gender: r.Gender || r.gender || 'Female',
     cls: r.Class || r.cls || 'Class 6',
-    dob: r.DOB || r.dob || '',
+    dob: formatSheetDate(r.DOB || r.dob || ''),
     caste: r.Category || r.caste || '4-OBC',
     cwsn: r.CWSN || r.cwsn || 'No',
     father: r.FatherName || r.father || '',
