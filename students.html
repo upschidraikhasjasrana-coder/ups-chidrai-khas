@@ -826,45 +826,56 @@ function buildIDCardHTML(s, qrId, clickable=false) {
   const p = studentPhotos[String(s.srNo)];
   const photoContent = p
     ? `<img src="${p}" style="width:100%;height:100%;object-fit:cover;border-radius:3px;"/>`
-    : `<div style="width:11mm;height:11mm;border-radius:999px;background:#e0e7ff;color:#1e3a8a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;">${(s.name||'?')[0].toUpperCase()}</div><div style="font-size:5.5px;color:#64748b;margin-top:2px;font-weight:700;">CLICK FOR<br>PHOTO</div>`;
+    : `<div style="width:12mm;height:12mm;border-radius:99px;background:#dcfce7;color:#166534;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;">${(s.name||'?')[0].toUpperCase()}</div><div style="font-size:5.5px;font-weight:800;color:#475569;margin-top:3px;">PHOTO</div>`;
   const clickAttr = clickable ? `onclick="triggerPhotoUpload('${s.srNo}')"` : '';
+  const clsShort = String(s.cls || '').replace(/^Class\s*/i, '');
   return `
-  <div class="id-card-box">
-    <div style="background:linear-gradient(90deg,#1e3a8a,#1d4ed8,#4c1d95);color:#fff;padding:3px 6px;display:flex;align-items:center;gap:5px;">
-      <div style="width:36px;height:36px;border-radius:999px;background:#fff;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:1px;border:1.5px solid #fde68a;">
+  <div class="id-card-box" style="width:90mm;height:60mm;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:#fff;border:2.2px solid #15803d;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
+    <!-- Header: Full-Line Big School Name + Logo on Left -->
+    <div style="background:linear-gradient(90deg,#ea580c 0%,#f97316 48%,#15803d 100%);color:#fff;padding:4px 6px;display:flex;align-items:center;gap:5px;border-bottom:2px solid #fde047;">
+      <div style="width:12mm;height:12mm;border-radius:99px;background:#fff;border:1.5px solid #fde047;overflow:hidden;flex-shrink:0;padding:0.5px;display:flex;align-items:center;justify-content:center;">
         ${getLogoHTML('w-full h-full object-cover rounded-full')}
       </div>
-      <div style="line-height:1.12;min-width:0;flex:1;">
-        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.2px;">UPS CHIDRAI KHAS</div>
-        <div style="font-size:6.6px;font-weight:700;color:#fde68a;">UDISE: 09160895402 • Jasrana, Firozabad</div>
-        <div style="display:flex;align-items:center;gap:3px;font-size:6px;color:#bbf7d0;font-weight:700;margin-top:1px;">${NIPUN_MINI_SVG}<span>निपुण भारत मिशन, उत्तर प्रदेश</span></div>
+      <div style="flex:1;min-width:0;line-height:1.15;">
+        <div style="font-size:10.3px;font-weight:900;letter-spacing:0.15px;white-space:nowrap;overflow:hidden;text-shadow:0 1px 1px rgba(0,0,0,0.22);">
+          UPS CHIDRAI KHAS, JASRANA
+        </div>
+        <div style="font-size:7.1px;font-weight:800;color:#fef9c3;white-space:nowrap;">
+          BLOCK- JASRANA (FIROZABAD)
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5px;">
+          <span style="font-size:6.8px;font-weight:800;color:#fff;">Udise- 09160805402</span>
+          <span style="font-size:6.2px;font-weight:900;background:#fff;color:#15803d;padding:0.5px 5px;border-radius:3px;">2026-27</span>
+        </div>
       </div>
-      <div style="background:#f59e0b;color:#0f172a;font-size:6.5px;font-weight:800;padding:1.5px 4px;border-radius:3px;">2026-27</div>
     </div>
 
-    <div style="padding:4px 6px;display:flex;gap:6px;flex:1;align-items:center;">
-      <div ${clickAttr} class="photo-click-zone" style="width:20mm;height:24mm;border:1.2px solid #1e3a8a;border-radius:4px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;text-align:center;overflow:hidden;position:relative;cursor:${clickable?'pointer':'default'};" title="Click to add/change photo">
+    <!-- Body: Tight, Big, Dark, Balanced -->
+    <div style="display:flex;gap:6px;padding:4px 6px;flex:1;align-items:center;background:linear-gradient(180deg,#fff7ed 0%,#ffffff 50%,#f0fdf4 100%);">
+      <div ${clickAttr} class="photo-click-zone" style="width:21mm;height:27mm;border:2px solid #15803d;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;overflow:hidden;position:relative;cursor:${clickable?'pointer':'default'};" title="Click to add/change photo">
         ${photoContent}
       </div>
-      <div style="font-size:7.4px;line-height:1.32;color:#0f172a;flex:1;min-width:0;">
-        <div style="font-size:9px;font-weight:800;color:#1e3a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</div>
-        <div><strong>Class:</strong> ${s.cls} | <strong>Roll:</strong> ${s.rollNo}</div>
-        <div><strong>SR:</strong> ${s.srNo} | <strong>DOB:</strong> ${s.dob}</div>
-        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>F:</strong> ${s.father}</div>
-        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>M:</strong> ${s.mother}</div>
-        <div><strong>Mob:</strong> ${s.mobile}</div>
-        <div style="font-size:6.6px;"><strong>PEN:</strong> ${s.pen}</div>
-        <div style="font-size:6.6px;"><strong>APAAR:</strong> ${s.apaar}</div>
+
+      <div style="flex:1;min-width:0;font-size:8.6px;line-height:1.33;color:#0f172a;font-weight:700;">
+        <div style="font-size:11.6px;font-weight:900;color:#0f172a;border-bottom:1.8px solid #fb923c;margin-bottom:2px;padding-bottom:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          ${s.name}
+        </div>
+        <div>Class: <strong style="color:#15803d;">${clsShort}</strong> &nbsp;|&nbsp; Roll: <strong style="color:#ea580c;">${s.rollNo}</strong> &nbsp;|&nbsp; SR: <strong>${s.srNo}</strong></div>
+        <div>DOB: <strong>${s.dob}</strong></div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Father : <strong>${s.father}</strong></div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Mother : <strong>${s.mother}</strong></div>
+        <div>Mob : <strong>${s.mobile}</strong></div>
+        <div style="font-size:7.6px;">PEN : <strong>${s.pen}</strong></div>
+        <div style="font-size:7.6px;">APAAR : <strong>${s.apaar}</strong></div>
       </div>
-      <div id="${qrId}" style="width:42px;height:42px;flex-shrink:0;align-self:flex-end;"></div>
+
+      <div id="${qrId}" style="width:40px;height:40px;flex-shrink:0;align-self:flex-end;background:#fff;padding:1px;border:1px solid #86efac;border-radius:3px;"></div>
     </div>
 
-    <div style="background:#f1f5f9;border-top:1px solid #cbd5e1;padding:1.5px 6px;display:flex;justify-content:space-between;align-items:flex-end;">
-      <div style="font-size:6.2px;font-weight:700;color:#475569;">Age: ${calcCurrentAge(s.dob)} • ${s.caste.replace(/^\d+-/,'')}</div>
-      <div style="text-align:center;line-height:1;">
-        <div style="height:20px;display:flex;align-items:center;justify-content:center;">${getSigHTML('h-5 w-auto sig-img')}</div>
-        <div style="font-size:6.3px;font-weight:800;color:#1e3a8a;">Principal: Brajbala</div>
-      </div>
+    <!-- Footer: No Age -->
+    <div style="background:#15803d;color:#fff;padding:2.5px 7px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:6.8px;font-weight:800;color:#fef08a;">निपुण भारत मिशन, उत्तर प्रदेश</div>
+      <div style="font-size:7.2px;font-weight:900;color:#fff;">Principal: Brajbala</div>
     </div>
   </div>`;
 }
