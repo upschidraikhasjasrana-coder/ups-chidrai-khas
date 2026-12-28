@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDM Monthly Report | उच्च प्राथमिक विद्यालय चिड़रई खास (2026-27)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 portrait;margin:3mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e2e8f0;color:#111;font-family:"Noto Sans Devanagari","Mangal","Inter",Arial,sans-serif;font-style:normal}
+body{font-size:10px}
+
+
+/* Quick Fill & Stats Bar */
+.quick-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  background:#eff6ff;border:1px solid #93c5fd;border-radius:4px;padding:3px 7px;margin-bottom:3px;
+  font-size:8.6px;color:#1e3a8a;
+}
+.quick-bar-left{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.quick-bar-right{display:flex;align-items:center;gap:8px;font-weight:700}
+.q-btn{
+  border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:3px;
+  padding:2px 7px;font:700 8.2px "Noto Sans Devanagari",sans-serif;cursor:pointer;
+}
+.q-btn:hover{filter:brightness(1.08)}
+.q-btn.alt{background:#fff;color:#1d4ed8}
+.stat-pill{
+  background:#dbeafe;border:1px solid #93c5fd;padding:1.5px 6px;border-radius:10px;font-size:8.2px;color:#1e3a8a;
+}
+.stat-pill b{color:#0f172a}
+
+/* Page 2 Supplementary Summary Box */
+.p2-extra-box{
+  border:1px dashed #334155;background:#f8fafc;border-radius:3px;padding:4px 8px;
+  margin:5px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:9.8px;color:#0f172a;
+}
+.p2-extra-box b{color:#123d63}
+.p2-extra-box .e-val{color:#0645ad;font-weight:800}
+
+/* Print Only Page 1 / Page 2 Modes */
+@media print{
+  .quick-bar{display:none!important}
+  body.print-only-p1 #prapatra1Page{display:none!important}
+  body.print-only-p1 #reportPage{page-break-after:auto!important;break-after:auto!important}
+  body.print-only-p2 #reportPage{display:none!important}
+  body.print-only-p2 #prapatra1Page{page-break-before:auto!important;break-before:auto!important}
+}
+
+/* Shared Portal Top Navigation Bar */
+.portal-nav{
+  background:rgba(15,23,42,0.97);
+  color:#fff;
+  border-bottom:1px solid #334155;
+  font-family:"Inter","Noto Sans Devanagari",sans-serif;
+  position:sticky;top:0;z-index:200;
+}
+.portal-nav-inner{
+  max-width:1280px;margin:0 auto;padding:0 12px;height:44px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-x:auto;
+}
+.portal-links{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.portal-links a{
+  text-decoration:none;color:#e2e8f0;font-size:12px;font-weight:700;
+  padding:6px 10px;border-radius:8px;white-space:nowrap;transition:0.15s;
+}
+.portal-links a:hover{background:#1e293b;color:#fff}
+.portal-links a.active{
+  background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff;box-shadow:0 2px 6px rgba(99,102,241,0.4);
+}
+.portal-brand{font-size:11px;font-weight:700;color:#fcd34d;white-space:nowrap}
+
+/* MDM Action Toolbar */
+.toolbar{
+  position:sticky;top:44px;z-index:150;
+  background:linear-gradient(90deg,#123d63,#1e3a8a);
+  color:#fff;padding:7px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.18);
+}
+.toolbar button{
+  border:0;border-radius:6px;padding:6px 11px;font:700 11.5px "Noto Sans Devanagari","Inter",sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:0.15s;
+}
+.toolbar button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-print{background:#ffffff;color:#0f172a}
+.btn-save{background:#bbf7d0;color:#064e3b}
+.btn-load{background:#dbeafe;color:#1e3a8a}
+.btn-drive{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#ffffff}
+.btn-sheet{background:#38bdf8;color:#082f49}
+.btn-new{background:#fef3c7;color:#78350f}
+.btn-clear{background:#fecaca;color:#7f1d1d}
+
+/* Toast Notification */
+#toast{
+  position:fixed;bottom:18px;right:18px;z-index:999;
+  background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;
+  font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.28);
+  display:none;align-items:center;gap:8px;
+}
+
+/* Printable A4 Page */
+.page{
+  width:210mm;min-height:291mm;height:auto;margin:10px auto 18px;
+  background:#fff;padding:3.5mm 4.5mm 2.5mm;overflow:visible;
+  box-shadow:0 6px 20px rgba(15,23,42,0.15);border-radius:2px;
+}
+.top-right{text-align:right;font-size:8px;margin-bottom:2px;color:#334155;font-weight:700}
+
+/* School Header Banner with Logo */
+.school-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:2.2px solid #123d63;padding-bottom:4px;margin-bottom:4px;
+}
+.school-logo-wrap{
+  width:52px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+}
+.school-logo-wrap img,.school-logo-wrap svg{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.school-title-center{flex:1;text-align:center;line-height:1.2}
+.school-title-center .s-name{font-size:16px;font-weight:800;color:#123d63;letter-spacing:0.3px}
+.school-title-center .s-sub{font-size:10px;font-weight:700;color:#ea580c}
+.school-title-center .s-udise{font-size:9.5px;font-weight:700;color:#1e293b}
+.nipun-wrap{
+  width:52px;height:52px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+
+.line{display:flex;align-items:center;justify-content:center;gap:5px;margin:2px 0;font-weight:700;font-size:10.5px;color:#0f172a}
+.under{border:0;border-bottom:1px dotted #555;outline:0;font:inherit;color:#0645ad;font-family:'Noto Sans Devanagari','Mangal',Arial,sans-serif;font-weight:600;background:transparent;min-width:20px}
+.meta{display:grid;grid-template-columns:1.15fr 1.1fr 1.95fr;gap:3px 8px;margin-top:2px}
+.meta .full{grid-column:1/4}
+.school-meta{font-size:10.5px;font-weight:700}
+.school-meta input{font-size:10.5px;font-weight:700}
+
+.controlbar{
+  display:grid;grid-template-columns:34px 96px 30px 76px 38px 88px 18px 88px 1fr;
+  gap:4px;align-items:center;border:1px solid #444;padding:3px 4px;margin:3px 0;background:#f8fafc;
+}
+select,.datebox,.num{
+  color:#0645ad;font-family:'Noto Sans Devanagari','Mangal',Arial,sans-serif;font-weight:600;
+  border:1px solid #777;background:#fff;height:20px;padding:1px 3px;outline:0;font-size:9.5px;
+}
+.controlbar button{padding:3px 7px;background:#1769aa;color:#fff;border:0;border-radius:3px;font-size:9px;font-weight:700;cursor:pointer}
+
+table{width:100%;border-collapse:collapse;table-layout:fixed;page-break-inside:avoid;break-inside:avoid}
+th,td{border:1px solid #222;text-align:center;vertical-align:middle}
+tbody tr{page-break-inside:avoid;break-inside:avoid}
+th{font-weight:700;line-height:1.05;background:#f1f5f9}
+thead th{height:26px;font-size:8.6px}
+thead .sub{height:32px;font-size:8.4px}
+.c-no{width:5.5%}.c-date{width:13.8%}
+.c-p{width:8.0%}.c-up{width:8.6%}.c-total{width:7.2%}
+.c-ps{width:9.0%}.c-ups{width:9.6%}.c-yog{width:7.2%}
+.c-extra{width:10.5%}.c-raw{width:10.9%}.c-add{width:9.7%}
+tbody td{height:21.5px}
+.raw-merged{padding:2px!important;background:#fff;vertical-align:middle!important}
+.raw-list{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:7px;line-height:1.35;text-align:center;word-break:break-word}
+.raw-list b{font-size:7.2px;margin-bottom:2px;color:#123d63}
+.raw-list span{display:block}
+.date-cell{
+  position:relative;padding:1px 2px!important;cursor:pointer;
+  transition:background 0.15s;
+}
+.date-cell:hover{background:#eff6ff}
+.date-input{
+  width:100%;height:13px;border:0;text-align:center;background:transparent;
+  font:700 8.2px 'Noto Sans Devanagari',Arial,sans-serif;color:#0645ad;outline:0;padding:0;cursor:pointer;
+}
+.day-name{
+  font-size:7.2px;font-weight:700;color:#475569;line-height:1.05;margin-top:0.5px;display:block;pointer-events:none;
+}
+.row-input{width:100%;height:19px;border:0;text-align:center;background:transparent;font:600 9.2px 'Noto Sans Devanagari',Arial,sans-serif;color:#0645ad;outline:0;padding:0}
+.calc{font-size:9.2px;color:#0645ad;font-weight:600}
+.totalrow td{
+  height:25px;font-weight:900;font-size:11px;
+  background:#fff3b0 !important;color:#0645ad;
+}
+.holiday-row td{background:#ffe0e0!important;color:#b00000;font-weight:700;height:21px}
+.holiday-row .date-cell{cursor:pointer}
+.holiday-date-text{font-size:8.2px;font-weight:700;color:#b00000;line-height:1.1}
+.holiday-day-text{font-size:7.2px;font-weight:700;color:#b00000;line-height:1.05;display:block}
+.holiday-cell{border-left:1px solid #222!important;border-right:1px solid #222!important;padding:1px 4px!important}
+.holiday-content{display:flex;align-items:center;justify-content:center;gap:5px;min-height:17px;font-size:8px}
+.holiday-edit-btn{border:1px solid #999;background:#fff;color:#333;border-radius:2px;font:700 6px inherit;padding:1px 4px;cursor:pointer}
+.sunday-holiday .holiday-edit-btn{display:none}
+.reason-input{width:190px;border:0;border-bottom:1px dotted #777;background:transparent;outline:0;text-align:left;font:700 8px inherit;color:#b00000}
+
+.note{font-size:8.4px;line-height:1.32;text-align:justify;margin-top:3px;color:#1e293b}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;font-size:9.2px}
+.sign input{color:#0645ad;font-weight:600}
+.sign-right{text-align:center;min-width:170px}
+.sign-img{height:28px;width:auto;margin:0 auto 2px;display:block;mix-blend-mode:multiply}
+
+.bottom-actions{display:flex;justify-content:center;gap:6px;margin-top:10px;padding-bottom:6px;flex-wrap:wrap}
+.bottom-actions button{font-size:10px;padding:6px 12px;border:0;border-radius:5px;font-weight:700;cursor:pointer}
+
+
+/* Page 2: Prapatra (1) - Bill / Maangpatra Styles */
+.page-break { margin-top: 16px; }
+.p2-title { text-align: center; font-weight: 800; font-size: 16px; color: #0f172a; margin: 4px 0 10px; text-decoration: underline; }
+.p2-top-tag { text-align: right; font-weight: 800; font-size: 10px; color: #123d63; margin-bottom: 2px; }
+.p2-meta { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 11.5px; }
+.p2-meta td { border: 0 !important; text-align: left !important; padding: 2px 4px; vertical-align: middle; }
+.p2-meta b { color: #0f172a; }
+.p2-heading { text-align: center; font-weight: 800; font-size: 11.5px; margin: 8px 0; color: #0f172a; }
+.p2-check { cursor: pointer; font-weight: 800; color: #0645ad; padding: 0 3px; user-select: none; }
+.p2-para { font-size: 11.5px; line-height: 1.65; text-align: justify; margin: 8px 0 10px; color: #0f172a; }
+
+.p2-td-val { color: #0645ad; font-weight: 700; text-align: center; vertical-align: middle; }
+.p2-val { color: #0645ad; font-weight: 700; border-bottom: 1px dotted #333; padding: 0 4px; display: inline-block; min-width: 28px; text-align: center; }
+.p2-table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 11px; }
+.p2-table th, .p2-table td { border: 1px solid #111; padding: 6px 6px; text-align: center; vertical-align: middle; }
+.p2-table th { background: #f1f5f9; font-weight: 700; }
+.p2-table td.left { text-align: left; }
+.p2-cross { cursor: pointer; color: #b00000; font-weight: 800; }
+.p2-notes { font-size: 9.6px; line-height: 1.48; text-align: justify; margin: 8px 0 10px; color: #1e293b; }
+.p2-abc { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 11px; }
+.p2-abc td { border: 0 !important; padding: 3px 4px; text-align: left !important; vertical-align: middle; }
+.p2-abc td.amt { text-align: right !important; width: 160px; white-space: nowrap; }
+.p2-cert-title { text-align: center; font-weight: 800; font-size: 12.5px; text-decoration: underline; margin: 12px 0 6px; color: #0f172a; }
+.p2-cert { font-size: 10.6px; line-height: 1.58; text-align: justify; margin: 0 0 10px; padding-left: 18px; color: #0f172a; }
+.p2-cert li { margin-bottom: 3px; }
+.p2-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; gap: 12px; }
+.p2-bank { border: 1px solid #334155; background: #f8fafc; padding: 8px 10px; border-radius: 3px; width: 64%; font-size: 10.5px; line-height: 1.6; }
+.p2-bank-title { font-weight: 800; text-decoration: underline; margin-bottom: 2px; color: #123d63; font-size: 9.5px; }
+.p2-bank input { font-size: 10.5px; font-weight: 700; color: #0645ad; border: 0; border-bottom: 1px dotted #555; background: transparent; outline: 0; width: 65%; font-family: inherit; }
+.p2-sign { text-align: center; width: 35%; font-size: 9.5px; }
+.p2-sign .sign-img { height: 34px; width: auto; margin: 0 auto 2px; display: block; mix-blend-mode: multiply; }
+.p2-inline-input { border: 0; border-bottom: 1px dotted #333; background: transparent; color: #0645ad; font-weight: 700; font-family: inherit; font-size: 9.5px; outline: 0; text-align: center; }
+
+@media print{
+  @page{size:A4 portrait;margin:3mm}
+  html,body{width:100%;height:auto;background:#fff;overflow:visible;margin:0;padding:0}
+  .portal-nav,.toolbar,.bottom-actions,#toast{display:none!important}
+  .page{
+    width:204mm;
+    max-height:288mm;
+    height:auto;
+    min-height:auto;
+    margin:0 auto;
+    padding:2mm 3mm 1.5mm;
+    box-shadow:none;
+    overflow:hidden;
+    border-radius:0;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  #reportPage{
+    page-break-after:always;
+    break-after:page;
+  }
+  #prapatra1Page{
+    page-break-before:avoid;
+    break-before:avoid;
+    page-break-after:auto;
+    break-after:auto;
+    margin-top:0;
+  }
+  /* Slightly tighten Page 1 row height in print so all 31 rows + note + sign fit easily on 1 A4 page */
+  #reportPage tbody td{height:19.2px!important}
+  #reportPage .totalrow td{height:22px!important}
+  #reportPage .sign{margin-top:4px!important}
+  #reportPage .note{font-size:7.6px!important;line-height:1.25!important}
+
+  .p2-bank{background:#fff!important}
+  .controlbar button,.holiday-edit-btn{display:none!important}
+  .controlbar select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0 4px !important;
+    text-align: center !important;
+    background-image: none !important;
+  }
+  body.blank-print-mode .reason-input {
+    color: transparent !important;
+  }
+
+  .reason-input{border:0!important;background:transparent!important;color:#900!important}
+  .holiday-content{justify-content:center}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+
+  /* Blank Form Print Mode - Completely generic blank form for ANY school */
+  body.blank-print-mode .school-header .s-name,
+  body.blank-print-mode .school-header .s-sub,
+  body.blank-print-mode .school-header .s-udise,
+  body.blank-print-mode #schoolLogoWrap,
+  body.blank-print-mode .nipun-wrap,
+  body.blank-print-mode #udise,
+  body.blank-print-mode #fy,
+  body.blank-print-mode #school,
+  body.blank-print-mode #principalSignWrap,
+  body.blank-print-mode #principalSignWrap2,
+  body.blank-print-mode .sign-right span,
+  body.blank-print-mode .p2-sign span,
+  body.blank-print-mode #p2_school,
+  body.blank-print-mode #p2_block,
+  body.blank-print-mode #p2_district,
+  body.blank-print-mode #p2_fy,
+  body.blank-print-mode #p2_fy_text,
+  body.blank-print-mode #p2_certFy,
+  body.blank-print-mode #p2_bankSchool,
+  body.blank-print-mode #p2_bankName,
+  body.blank-print-mode #p2_bankAcc,
+  body.blank-print-mode #p2_bankIfsc,
+  body.blank-print-mode #chk_parivartan,
+  body.blank-print-mode #chk_flexi,
+  body.blank-print-mode .p2-cross,
+  body.blank-print-mode #p2_extraFruit,
+  body.blank-print-mode #p2_extraSupp,
+  body.blank-print-mode .row-input,
+  body.blank-print-mode .calc,
+  body.blank-print-mode .totalrow td:not(:first-child),
+  body.blank-print-mode .reason-input,
+  body.blank-print-mode #p2_billNo,
+  body.blank-print-mode #p2_date,
+  body.blank-print-mode #p2_monthYear,
+  body.blank-print-mode #p2_fromDate,
+  body.blank-print-mode #p2_toDate,
+  body.blank-print-mode #p2_totalStudents,
+  body.blank-print-mode #p2_totalAmt,
+  body.blank-print-mode #p2_totalAmtWords,
+  body.blank-print-mode #p2_tp,
+  body.blank-print-mode #p2_tps,
+  body.blank-print-mode #p2_tu,
+  body.blank-print-mode #p2_tups,
+  body.blank-print-mode #p2_tt,
+  body.blank-print-mode #p2_tvy,
+  body.blank-print-mode #p2_valA,
+  body.blank-print-mode #p2_valB,
+  body.blank-print-mode #p2_valC,
+  body.blank-print-mode #p2_valCWords,
+  body.blank-print-mode #p2_certFrom,
+  body.blank-print-mode #p2_certTo,
+  body.blank-print-mode #p2_certDate,
+  body.blank-print-mode #period,
+  body.blank-print-mode #fromDate,
+  body.blank-print-mode #toDate,
+  body.blank-print-mode #signDate {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  body.blank-print-mode .holiday-row td {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body.blank-print-mode .totalrow td {
+    background: #f8fafc !important;
+  }
+  body.blank-print-mode .school-header {
+    visibility: hidden !important;
+    height: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  body.blank-print-mode #principalSignWrap,
+  body.blank-print-mode #principalSignWrap2,
+  body.blank-print-mode #principalSignWrap img,
+  body.blank-print-mode #principalSignWrap2 img,
+  body.blank-print-mode .sign-img {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  body.blank-print-mode .p2-bank input,
+  body.blank-print-mode .meta input,
+  body.blank-print-mode .p2-meta input {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+}
+@media(max-width:760px){
+  .page{margin:6px;width:210mm;min-height:291mm;height:auto;overflow:visible;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Shared Portal Navigation Bar -->
+<nav class="portal-nav">
+  <div class="portal-nav-inner">
+    <div class="portal-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="students.html">🎓 Students</a>
+      <a href="mdm.html" class="active">🍛 MDM</a>
+      <a href="reports.html">📁 Reports</a>
+      <a href="grants.html">💰 Grants</a>
+      <a href="events.html">🎉 Events</a>
+    </div>
+    <span class="portal-brand">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
+
+<!-- Action Toolbar -->
+<div class="toolbar">
+  <button class="btn-print" onclick="printFilledForm()">🖨 दोनों पेज प्रिंट</button>
+  <button class="btn-load" onclick="printPageOnly('p1')" title="केवल Page 1 (मासिक रिपोर्ट) प्रिंट करें">📄 केवल Page 1</button>
+  <button class="btn-load" onclick="printPageOnly('p2')" title="केवल Page 2 (प्रपत्र-1) प्रिंट करें">📄 केवल Page 2</button>
+  <button class="btn-new" onclick="printBlankForm()" style="background:#e2e8f0;color:#0f172a">📋 ब्लैंक फॉर्म प्रिंट</button>
+  <button class="btn-save" onclick="saveData()">💾 लोकल सेव</button>
+  <button class="btn-load" onclick="loadData()">↻ लोड करें</button>
+  <button class="btn-drive" onclick="saveToGoogleDrive()" id="btnDriveSave">☁️ Drive में सेव करें</button>
+  <button class="btn-sheet" onclick="loadFromGoogleSheet()">📥 Sheet से लोड</button>
+  <button class="btn-new" onclick="newForm()">＋ नया फॉर्म</button>
+  <button class="btn-clear" onclick="clearData()">🗑 साफ करें</button>
+</div>
+
+<div id="toast"></div>
+
+<div class="page" id="reportPage">
+  <div class="top-right">संशोधित प्रपत्र ख, – संलग्नक–I</div>
+
+  <!-- School Logo + Header -->
+  <div class="school-header">
+    <div class="school-logo-wrap" id="schoolLogoWrap">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+        <circle cx="100" cy="100" r="66" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+        <path id="topArc" d="M 26,100 A 74,74 0 0,1 174,100" fill="none"/>
+        <path id="botArc" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="0.8"><textPath href="#topArc" startOffset="50%" text-anchor="middle">UPS CHIDRAI KHAS</textPath></text>
+        <text font-size="10.5" font-weight="700" fill="#0f172a"><textPath href="#botArc" startOffset="50%" text-anchor="middle">UDISE - 09160805402</textPath></text>
+        <circle cx="100" cy="96" r="22" fill="none" stroke="#f59e0b" stroke-width="5"/>
+        <polygon points="100,72 108,88 92,88" fill="#1e3a8a"/>
+        <rect x="93" y="88" width="14" height="16" fill="#f59e0b"/>
+        <path d="M62,112 Q82,106 100,118 Q118,106 138,112 L134,126 Q116,120 100,130 Q84,120 66,126 Z" fill="#1d4ed8"/>
+      </svg>
+    </div>
+    <div class="school-title-center">
+      <div class="s-name">उच्च प्राथमिक विद्यालय चिड़रई खास (UPS CHIDRAI KHAS)</div>
+      <div class="s-sub">विकास खण्ड– जसराना, जनपद– फिरोजाबाद (उत्तर प्रदेश)</div>
+      <div class="s-udise">मध्याह्न भोजन योजना (MDM) मासिक उपभोग एवं मांगपत्र • यू–डाइस: 09160805402</div>
+    </div>
+    <div class="nipun-wrap" title="निपुण भारत मिशन">
+      <svg viewBox="0 0 60 60" style="width:40px;height:40px">
+        <circle cx="30" cy="30" r="28" fill="#fff" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M10,30 A20,20 0 0,1 50,30" fill="#ff9933"/>
+        <path d="M10,30 A20,20 0 0,0 50,30" fill="#138808"/>
+        <circle cx="30" cy="30" r="10" fill="#ffffff"/>
+        <path d="M22,32 Q30,26 38,32 L36,38 Q30,34 24,38 Z" fill="#1e3a8a"/>
+        <circle cx="30" cy="24" r="3.5" fill="#f59e0b"/>
+      </svg>
+      <div style="font-size:7px;font-weight:800;color:#ea580c;line-height:1">निपुण भारत</div>
+    </div>
+  </div>
+
+  <div class="line"><b>देयक / मांगपत्र – परिवर्तन लागत (✓) / फल/क्षीरपान (✓) जो लागू हो पर ✓ करें</b></div>
+  <div class="meta">
+    <div class="school-meta"><b>यू–डाइस कोड–</b> <input id="udise" class="under" value="09160805402" style="width:58%"></div>
+    <div><b>वित्तीय वर्ष–</b> <input id="fy" class="under" value="2026-27" style="width:52%"></div>
+    <div><b>अवधि–</b> <input id="period" class="under" style="width:82%" readonly></div>
+    <div class="full school-meta"><b>प्राथमिक / उच्च प्राथमिक / कम्पोजिट विद्यालय का नाम–</b> <input id="school" class="under" value="उच्च प्राथमिक विद्यालय चिड़रई खास, ब्लॉक- जसराना (फिरोजाबाद)" style="width:68%"></div>
+  </div>
+
+  <div class="controlbar">
+    <b>माह</b>
+    <select id="month" onchange="generateMonth()">
+      <option value="">चुनें</option><option value="1">जनवरी</option><option value="2">फरवरी</option>
+      <option value="3">मार्च</option><option value="4">अप्रैल</option><option value="5">मई</option>
+      <option value="6">जून</option><option value="7">जुलाई</option><option value="8">अगस्त</option>
+      <option value="9">सितम्बर</option><option value="10">अक्टूबर</option><option value="11">नवम्बर</option><option value="12">दिसम्बर</option>
+    </select>
+    <b>वर्ष</b>
+    <select id="year" onchange="generateMonth()"></select>
+    <b>अवधि</b>
+    <input id="fromDate" class="datebox" readonly>
+    <span>से</span>
+    <input id="toDate" class="datebox" readonly>
+    <span>तक</span>
+    <button type="button" onclick="generateMonth()">📅 तारीखें भरें</button>
+  </div>
+
+  <div style="border:1px solid #444;padding:2px 5px;margin-bottom:3px;text-align:center;font-size:8.5px;background:#fffbeb">
+    <b>दर:</b>
+    PS ₹ <input id="ratePS" class="num" value="6.78" style="width:45px" oninput="recalc()" onchange="recalc()">
+    × प्राथमिक &nbsp;&nbsp;
+    UPS ₹ <input id="rateUPS" class="num" value="10.17" style="width:45px" oninput="recalc()" onchange="recalc()">
+    × उच्च प्राथमिक &nbsp;&nbsp;
+    अतिरिक्त पोषण ₹ <input id="rateExtra" class="num" value="4.00" style="width:45px" oninput="recalc()" onchange="recalc()">
+    × [Col-5]
+  </div>
+
+  <div class="quick-bar">
+    <div class="quick-bar-left">
+      <span id="archiveStatus" style="font-size:8.4px;color:#047857;font-weight:700"></span>
+    </div>
+    <div class="quick-bar-right">
+      <span class="stat-pill">कुल कार्य दिवस: <b id="statWorkingDays">0</b></span>
+      <span class="stat-pill">अवकाश: <b id="statHolidays">0</b></span>
+      <span class="stat-pill">भोजन दिवस: <b id="statMealDays">0</b></span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2" class="c-no">क्रम सं.</th>
+        <th rowspan="2" class="c-date">दिनांक व दिन</th>
+        <th colspan="3">माह की योजना में लाभान्वित / भुगतान<br>करने वाले छात्रों की संख्या</th>
+        <th colspan="3">परिवर्तन लागत के अन्तर्गत व्यय<br>धनराशि (₹)</th>
+        <th rowspan="2" class="c-extra">फल<br>₹ 4.00 ×<br>[Col-5]</th>
+        <th colspan="2">कच्चा सामग्री</th>
+      </tr>
+      <tr class="sub">
+        <th class="c-p">प्राथमिक</th><th class="c-up">उच्च<br>प्राथमिक</th><th class="c-total">योग</th>
+        <th class="c-ps">PS ₹ 6.78 ×</th><th class="c-ups">UPS ₹ 10.17 ×</th><th class="c-yog">योग</th>
+        <th class="c-raw">परिवर्तन<br>लागत के अन्तर्गत</th><th class="c-add">सप्लीमेन्ट्री न्यूट्रिशन<br>(मीठा हलवा/नमकीन हलवा/उपमा)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+    <tfoot>
+      <tr class="totalrow">
+        <td colspan="2">योग</td>
+        <td id="tp"></td><td id="tu"></td><td id="tt"></td>
+        <td id="tps"></td><td id="tups"></td><td id="tvy"></td>
+        <td id="textra"></td><td id="traw"></td><td id="tadd"></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="note">
+    <b>नोट– 1–</b> प्रत्येक वित्तीय वर्ष के प्रारम्भिक माह अप्रैल में तीन माह हेतु प्रेषित प्रथम मांगपत्र में लाभान्वित छात्रसंख्या विगत वित्तीय वर्ष के अन्तिम त्रैमास (जनवरी से मार्च) के औसत लाभान्वित छात्र संख्या के आधार पर मांगपत्र प्रस्तुत किया जायेगा। उपर्युक्त आगामी तिथियों–05 जुलाई, 05 सितम्बर, 05 नवम्बर एवं 05 जनवरी को प्रेषण किये जाने वाले उपभोग/मांगपत्र देयक, विगत दो माह के उपभोग वास्तविक लाभान्वित छात्र संख्या के आधार पर प्रेषित किये जायेंगे।
+    <br>
+    <b>2–</b> कॉलम 08 एवं 09 के सापेक्ष बिल एस एम सी स्तर पर दैनिक आधार पर अधिकृत दुकानदारों/विक्रेताओं से क्रय की गयी पेटी/सूक्ष्म सामग्री आदि के अभिलेख विद्यालय स्तर पर ऑडिट आदि हेतु सुरक्षित एवं संरक्षित रखे गये हैं।
+    <br>
+    <b>टिप:</b> किसी भी तारीख पर <b>क्लिक</b> करके उस दिन का <b>अवकाश</b> दर्ज कर सकते हैं या बदल सकते हैं।
+  </div>
+
+  <div class="sign">
+    <div>दिनांक: <input id="signDate" class="under" style="width:85px"></div>
+    <div class="sign-right">
+      <div id="principalSignWrap"></div>
+      <b>(हस्ताक्षर) प्रधानाध्यापिका / इंचार्ज मुहर</b><br>
+      <span style="font-size:8.5px;color:#123d63;font-weight:700">Brajbala • UPS Chidrai Khas</span>
+    </div>
+  </div>
+
+  <div class="bottom-actions">
+    <button class="btn-save" onclick="saveData()">💾 लोकल सेव</button>
+    <button class="btn-drive" onclick="saveToGoogleDrive()">☁️ Google Drive में सेव करें</button>
+    <button class="btn-load" onclick="loadData()">📂 लोड करें</button>
+    <button class="btn-new" onclick="newForm()">🔄 नया फॉर्म</button>
+    <button class="btn-print" onclick="printFilledForm()">🖨 दोनों पेज प्रिंट</button>
+  <button class="btn-load" onclick="printPageOnly('p1')" title="केवल Page 1 (मासिक रिपोर्ट) प्रिंट करें">📄 केवल Page 1</button>
+  <button class="btn-load" onclick="printPageOnly('p2')" title="केवल Page 2 (प्रपत्र-1) प्रिंट करें">📄 केवल Page 2</button>
+  <button class="btn-new" onclick="printBlankForm()" style="background:#e2e8f0;color:#0f172a">📋 ब्लैंक फॉर्म प्रिंट</button>
+  </div>
+</div>
+
+<!-- ================= PAGE 2: प्रपत्र (1) विद्यालय स्तरीय बिल / मांगपत्र ================= -->
+<div class="page page-break" id="prapatra1Page">
+  <div class="p2-top-tag">प्रपत्र (1)</div>
+  <div class="p2-title">विद्यालय स्तरीय बिल/मांगपत्र का प्रारूप</div>
+
+  <table class="p2-meta">
+    <tr>
+      <td style="width:52%"><b>बिल/सन्दर्भ सं०:</b> <input id="p2_billNo" class="under" style="width:58%"></td>
+      <td style="width:48%"><b>दिनांक:</b> <input id="p2_date" class="under" style="width:65%" readonly></td>
+    </tr>
+    <tr>
+      <td><b>अवधि/माह:</b> <input id="p2_monthYear" class="under" style="width:62%" readonly></td>
+      <td><b>वित्तीय वर्ष:</b> <input id="p2_fy" class="under" style="width:60%" readonly></td>
+    </tr>
+    <tr>
+      <td colspan="2"><b>विद्यालय का नाम (प्राथमिक / उच्च प्राथमिक / कम्पोजिट विद्यालय):</b> <input id="p2_school" class="under" value="उच्च प्राथमिक विद्यालय चिड़रई खास" style="width:56%" readonly></td>
+    </tr>
+    <tr>
+      <td><b>विकास खण्ड:</b> <input id="p2_block" class="under" value="जसराना" style="width:65%"></td>
+      <td><b>जनपद:</b> <input id="p2_district" class="under" value="फिरोजाबाद" style="width:68%"></td>
+    </tr>
+  </table>
+
+  <div class="p2-heading">
+    देयक/मांगपत्र – (परिवर्तन लागत [<span class="p2-check" id="chk_parivartan" onclick="toggleCheck('chk_parivartan')">✓</span>] / फ्लेक्सी फण्ड [<span class="p2-check" id="chk_flexi" onclick="toggleCheck('chk_flexi')">&nbsp;</span>]) जो लागू हो, उस पर सही (✓) का निशान लगाएँ
+  </div>
+
+  <div class="p2-para">
+    प्राथमिक / उच्च प्राथमिक / कम्पोजिट विद्यालय में वास्तविक उपस्थिति के आधार पर अवधि
+    <span class="p2-val" id="p2_fromDate">__-__-____</span> से
+    <span class="p2-val" id="p2_toDate">__-__-____</span> तक, वित्तीय वर्ष
+    <span class="p2-val" id="p2_fy_text">2026-27</span> में मध्याह्न भोजन ग्रहण करने वाले छात्रों की संख्या
+    <span class="p2-val" id="p2_totalStudents">0</span> है। जिसके अनुसार नीचे वर्णित विद्यालय/मध्याह्न भोजन निधि खाते में अंतरण हेतु कुल आगणित धनराशि निम्न विवरण के अनुसार रु०
+    <span class="p2-val" id="p2_totalAmt">0.00</span> (शब्दों में:
+    <span class="p2-val" id="p2_totalAmtWords" style="min-width:140px">शून्य रुपये मात्र</span>) है-
+  </div>
+
+  <table class="p2-table">
+    <thead>
+      <tr>
+        <th style="width:8%">क्र.सं.</th>
+        <th style="width:28%">विद्यालय का प्रकार</th>
+        <th style="width:22%">मध्याह्न भोजन करने वाले<br>छात्रों की वास्तविक संख्या</th>
+        <th style="width:20%">परिवर्तन लागत की दर<br>प्रति छात्र प्रति दिवस</th>
+        <th style="width:22%">कुल व्यय धनराशि<br>(रु०)</th>
+      </tr>
+      <tr style="font-size:8.5px;background:#f8fafc">
+        <th>1</th><th>2</th><th>3</th><th>4</th><th>5 = 3 × 4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="p2_row_ps">
+        <td>1</td>
+        <td class="left"><b>प्राथमिक</b></td>
+        <td id="p2_tp" class="p2-td-val"></td>
+        <td id="p2_ratePS">6.78</td>
+        <td id="p2_tps" class="p2-td-val"></td>
+      </tr>
+      <tr id="p2_row_ups">
+        <td>2</td>
+        <td class="left"><b>उच्च प्राथमिक</b></td>
+        <td id="p2_tu" class="p2-td-val"></td>
+        <td id="p2_rateUPS">10.17</td>
+        <td id="p2_tups" class="p2-td-val"></td>
+      </tr>
+      <tr id="p2_row_comp">
+        <td>3</td>
+        <td class="left"><b>कम्पोजिट विद्यालय</b></td>
+        <td class="p2-cross" onclick="this.textContent=this.textContent==='✕'?'':'✕'">✕</td>
+        <td class="p2-cross" onclick="this.textContent=this.textContent==='✕'?'':'✕'">✕</td>
+        <td class="p2-cross" onclick="this.textContent=this.textContent==='✕'?'':'✕'">✕</td>
+      </tr>
+      <tr style="background:#fff3b0;font-weight:900">
+        <td colspan="2">योग</td>
+        <td id="p2_tt"></td>
+        <td>—</td>
+        <td id="p2_tvy"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="p2-notes">
+    <b>नोट:</b><br>
+    1. विस्तृत विवरण पृष्ठ भाग पर संलग्न (संलग्नक–I) है। क्रमांक–1, 2 व 3 में से जो लागू न हो, उसे क्रॉस (✕) कर दें।<br>
+    2. माह अप्रैल में अग्रिम के रूप में तीन माह (जनवरी से मार्च) की औसत लाभान्वित छात्र संख्या के आधार पर मांगपत्र प्रस्तुत किया जायेगा, जबकि आगामी तिथियों– 05 जुलाई, 05 सितम्बर, 05 नवम्बर एवं 05 जनवरी को प्रेषित किये जाने वाले उपभोग/मांगपत्र देयक विगत दो माह के उपभोग/वास्तविक लाभान्वित छात्र संख्या के आधार पर प्रेषित किये जायेंगे।<br>
+    3. 31 मार्च को मध्याह्न भोजन निधि खाते में अवशेष धनराशि के समायोजन की कार्यवाही केवल प्रत्येक वित्तीय वर्ष के माह अप्रैल में प्रेषित प्रथम मांगपत्र में ही की जाएगी।
+  </div>
+
+  <table class="p2-abc">
+    <tr>
+      <td><b>A. अंतरण हेतु कुल वांछित धनराशि</b> (संलग्नक के कॉलम 8 के अनुसार)</td>
+      <td class="amt"><b>रु०</b> <span class="p2-val" id="p2_valA" style="min-width:95px">0.00</span></td>
+    </tr>
+    <tr>
+      <td><b>B. 31 मार्च को म०भो०नि० खाते में अवशेष धनराशि</b> (केवल माह अप्रैल के मांगपत्र हेतु)<br><span style="font-size:8px;color:#475569">(धनात्मक अथवा ऋणात्मक, यथास्थिति अंतिम अवशेष)</span></td>
+      <td class="amt"><b>रु०</b> <input type="number" step="0.01" id="p2_valB" class="p2-inline-input" value="0" style="width:95px" oninput="syncPage2()"></td>
+    </tr>
+    <tr style="background:#f1f5f9">
+      <td><b>C. समायोजन के उपरान्त अंतरण हेतु शुद्ध वांछित धनराशि (A − B)</b></td>
+      <td class="amt"><b>रु०</b> <span class="p2-val" id="p2_valC" style="min-width:95px;font-size:10.5px">0.00</span></td>
+    </tr>
+  </table>
+  <div style="font-size:9.8px;margin:4px 0 6px;font-weight:700">
+    शुद्ध धनराशि शब्दों में (बिंदु–C): रु० <span class="p2-val" id="p2_valCWords" style="min-width:260px;text-align:left">शून्य रुपये मात्र</span>।
+  </div>
+
+  <div class="p2-extra-box">
+    <div><b>अतिरिक्त पोषण / फल (सोमवार/मंगलवार) कुल राशि:</b> <span class="e-val">रु० <span id="p2_extraFruit">0.00</span></span></div>
+    <div><b>सप्लीमेन्ट्री न्यूट्रिशन (हलवा/उपमा) कुल राशि:</b> <span class="e-val">रु० <span id="p2_extraSupp">0.00</span></span></div>
+  </div>
+
+  <div class="p2-cert-title">प्रमाण–पत्र</div>
+  <ol class="p2-cert">
+    <li>यह प्रमाणित किया जाता है कि परिवर्तन लागत/फ्लेक्सी फण्ड के अंतर्गत वांछित सामग्री का क्रय विद्यालय/विद्यालय प्रबंध समिति (SMC) स्तर पर नियमानुसार किया गया है। उपरोक्त तालिका के अनुसार धनराशि का उपभोग किया जा चुका है।</li>
+    <li>दैनिक/मासिक आधार पर पंजीकृत/अपंजीकृत वेंडर से क्रय सम्बन्धित बिल / वाउचर एवं अभिलेख विद्यालय स्तर पर सुरक्षित रखे गए हैं, जिन्हें आवश्यकतानुसार ऑडिट/परीक्षण के समय प्रस्तुत किया जायेगा।</li>
+    <li>यह भी प्रमाणित किया जाता है कि अवधि <span class="p2-val" id="p2_certFrom">__-__-____</span> से <span class="p2-val" id="p2_certTo">__-__-____</span> तक, वित्तीय वर्ष <span class="p2-val" id="p2_certFy">2026-27</span> हेतु उपरोक्त दावा प्रथम बार प्रस्तुत किया जा रहा है, जिसके सम्बन्ध में पूर्व में कोई धनराशि प्राप्त नहीं की गयी है।</li>
+  </ol>
+
+  <div style="font-size:9.5px;margin:6px 0 6px;font-weight:700">
+    दिनांक: <span class="p2-val" id="p2_certDate">__-__-____</span>
+  </div>
+
+  <div class="p2-footer">
+    <div class="p2-bank">
+      <div class="p2-bank-title">धनराशि अंतरण हेतु मध्याह्न भोजन निधि खाते का विवरण:</div>
+      <div><b>विद्यालय का नाम:</b> <input id="p2_bankSchool" value="उच्च प्राथमिक विद्यालय चिड़रई खास" oninput="saveBankDetails()"></div>
+      <div><b>बैंक का नाम एवं शाखा:</b> <input id="p2_bankName" value="पंजाब नेशनल बैंक, झपारा, जसराना" oninput="saveBankDetails()"></div>
+      <div><b>खाता संख्या:</b> <input id="p2_bankAcc" value="7959000100009747" oninput="saveBankDetails()"></div>
+      <div><b>IFSC कोड:</b> <input id="p2_bankIfsc" value="PUNB0795900" oninput="saveBankDetails()"></div>
+    </div>
+    <div class="p2-sign">
+      <div id="principalSignWrap2"></div>
+      <b>(हस्ताक्षर) प्रधानाध्यापिका / इंचार्ज</b><br>
+      <span style="font-size:8.5px;color:#123d63;font-weight:700">Brajbala • UPS Chidrai Khas</span><br>
+      <span style="font-size:8px;color:#334155">मुहर (UDISE: 09160805402)</span>
+    </div>
+  </div>
+
+  <div class="bottom-actions">
+    <button class="btn-save" onclick="saveData()">💾 लोकल सेव</button>
+    <button class="btn-drive" onclick="saveToGoogleDrive()">☁️ दोनों पेज Drive PDF सेव</button>
+    <button class="btn-print" onclick="window.print()">🖨 दोनों पेज प्रिंट / PDF</button>
+  </div>
+</div>
+
+
+<script>
+const KEY = "mdm_parivartan_ups_chidrai_v2";
+const CLOUD_URL_KEY = "ups_chidrai_cloud_url";
+const months = ["","जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
+const hindiDays = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+
+
+const BANK_KEY = "mdm_bank_ups_chidrai_v1";
+
+function toggleCheck(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = (el.textContent.trim() === "✓") ? "\u00A0" : "✓";
+}
+
+function saveBankDetails(){
+  const b = {
+    school: document.getElementById("p2_bankSchool")?.value || "",
+    bank: document.getElementById("p2_bankName")?.value || "",
+    acc: document.getElementById("p2_bankAcc")?.value || "",
+    ifsc: document.getElementById("p2_bankIfsc")?.value || ""
+  };
+  localStorage.setItem(BANK_KEY, JSON.stringify(b));
+}
+
+function loadBankDetails(){
+  const raw = localStorage.getItem(BANK_KEY);
+  if(!raw) return;
+  try {
+    const b = JSON.parse(raw);
+    if(b.school) document.getElementById("p2_bankSchool").value = b.school;
+    if(b.bank) document.getElementById("p2_bankName").value = b.bank;
+    if(b.acc) document.getElementById("p2_bankAcc").value = b.acc;
+    if(b.ifsc) document.getElementById("p2_bankIfsc").value = b.ifsc;
+  } catch(e){}
+}
+
+// Convert Number to Hindi Words (Indian Numbering System)
+function numToHindiWords(num){
+  num = Math.round(Number(num) || 0);
+  if(num === 0) return "शून्य रुपये मात्र";
+  const ones = ["","एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस",
+    "ग्यारह","बारह","तेरह","चौदह","पन्द्रह","सोलह","सत्रह","अठारह","उन्नीस","बीस",
+    "इक्कीस","बाईस","तेईस","चौबीस","पच्चीस","छब्बीस","सत्ताईस","अट्ठाईस","उनतीस","तीस",
+    "इकतीस","बत्तीस","तैंतीस","चौंतीस","पैंतीस","छत्तीस","सैंतीस","अड़तीस","उनतालीस","चालीस",
+    "इकतालीस","बयालीस","तैंतालीस","चवालीस","पैंतालीस","छियालीस","सैंतालीस","अड़तालीस","उनचास","पचास",
+    "इक्यावन","बावन","तिरपन","चौवन","पचपन","छप्पन","सत्तावन","अट्ठावन","उनसठ","साठ",
+    "इकसठ","बासठ","तिरसठ","चौंसठ","पैंसठ","छियासठ","सड़सठ","अड़सठ","उनहत्तर","सत्तर",
+    "इकहत्तर","बहत्तर","तिहत्तर","चौहत्तर","पचहत्तर","छिहत्तर","सतहत्तर","अठहत्तर","उनासी","अस्सी",
+    "इक्यासी","बयासी","तिरासी","चौरासी","पचासी","छियासी","सतासी","अठासी","नवासी","नब्बे",
+    "इक्यानवे","बानवे","तिरानवे","चौरानवे","पचानवे","छियानवे","सत्तानवे","अट्ठानवे","निन्यानवे"];
+  let parts = [];
+  if(num >= 10000000){
+    const cr = Math.floor(num / 10000000);
+    parts.push((ones[cr] || cr) + " करोड़");
+    num %= 10000000;
+  }
+  if(num >= 100000){
+    const lk = Math.floor(num / 100000);
+    parts.push((ones[lk] || lk) + " लाख");
+    num %= 100000;
+  }
+  if(num >= 1000){
+    const th = Math.floor(num / 1000);
+    parts.push((ones[th] || th) + " हजार");
+    num %= 1000;
+  }
+  if(num >= 100){
+    const hd = Math.floor(num / 100);
+    parts.push(ones[hd] + " सौ");
+    num %= 100;
+  }
+  if(num > 0){
+    parts.push(ones[num] || String(num));
+  }
+  return parts.join(" ") + " रुपये मात्र";
+}
+
+function syncPage2(){
+  const m = n(document.getElementById("month").value);
+  const y = document.getElementById("year").value || "";
+  const fy = document.getElementById("fy").value || "2026-27";
+  const fromD = document.getElementById("fromDate").value || "";
+  const toD = document.getElementById("toDate").value || "";
+  const sDate = document.getElementById("signDate").value || "";
+  const ratePS = document.getElementById("ratePS").value || "6.78";
+  const rateUPS = document.getElementById("rateUPS").value || "10.17";
+
+  const tp = document.getElementById("tp").textContent || "";
+  const tu = document.getElementById("tu").textContent || "";
+  const tt = document.getElementById("tt").textContent || "0";
+  const tps = document.getElementById("tps").textContent || "";
+  const tups = document.getElementById("tups").textContent || "";
+  const tvyStr = document.getElementById("tvy").textContent || "0";
+  const valA = Number(tvyStr) || 0;
+  const valB = Number(document.getElementById("p2_valB").value) || 0;
+  const valC = Math.max(0, valA - valB);
+
+  document.getElementById("p2_date").value = sDate;
+  document.getElementById("p2_monthYear").value = (m ? months[m] + " " + y : "");
+  document.getElementById("p2_fy").value = fy;
+  document.getElementById("p2_fromDate").textContent = fromD || "__-__-____";
+  document.getElementById("p2_toDate").textContent = toD || "__-__-____";
+  document.getElementById("p2_fy_text").textContent = fy;
+  document.getElementById("p2_totalStudents").textContent = tt || "0";
+  document.getElementById("p2_totalAmt").textContent = valA.toFixed(2);
+  document.getElementById("p2_totalAmtWords").textContent = numToHindiWords(valA);
+
+  document.getElementById("p2_tp").textContent = tp;
+  document.getElementById("p2_ratePS").textContent = ratePS;
+  document.getElementById("p2_tps").textContent = tps;
+  document.getElementById("p2_tu").textContent = tu;
+  document.getElementById("p2_rateUPS").textContent = rateUPS;
+  document.getElementById("p2_tups").textContent = tups;
+  document.getElementById("p2_tt").textContent = tt;
+  document.getElementById("p2_tvy").textContent = valA ? valA.toFixed(2) : "";
+
+  document.getElementById("p2_valA").textContent = valA.toFixed(2);
+  document.getElementById("p2_valC").textContent = valC.toFixed(2);
+  document.getElementById("p2_valCWords").textContent = numToHindiWords(valC);
+
+  document.getElementById("p2_certFrom").textContent = fromD || "__-__-____";
+  document.getElementById("p2_certTo").textContent = toD || "__-__-____";
+  document.getElementById("p2_certFy").textContent = fy;
+  document.getElementById("p2_certDate").textContent = sDate || "__-__-____";
+
+  const teVal = document.getElementById("textra").textContent || "0.00";
+  const taddVal = document.getElementById("tadd").textContent || "0.00";
+  const elEF = document.getElementById("p2_extraFruit"); if(elEF) elEF.textContent = teVal || "0.00";
+  const elES = document.getElementById("p2_extraSupp"); if(elES) elES.textContent = taddVal || "0.00";
+}
+
+
+
+function getMonthKey(){
+  const m = document.getElementById("month")?.value || "";
+  const y = document.getElementById("year")?.value || "";
+  return (m && y) ? `mdm_archive_${y}_${String(m).padStart(2,"0")}` : KEY;
+}
+
+function updateArchiveStatus(msg){
+  const el = document.getElementById("archiveStatus");
+  if(el) el.textContent = msg;
+}
+
+
+
+function printPageOnly(which){
+  document.body.classList.remove("blank-print-mode", "print-only-p1", "print-only-p2");
+  if(which === "p1") document.body.classList.add("print-only-p1");
+  if(which === "p2") document.body.classList.add("print-only-p2");
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove("print-only-p1", "print-only-p2");
+  }, 500);
+}
+
+function printFilledForm(){
+  document.body.classList.remove("blank-print-mode");
+  window.print();
+}
+function printBlankForm(){
+  document.body.classList.add("blank-print-mode");
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove("blank-print-mode");
+  }, 500);
+}
+
+function pad(n){return String(n).padStart(2,"0")}
+function fmt(d){return pad(d.getDate())+"-"+pad(d.getMonth()+1)+"-"+d.getFullYear()}
+function n(v){return Number(v)||0}
+function getHindiDay(dateStr){
+  const d = parseDate(dateStr);
+  return d ? hindiDays[d.getDay()] : "";
+}
+function showToast(msg, ms=3000){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.style.display="flex";
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.style.display="none", ms);
+}
+function getCloudUrl(){
+  return (localStorage.getItem(CLOUD_URL_KEY) || localStorage.getItem("ups_gas_url") || localStorage.getItem("ups_cloud_url") || "").trim();
+}
+function applyBrandingFromPortal(){
+  const savedLogo = localStorage.getItem("ups_logo_data");
+  if(savedLogo){
+    document.getElementById("schoolLogoWrap").innerHTML = `<img src="${savedLogo}" alt="School Logo"/>`;
+  }
+  const savedSig = localStorage.getItem("ups_sig_data");
+  if(savedSig){
+    document.getElementById("principalSignWrap").innerHTML = `<img src="${savedSig}" class="sign-img" alt="Principal Sign"/>`;
+    const s2 = document.getElementById("principalSignWrap2"); if(s2) s2.innerHTML = `<img src="${savedSig}" class="sign-img" alt="Principal Sign"/>`;
+  }
+}
+
+function parseDate(s){
+  const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec((s||"").trim());
+  if(!m)return null;
+  const d=new Date(+m[3],+m[2]-1,+m[1]);
+  return d.getDate()==+m[1]&&d.getMonth()==+m[2]-1&&d.getFullYear()==+m[3]?d:null;
+}
+function makeRows(){
+  const tb=document.getElementById("tbody"); tb.innerHTML="";
+  for(let i=1;i<=31;i++){
+    const tr=document.createElement("tr");
+    tr.dataset.no=i;
+    tr.innerHTML=`
+      <td>${i}</td>
+      <td class="date-cell" title="अवकाश दर्ज करने के लिए क्लिक करें" onclick="handleDateCellClick(event, this.closest('tr'))">
+        <input class="date-input date" placeholder="DD-MM-YYYY" maxlength="10" readonly>
+        <span class="day-name"></span>
+      </td>
+      <td><input class="row-input p normal-input" type="number" min="0" oninput="recalc()"></td>
+      <td><input class="row-input up normal-input" type="number" min="0" oninput="recalc()"></td>
+      <td class="calc total"></td>
+      <td class="calc ps"></td>
+      <td class="calc ups"></td>
+      <td class="calc vy"></td>
+      <td class="calc extra"></td>
+      ${i===1 ? `<td class="raw-merged" rowspan="31">
+        <div class="raw-list">
+          <b>परिवर्तन लागत के अन्तर्गत</b>
+          <span>हरी सब्जियाँ</span>
+          <span>हल्दी</span>
+          <span>नमक</span>
+          <span>जीरा</span>
+          <span>गरम मसाला</span>
+          <span>हींग</span>
+          <span>दालें</span>
+          <span>दूध</span>
+          <span>गैस सिलेंडर</span>
+        </div>
+      </td>` : ``}
+      <td><input class="row-input add normal-input" type="number" min="0" step="0.01" oninput="recalc()"></td>`;
+    tb.appendChild(tr);
+  }
+}
+function handleDateCellClick(event, tr){
+  if(tr.classList.contains("sunday-holiday")){
+    alert("रविवार पहले से ही स्वतः अवकाश है।");
+    return;
+  }
+  if(tr.classList.contains("manual-holiday")){
+    editHolidayFromRow(tr);
+    return;
+  }
+  const dateVal = tr.querySelector(".date")?.value || "";
+  const dayVal = getHindiDay(dateVal);
+  const label = dateVal ? `${dateVal} (${dayVal})` : "इस दिनांक";
+  const reason = prompt(`${label} के लिए अवकाश का नाम / कारण लिखें:\nजैसे — गांधी जयंती, दीपावली, स्थानीय अवकाश\n(हटाने के लिए खाली छोड़ दें)`, "");
+  if(reason === null || !reason.trim()) return;
+  holidayRow(tr, reason.trim(), false);
+  recalc();
+}
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function getVisibleDays(){
+  const m=n(document.getElementById("month")?.value), y=n(document.getElementById("year")?.value);
+  return m&&y ? new Date(y,m,0).getDate() : 31;
+}
+function holidayRow(tr, reason, isSunday=false){
+  if(tr.classList.contains("holiday-row")) return;
+  tr.dataset.old=tr.innerHTML;
+  tr.dataset.reason=reason||"";
+  tr.dataset.savedDate=tr.querySelector(".date")?.value||"";
+  tr.classList.add("holiday-row", isSunday?"sunday-holiday":"manual-holiday");
+  const no=tr.dataset.no, date=tr.dataset.savedDate;
+  const dayName = getHindiDay(date);
+  const reasonText = escapeHtml(reason || (isSunday ? "रविवार" : ""));
+  const firstRow = no === "1";
+  const holidayColspan = firstRow ? 7 : 8;
+  const rawCell = firstRow ? `<td class="raw-merged" rowspan="${getVisibleDays()}">
+    <div class="raw-list">
+      <b>परिवर्तन लागत के अन्तर्गत</b>
+      <span>हरी सब्जियाँ</span><span>हल्दी</span><span>नमक</span><span>जीरा</span>
+      <span>गरम मसाला</span><span>हींग</span><span>दालें</span><span>दूध</span><span>गैस सिलेंडर</span>
+    </div>
+  </td>` : "";
+  tr.innerHTML=`<td>${no}</td>
+    <td class="date-cell" title="${isSunday?'रविवार अवकाश':'अवकाश बदलने/हटाने के लिए क्लिक करें'}" onclick="handleDateCellClick(event, this.closest('tr'))">
+      <div class="holiday-date-text">${date}</div>
+      <span class="holiday-day-text">${dayName}</span>
+    </td>
+    <td colspan="${holidayColspan}" class="holiday-cell">
+      <div class="holiday-content"><b>अवकाश —</b>
+        <input class="reason-input" value="${reasonText}" placeholder="अवकाश का नाम">
+        ${isSunday ? "" : "<button type='button' class='holiday-edit-btn' onclick='editHolidayFromRow(this.closest(\"tr\"))'>✎ बदलें</button>"}
+      </div>
+    </td>
+    ${rawCell}
+    <td class="holiday-add-cell"></td>`;
+  const inp=tr.querySelector(".reason-input");
+  if(inp){ inp.readOnly=isSunday; if(!isSunday) inp.oninput=()=>{tr.dataset.reason=inp.value;}; }
+}
+function editHolidayFromRow(tr){
+  if(tr.classList.contains("sunday-holiday")) return;
+  const current=tr.querySelector(".reason-input")?.value || tr.dataset.reason || "";
+  const reason=prompt("अवकाश का नाम / कारण बदलें (अवकाश हटाने के लिए खाली छोड़कर OK दबाएं):", current);
+  if(reason===null) return;
+  const date=tr.dataset.savedDate || "";
+  restoreRow(tr);
+  const dateInp = tr.querySelector(".date");
+  if(dateInp) dateInp.value = date;
+  const daySpan = tr.querySelector(".day-name");
+  if(daySpan) daySpan.textContent = getHindiDay(date);
+  if(reason.trim()){
+    holidayRow(tr, reason.trim(), false);
+  }
+  recalc();
+}
+function restoreRow(tr){
+  if(!tr.classList.contains("holiday-row"))return;
+  const old=tr.dataset.old;
+  tr.classList.remove("holiday-row","sunday-holiday","manual-holiday");
+  tr.innerHTML=old;
+  if(tr.dataset.savedDate){
+    const dateInp = tr.querySelector(".date");
+    if(dateInp) dateInp.value=tr.dataset.savedDate;
+    const daySpan = tr.querySelector(".day-name");
+    if(daySpan) daySpan.textContent = getHindiDay(tr.dataset.savedDate);
+  }
+  if(tr.dataset.no==="1"){
+    const merged=tr.querySelector(".raw-merged");
+    if(merged) merged.rowSpan=getVisibleDays();
+  }
+  delete tr.dataset.old;
+}
+function generateMonth(){
+  const m=n(document.getElementById("month").value), y=n(document.getElementById("year").value);
+  if(!m||!y)return;
+  const days=new Date(y,m,0).getDate();
+  document.getElementById("fromDate").value="01-"+pad(m)+"-"+y;
+  document.getElementById("toDate").value=pad(days)+"-"+pad(m)+"-"+y;
+  document.getElementById("period").value=months[m]+" "+y+" (01-"+pad(m)+"-"+y+" से "+pad(days)+"-"+pad(m)+"-"+y+")";
+  const merged=document.querySelector(".raw-merged");
+  if(merged) merged.rowSpan=days;
+  document.querySelectorAll("#tbody tr").forEach((tr,i)=>{
+    const day=i+1;
+    if(day>days){tr.style.display="none";return}
+    tr.style.display="";
+    if(tr.classList.contains("holiday-row"))restoreRow(tr);
+    const dateStr = pad(day)+"-"+pad(m)+"-"+y;
+    const dObj = new Date(y,m-1,day);
+    const inp=tr.querySelector(".date"); if(inp) inp.value=dateStr;
+    const daySpan=tr.querySelector(".day-name"); if(daySpan) daySpan.textContent=hindiDays[dObj.getDay()];
+    if(dObj.getDay()===0) holidayRow(tr,"रविवार",true);
+  });
+  recalc();
+  // Update archive indicator if saved data exists for this month
+  const mk = getMonthKey();
+  if(localStorage.getItem(mk)){
+    updateArchiveStatus("💾 सेव डेटा उपलब्ध (लोड करें दबाएँ)");
+  } else {
+    updateArchiveStatus("");
+  }
+}
+function recalc(){
+  let tp=0,tu=0,tt=0,tps=0,tups=0,tvy=0,te=0,tadd=0;
+  const ps=n(document.getElementById("ratePS").value);
+  const ups=n(document.getElementById("rateUPS").value);
+  const extra=n(document.getElementById("rateExtra").value);
+
+  const rows = Array.from(document.querySelectorAll("#tbody tr")).filter(tr => tr.style.display !== "none");
+  const holidayDates = new Set();
+  rows.forEach(tr => {
+    if(tr.classList.contains("holiday-row")){
+      const dStr = tr.dataset.savedDate || "";
+      if(dStr) holidayDates.add(dStr);
+    }
+  });
+
+  rows.forEach(tr=>{
+    if(tr.classList.contains("holiday-row")) return;
+    const dateStr = tr.querySelector(".date")?.value || "";
+    const dObj = parseDate(dateStr);
+    const dayOfWeek = dObj ? dObj.getDay() : -1;
+
+    const pEl=tr.querySelector(".p"), uEl=tr.querySelector(".up"), addEl=tr.querySelector(".add");
+    const p=n(pEl?pEl.value:""), u=n(uEl?uEl.value:""), add=n(addEl?addEl.value:"");
+    const hasStudentEntry = (pEl && String(pEl.value).trim() !== "") || (uEl && String(uEl.value).trim() !== "");
+    const hasEntry = hasStudentEntry || (addEl && String(addEl.value).trim() !== "");
+
+    let isFruitDay = false;
+    if(dayOfWeek === 1){
+      // सोमवार (Monday)
+      isFruitDay = true;
+    } else if(dayOfWeek === 2 && dObj){
+      // मंगलवार (Tuesday): यदि ठीक पहले वाला सोमवार अवकाश हो
+      const prevMon = new Date(dObj.getFullYear(), dObj.getMonth(), dObj.getDate() - 1);
+      const prevMonStr = fmt(prevMon);
+      if(holidayDates.has(prevMonStr)){
+        isFruitDay = true;
+      }
+    }
+
+    const total=p+u, a=p*ps, b=u*ups, vy=a+b;
+    const ex = (isFruitDay && hasStudentEntry) ? (total * extra) : 0;
+
+    tr.querySelector(".total").textContent = hasEntry ? total : "";
+    tr.querySelector(".ps").textContent = hasEntry ? a.toFixed(2) : "";
+    tr.querySelector(".ups").textContent = hasEntry ? b.toFixed(2) : "";
+    tr.querySelector(".vy").textContent = hasEntry ? vy.toFixed(2) : "";
+    tr.querySelector(".extra").textContent = (isFruitDay && hasStudentEntry) ? ex.toFixed(2) : "";
+
+    tp+=p; tu+=u; tt+=total; tps+=a; tups+=b; tvy+=vy; te+=ex; tadd+=add;
+  });
+  // Count working days, holidays, and meal days
+  let wDays = 0, hDays = 0, mDays = 0;
+  rows.forEach(tr => {
+    if(tr.classList.contains("holiday-row")) { hDays++; }
+    else {
+      wDays++;
+      const pEl = tr.querySelector(".p"), uEl = tr.querySelector(".up");
+      if((n(pEl?.value) > 0) || (n(uEl?.value) > 0)) mDays++;
+    }
+  });
+  const elW = document.getElementById("statWorkingDays"); if(elW) elW.textContent = wDays;
+  const elH = document.getElementById("statHolidays"); if(elH) elH.textContent = hDays;
+  const elM = document.getElementById("statMealDays"); if(elM) elM.textContent = mDays;
+
+  const any=[tp,tu,tt,tps,tups,tvy,te,tadd].some(v=>v!==0);
+  document.getElementById("tp").textContent=any?tp:"";
+  document.getElementById("tu").textContent=any?tu:"";
+  document.getElementById("tt").textContent=any?tt:"";
+  document.getElementById("tps").textContent=any?tps.toFixed(2):"";
+  document.getElementById("tups").textContent=any?tups.toFixed(2):"";
+  document.getElementById("tvy").textContent=any?tvy.toFixed(2):"";
+  document.getElementById("textra").textContent=any?(te > 0 ? te.toFixed(2) : ""):"";
+  document.getElementById("traw").textContent="";
+  document.getElementById("tadd").textContent=any?tadd.toFixed(2):"";
+  syncPage2();
+}
+function collect(){
+  const d={meta:{},rates:{},rows:[],totals:{}};
+  ["udise","fy","period","school","signDate"].forEach(id=>d.meta[id]=document.getElementById(id).value);
+  d.meta.month=document.getElementById("month").value;
+  d.meta.year=document.getElementById("year").value;
+  ["ratePS","rateUPS","rateExtra"].forEach(id=>d.rates[id]=document.getElementById(id).value);
+  ["tp","tu","tt","tps","tups","tvy","textra","tadd"].forEach(id=>d.totals[id]=document.getElementById(id).textContent);
+  document.querySelectorAll("#tbody tr").forEach(tr=>{
+    if(tr.style.display==="none") return;
+    const holiday=tr.classList.contains("holiday-row");
+    d.rows.push({
+      no:tr.dataset.no,
+      date:holiday?(tr.dataset.savedDate||""):(tr.querySelector(".date")?.value||""),
+      p:holiday?"":tr.querySelector(".p")?.value||"",
+      up:holiday?"":tr.querySelector(".up")?.value||"",
+      add:holiday?"":tr.querySelector(".add")?.value||"",
+      holiday,
+      reason:holiday?(tr.querySelector(".reason-input")?.value||tr.dataset.reason||""):""
+    });
+  });
+  return d;
+}
+function applyData(d){
+  if(!d) return;
+  Object.entries(d.meta||{}).forEach(([id,v])=>{if(document.getElementById(id))document.getElementById(id).value=v});
+  Object.entries(d.rates||{}).forEach(([id,v])=>{if(document.getElementById(id))document.getElementById(id).value=v});
+  makeRows();
+  const trs=document.querySelectorAll("#tbody tr");
+  (d.rows||[]).forEach((r,i)=>{
+    const tr=trs[i]; if(!tr) return;
+    const dateInp = tr.querySelector(".date");
+    if(dateInp) dateInp.value=r.date||"";
+    const daySpan = tr.querySelector(".day-name");
+    if(daySpan) daySpan.textContent=getHindiDay(r.date||"");
+    if(tr.querySelector(".p")) tr.querySelector(".p").value=r.p||"";
+    if(tr.querySelector(".up")) tr.querySelector(".up").value=r.up||"";
+    if(tr.querySelector(".add")) tr.querySelector(".add").value=r.add||"";
+    if(r.holiday) holidayRow(tr, r.reason||"अवकाश", r.reason==="रविवार");
+  });
+  const m=n(d.meta?.month), y=n(d.meta?.year);
+  if(m&&y){
+    const days=new Date(y,m,0).getDate();
+    const merged=document.querySelector(".raw-merged");
+    if(merged) merged.rowSpan=days;
+    trs.forEach((tr,i)=>{ tr.style.display=(i+1>days)?"none":""; });
+  }
+  recalc();
+}
+function saveData(){
+  const data = collect();
+  const mk = getMonthKey();
+  localStorage.setItem(mk, JSON.stringify(data));
+  localStorage.setItem(KEY, JSON.stringify(data));
+  const mName = months[n(data.meta.month)] || "";
+  updateArchiveStatus(`✓ ${mName} ${data.meta.year} सेव`);
+  showToast(`💾 ${mName} ${data.meta.year} का डेटा लोकल में सेव हो गया!`);
+}
+function loadData(){
+  const mk = getMonthKey();
+  const s = localStorage.getItem(mk) || localStorage.getItem(KEY);
+  if(!s){ showToast("⚠️ इस माह के लिए कोई सेव डेटा नहीं मिला।"); return; }
+  applyData(JSON.parse(s));
+  const mName = months[n(document.getElementById("month").value)] || "";
+  const yr = document.getElementById("year").value || "";
+  updateArchiveStatus(`✓ ${mName} ${yr} लोड`);
+  showToast(`✅ ${mName} ${yr} का सेव डेटा लोड हो गया!`);
+}
+function clearData(){
+  if(!confirm("सभी प्रविष्टियां साफ करनी हैं?")) return;
+  makeRows(); generateMonth();
+}
+function newForm(){
+  if(!confirm("नया फॉर्म बनाना है? वर्तमान डेटा पहले सेव कर लें।")) return;
+  document.getElementById("fy").value="2026-27";
+  document.getElementById("udise").value="09160805402";
+  document.getElementById("school").value="उच्च प्राथमिक विद्यालय चिड़रई खास, ब्लॉक- जसराना (फिरोजाबाद)";
+  makeRows(); generateMonth();
+}
+
+/* ====== GOOGLE DRIVE & SHEET SAVE ====== */
+async function saveToGoogleDrive(){
+  const url = getCloudUrl();
+  if(!url){
+    alert("Google Sheet / Drive URL जुड़ा नहीं है। पहले Students पेज पर जाकर '☁️ Sheet Sync' से अपना Web App URL जोड़ें।");
+    return;
+  }
+  const data = collect();
+  const mName = months[n(data.meta.month)] || "Month";
+  const yr = data.meta.year || "2026";
+  const fileName = `MDM_Report_${mName}_${yr}_UPS_Chidrai_Khas`;
+  const btn = document.getElementById("btnDriveSave");
+  btn.disabled = true; btn.textContent = "⏳ सेव हो रहा है...";
+  try {
+    const cloneHtml = "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8'><title>"+fileName+"</title>" +
+      document.querySelector("style").outerHTML +
+      "</head><body>" + document.getElementById("reportPage").outerHTML + document.getElementById("prapatra1Page").outerHTML + "</body></html>";
+
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "saveMDMReport",
+        fileName: fileName,
+        month: mName,
+        year: yr,
+        period: data.meta.period,
+        totalPrimary: data.totals.tp || "0",
+        totalUpper: data.totals.tu || "0",
+        totalStudents: data.totals.tt || "0",
+        totalAmount: data.totals.tvy || "0",
+        totalExtra: data.totals.textra || "0",
+        jsonData: JSON.stringify(data),
+        htmlContent: cloneHtml
+      })
+    });
+    const json = await res.json();
+    if(json && json.ok){
+      showToast("✅ Report Google Drive व Sheet में सेव हो गई!", 4500);
+      if(json.pdfUrl && confirm("Report Google Drive में PDF के रूप में सेव हो गई!\nक्या आप अभी खोलकर देखना चाहते हैं?")){
+        window.open(json.pdfUrl, "_blank");
+      }
+    } else {
+      showToast("⚠️ Drive Error: " + (json.error || "Code.gs में saveMDMReport जोड़ें"));
+    }
+  } catch(err){
+    showToast("⚠️ नेटवर्क या Apps Script URL की जांच करें।");
+  } finally {
+    btn.disabled = false; btn.textContent = "☁️ Drive में सेव करें";
+  }
+}
+
+async function loadFromGoogleSheet(){
+  const url = getCloudUrl();
+  if(!url){ alert("पहले Students पेज से अपना Google Sheet URL जोड़ें।"); return; }
+  const mName = months[n(document.getElementById("month").value)];
+  const yr = document.getElementById("year").value;
+  showToast("🔄 Sheet से डेटा चेक हो रहा है...");
+  try {
+    const res = await fetch(`${url}?action=getMDMReport&month=${encodeURIComponent(mName)}&year=${encodeURIComponent(yr)}`);
+    const json = await res.json();
+    if(json && json.ok && json.jsonData){
+      applyData(JSON.parse(json.jsonData));
+      showToast(`✅ ${mName} ${yr} का डेटा लोड हो गया!`);
+    } else {
+      showToast(`ℹ️ ${mName} ${yr} के लिए Sheet में कोई सेव रिपोर्ट नहीं मिली।`);
+    }
+  } catch(e){
+    showToast("⚠️ Sheet से लोड करने में समस्या आई।");
+  }
+}
+
+(function init(){
+  applyBrandingFromPortal();
+  loadBankDetails();
+  const y=document.getElementById("year"), now=new Date();
+  for(let i=2025;i<=2035;i++){const o=document.createElement("option");o.value=i;o.textContent=i;y.appendChild(o)}
+  y.value=now.getFullYear();
+  makeRows();
+  document.getElementById("month").value=now.getMonth()+1;
+  document.getElementById("signDate").value=fmt(now);
+  generateMonth();
+})();
+</script>
+</body>
+</html>
