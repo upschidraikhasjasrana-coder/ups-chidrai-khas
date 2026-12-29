@@ -543,9 +543,9 @@ tbody td{height:21.5px}
     <button class="btn-load" onclick="loadData()">📂 लोड करें</button>
     <button class="btn-new" onclick="newForm()">🔄 नया फॉर्म</button>
     <button class="btn-print" onclick="printFilledForm()">🖨 दोनों पेज प्रिंट</button>
-  <button class="btn-load" onclick="printPageOnly('p1')" title="केवल Page 1 (मासिक रिपोर्ट) प्रिंट करें">📄 केवल Page 1</button>
-  <button class="btn-load" onclick="printPageOnly('p2')" title="केवल Page 2 (प्रपत्र-1) प्रिंट करें">📄 केवल Page 2</button>
-  <button class="btn-new" onclick="printBlankForm()" style="background:#e2e8f0;color:#0f172a">📋 ब्लैंक फॉर्म प्रिंट</button>
+    <button class="btn-load" onclick="printPageOnly('p1')" title="केवल Page 1 (मासिक रिपोर्ट) प्रिंट करें">📄 केवल Page 1</button>
+    <button class="btn-load" onclick="printPageOnly('p2')" title="केवल Page 2 (प्रपत्र-1) प्रिंट करें">📄 केवल Page 2</button>
+    <button class="btn-new" onclick="printBlankForm()" style="background:#e2e8f0;color:#0f172a">📋 ब्लैंक फॉर्म प्रिंट</button>
   </div>
 </div>
 
@@ -701,6 +701,49 @@ const CLOUD_URL_KEY = "ups_chidrai_cloud_url";
 const months = ["","जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
 const hindiDays = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
 
+// 2027 UP Basic Edu Official Holidays (auto-synced with mdm.html)
+const DEFAULT_HOLIDAYS_2027 = [
+  { date: "2027-01-14", name: "मकर संक्रान्ति" },
+  { date: "2027-01-26", name: "गणतन्त्र दिवस / बसन्त पंचमी" },
+  { date: "2027-02-20", name: "संत रविदास जयन्ती" },
+  { date: "2027-03-06", name: "महाशिवरात्रि" },
+  { date: "2027-03-10", name: "ईद-उल-फितर" },
+  { date: "2027-03-22", name: "होलिका दहन" },
+  { date: "2027-03-23", name: "होली" },
+  { date: "2027-03-26", name: "गुड फ्राइडे" },
+  { date: "2027-04-14", name: "डॉ० भीमराव अम्बेडकर का जन्म दिवस" },
+  { date: "2027-04-15", name: "राम नवमी" },
+  { date: "2027-04-19", name: "महावीर जयन्ती" },
+  { date: "2027-05-17", name: "ईदुज्जुहा (बकरीद)" },
+  { date: "2027-05-20", name: "बुद्ध पूर्णिमा" },
+  { date: "2027-06-16", name: "मोहर्रम" },
+  { date: "2027-08-15", name: "स्वतन्त्रता दिवस / ईद-ए-मिलाद / बारावफात" },
+  { date: "2027-08-17", name: "रक्षाबन्धन" },
+  { date: "2027-08-24", name: "जन्माष्टमी" },
+  { date: "2027-10-02", name: "महात्मा गाँधी जयन्ती" },
+  { date: "2027-10-08", name: "दशहरा (महानवमी)" },
+  { date: "2027-10-09", name: "दशहरा (विजयदशमी)" },
+  { date: "2027-10-29", name: "दीपावली" },
+  { date: "2027-10-30", name: "गोवर्धन पूजा" },
+  { date: "2027-10-31", name: "भैयादूज / चित्रगुप्त जयन्ती" },
+  { date: "2027-11-14", name: "गुरु नानक जयन्ती / कार्तिक पूर्णिमा" },
+  { date: "2027-12-12", name: "हजरत अली का जन्म दिवस" },
+  { date: "2027-12-25", name: "क्रिसमस-डे" }
+];
+
+function getHolidaysMap(){
+  let list = DEFAULT_HOLIDAYS_2027;
+  try {
+    const saved = localStorage.getItem("ups_holidays_2027");
+    if(saved){
+      const parsed = JSON.parse(saved);
+      if(Array.isArray(parsed) && parsed.length) list = parsed;
+    }
+  } catch(e){}
+  const map = {};
+  list.forEach(h => { if(h.date && h.name) map[h.date] = h.name; });
+  return map;
+}
 
 const BANK_KEY = "mdm_bank_ups_chidrai_v1";
 
@@ -1032,6 +1075,7 @@ function generateMonth(){
   document.getElementById("period").value=months[m]+" "+y+" (01-"+pad(m)+"-"+y+" से "+pad(days)+"-"+pad(m)+"-"+y+")";
   const merged=document.querySelector(".raw-merged");
   if(merged) merged.rowSpan=days;
+  const holMap = getHolidaysMap();
   document.querySelectorAll("#tbody tr").forEach((tr,i)=>{
     const day=i+1;
     if(day>days){tr.style.display="none";return}
@@ -1041,7 +1085,12 @@ function generateMonth(){
     const dObj = new Date(y,m-1,day);
     const inp=tr.querySelector(".date"); if(inp) inp.value=dateStr;
     const daySpan=tr.querySelector(".day-name"); if(daySpan) daySpan.textContent=hindiDays[dObj.getDay()];
-    if(dObj.getDay()===0) holidayRow(tr,"रविवार",true);
+    const isoKey = y + "-" + pad(m) + "-" + pad(day);
+    if(dObj.getDay()===0){
+      holidayRow(tr, holMap[isoKey] ? ("रविवार / " + holMap[isoKey]) : "रविवार", true);
+    } else if(holMap[isoKey]){
+      holidayRow(tr, holMap[isoKey], false);
+    }
   });
   recalc();
   // Update archive indicator if saved data exists for this month
@@ -1286,9 +1335,21 @@ async function loadFromGoogleSheet(){
   for(let i=2025;i<=2035;i++){const o=document.createElement("option");o.value=i;o.textContent=i;y.appendChild(o)}
   y.value=now.getFullYear();
   makeRows();
-  document.getElementById("month").value=now.getMonth()+1;
-  document.getElementById("signDate").value=fmt(now);
+  const params = new URLSearchParams(window.location.search);
+  const pMonth = params.get("month");
+  const pYear = params.get("year");
+  const pBlank = params.get("blank");
+  if(pYear && y.querySelector(`option[value="${pYear}"]`)) y.value = pYear;
+  document.getElementById("month").value = pMonth ? pMonth : (now.getMonth()+1);
+  document.getElementById("signDate").value = fmt(now);
+  // Load saved rates if set from MDM Dashboard
+  const sPs = localStorage.getItem("mdm_ps_rate"); if(sPs) document.getElementById("ratePS").value = sPs;
+  const sUps = localStorage.getItem("mdm_ups_rate"); if(sUps) document.getElementById("rateUPS").value = sUps;
+  const sFruit = localStorage.getItem("mdm_fruit_rate"); if(sFruit) document.getElementById("rateExtra").value = sFruit;
   generateMonth();
+  if(pBlank === "1"){
+    setTimeout(() => { printBlankForm(); }, 400);
+  }
 })();
 </script>
 </body>
