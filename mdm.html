@@ -3,529 +3,491 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDM Dashboard | उच्च प्राथमिक विद्यालय चिड़रई खास (2026-27)</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>MDM Dashboard | उच्च प्राथमिक विद्यालय चिड़रई खास</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #0f172a;
-  }
-  .portal-nav {
-    background: rgba(15, 23, 42, 0.97);
-    border-bottom: 1px solid #334155;
-    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-  }
-  .nav-link-active {
-    background: linear-gradient(90deg, #6366f1, #ec4899);
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.45);
-  }
-  .action-card {
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .action-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
-  }
-  /* Hide scrollbar for mobile nav */
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+:root{
+  --primary:#123d63;--primary-2:#1e3a8a;--accent:#ea580c;
+  --bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;
+  --green:#16a34a;--blue:#0284c7;--purple:#7c3aed;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Devanagari","Inter",sans-serif;line-height:1.45}
+
+/* Shared Portal Top Navigation Bar */
+.portal-nav{
+  background:rgba(15,23,42,0.97);color:#fff;border-bottom:1px solid #334155;
+  font-family:"Inter","Noto Sans Devanagari",sans-serif;position:sticky;top:0;z-index:200;
+}
+.portal-nav-inner{
+  max-width:1280px;margin:0 auto;padding:0 12px;height:46px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-x:auto;
+}
+.portal-links{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.portal-links a{
+  text-decoration:none;color:#e2e8f0;font-size:12.5px;font-weight:700;
+  padding:5px 10px;border-radius:8px;white-space:nowrap;transition:0.15s;
+}
+.portal-links a:hover{background:#1e293b;color:#fff}
+.portal-links a.active{
+  background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff;box-shadow:0 2px 6px rgba(99,102,241,0.4);
+}
+.portal-brand{font-size:11px;font-weight:700;color:#fcd34d;white-space:nowrap}
+
+.container{max-width:1200px;margin:0 auto;padding:12px 12px 30px}
+
+/* Compact Header Banner */
+.mdm-hero{
+  background:linear-gradient(135deg,#0f172a 0%,#123d63 60%,#ea580c 100%);
+  color:#fff;border-radius:14px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 8px 20px rgba(15,23,42,0.14);
+}
+.mdm-hero h1{margin:0;font-size:20px;font-weight:800}
+.mdm-hero p{margin:2px 0 0;font-size:12px;color:#e2e8f0;font-weight:600}
+.hero-badges{display:flex;gap:6px;flex-wrap:wrap}
+.h-badge{
+  background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);
+  padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;
+}
+
+/* KPI Row */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.kpi{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;box-shadow:0 3px 10px rgba(15,23,42,0.04);border-left:4px solid var(--primary);
+}
+.kpi.orange{border-left-color:var(--accent)}
+.kpi.green{border-left-color:var(--green)}
+.kpi.blue{border-left-color:var(--blue)}
+.kpi .k-lbl{font-size:11px;font-weight:700;color:var(--muted)}
+.kpi .k-val{font-size:20px;font-weight:800;color:var(--text);margin:2px 0}
+.kpi .k-sub{font-size:10.5px;color:#64748b;font-weight:600}
+
+/* Action Cards */
+.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.sec-head h2{margin:0;font-size:16px;font-weight:800;color:var(--primary)}
+.actions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.act-card{
+  text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:5px;
+  box-shadow:0 3px 12px rgba(15,23,42,0.05);cursor:pointer;transition:0.16s;
+}
+.act-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,0.1);border-color:#93c5fd}
+.act-top{display:flex;align-items:center;justify-content:space-between}
+.act-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ai-orange{background:#ffedd5}.ai-blue{background:#dbeafe}.ai-green{background:#dcfce7}.ai-purple{background:#f3e8ff}
+.act-card h3{margin:0;font-size:14.5px;font-weight:800;color:#0f172a}
+.act-card p{margin:0;font-size:11.5px;color:#475569}
+
+/* Holiday Strip for 2027 */
+.holiday-strip{
+  margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid #ea580c;
+  border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.hs-info{font-size:12.5px;color:#7c2d12;font-weight:700}
+.hs-info span{color:#0f172a;font-weight:800}
+
+/* MonthWise Summary Table */
+.panel{
+  margin-top:14px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.04);
+}
+.panel-head{
+  padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.panel-head h3{margin:0;font-size:14.5px;font-weight:800;color:var(--primary)}
+.btn{
+  border:0;border-radius:8px;padding:6px 12px;font:700 12px "Noto Sans Devanagari",sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:0.15s;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-green{background:#16a34a;color:#fff}
+.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.btn:hover{opacity:0.92}
+
+.table-wrap{overflow-x:auto}
+table.m-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+table.m-table th,table.m-table td{border-bottom:1px solid #e2e8f0;padding:8px 10px;text-align:center}
+table.m-table th{background:#f1f5f9;color:#0f172a;font-weight:800;font-size:12px}
+table.m-table td.left{text-align:left;font-weight:700}
+table.m-table tr:hover{background:#f8fafc}
+.pill-hol{background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px}
+.pill-ok{background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:500;
+  display:none;align-items:center;justify-content:center;padding:12px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:#fff;border-radius:14px;max-width:780px;width:100%;max-height:90vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+.modal-head{
+  background:linear-gradient(90deg,#123d63,#1e3a8a);color:#fff;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{margin:0;font-size:15px;font-weight:800}
+.modal-close{background:rgba(255,255,255,0.2);border:0;color:#fff;width:30px;height:30px;border-radius:7px;font-size:16px;cursor:pointer;font-weight:700}
+.modal-body{padding:12px 16px;overflow-y:auto}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fg label{display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:3px}
+.fg input{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:700 13px "Inter",sans-serif}
+
+.footer{margin-top:16px;text-align:center;font-size:11px;color:#64748b;font-weight:600}
+
+@media(max-width:900px){
+  .kpi-grid,.actions-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .kpi-grid,.actions-grid,.form-grid{grid-template-columns:repeat(2,1fr)}
+  .mdm-hero h1{font-size:17px}
+  .act-card{padding:10px}
+  .act-card p{display:none}
+  .act-card h3{font-size:13px}
+}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- Shared Portal Top Navigation Bar -->
-  <nav class="portal-nav sticky top-0 z-50 text-white">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
-      <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap">
-        <a href="index.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white whitespace-nowrap transition">🏠 Home</a>
-        <a href="students.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white whitespace-nowrap transition">🎓 Students</a>
-        <a href="mdm.html" class="nav-link-active px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-white whitespace-nowrap">🍛 MDM</a>
-        <a href="reports.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white whitespace-nowrap transition">📁 Reports</a>
-        <a href="grants.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white whitespace-nowrap transition">💰 Grants</a>
-        <a href="events.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white whitespace-nowrap transition">🎉 Events</a>
-      </div>
-      <span class="text-[11px] font-bold text-amber-300 whitespace-nowrap hidden sm:inline">UPS Chidrai Khas • 2026-27</span>
+<nav class="portal-nav">
+  <div class="portal-nav-inner">
+    <div class="portal-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="students.html">🎓 Students</a>
+      <a href="mdm.html" class="active">🍛 MDM</a>
+      <a href="reports.html">📁 Reports</a>
+      <a href="grants.html">💰 Grants</a>
+      <a href="events.html">🎉 Events</a>
     </div>
-  </nav>
+    <span class="portal-brand">UPS Chidrai Khas • 2026-27</span>
+  </div>
+</nav>
 
-  <!-- Main Content Container -->
-  <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-6 flex-1 space-y-6">
+<div class="container">
+  <!-- Hero -->
+  <section class="mdm-hero">
+    <div>
+      <h1>🍛 MDM Dashboard (मध्याह्न भोजन)</h1>
+      <p>उच्च प्राथमिक विद्यालय चिड़रई खास • ब्लॉक– जसराना, फिरोजाबाद (UDISE: 09160805402)</p>
+    </div>
+    <div class="hero-badges">
+      <span class="h-badge">सत्र: 2026-27</span>
+      <span class="h-badge">वर्ष 2027 अवकाश सिंक ✓</span>
+    </div>
+  </section>
 
-    <!-- 1. Header Banner -->
-    <section class="bg-gradient-to-r from-[#123d63] via-[#1e3a8a] to-indigo-700 text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="flex items-start sm:items-center gap-3.5">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl sm:text-3xl shrink-0 border border-white/20">
-          🍛
-        </div>
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold text-amber-300 tracking-wide">उच्च प्राथमिक विद्यालय चिड़रई खास (UPS CHIDRAI KHAS)</p>
-          <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">MDM Management Hub</h1>
-          <p class="text-xs sm:text-sm text-blue-100 mt-0.5">मध्याह्न भोजन योजना (MDM) डैशबोर्ड एवं मासिक रिपोर्ट हब • ब्लॉक जसराना, फिरोजाबाद</p>
-          <p class="text-[11px] text-blue-200/90 mt-1">यू–डाइस कोड: <span class="font-bold text-white">09160805402</span> &nbsp;|&nbsp; सत्र: <span class="font-bold text-white">2026-27</span></p>
-        </div>
+  <!-- Live KPI Stats -->
+  <section class="kpi-grid">
+    <div class="kpi orange">
+      <div class="k-lbl">चालू माह (वर्किंग दिवस)</div>
+      <div class="k-val" id="kpiWorkDays">—</div>
+      <div class="k-sub" id="kpiMonthName">गणना हो रही है...</div>
+    </div>
+    <div class="kpi blue">
+      <div class="k-lbl">सरकारी अवकाश (2027)</div>
+      <div class="k-val" id="kpiTotalHol">26</div>
+      <div class="k-sub" id="kpiThisMonthHol">इस माह: —</div>
+    </div>
+    <div class="kpi green">
+      <div class="k-lbl">UPS भोजन दर / छात्र</div>
+      <div class="k-val" id="kpiUpsRate">₹10.17</div>
+      <div class="k-sub" id="kpiFruitRate">फल दर: ₹4.00</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">अगला MDM अवकाश</div>
+      <div class="k-val" style="font-size:15px" id="kpiNextHol">—</div>
+      <div class="k-sub" id="kpiNextHolDate">—</div>
+    </div>
+  </section>
+
+  <!-- Main Action Cards -->
+  <div class="sec-head">
+    <h2>⚡ मुख्य कार्य (Quick Actions)</h2>
+  </div>
+  <section class="actions-grid">
+    <a href="mdm-form.html" class="act-card">
+      <div class="act-top">
+        <div class="act-ico ai-orange">📝</div>
+        <span style="font-size:11px;font-weight:800;color:#ea580c">फॉर्म →</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <div class="bg-white/15 border border-white/20 rounded-xl px-3.5 py-2 text-center">
-          <div class="text-[10px] uppercase tracking-wider text-blue-100 font-semibold">चालू माह (Current)</div>
-          <div id="currentMonthBadge" class="text-sm font-extrabold text-amber-300">दिसम्बर 2026</div>
-        </div>
+      <h3>Fill MDM (रिपोर्ट भरें)</h3>
+      <p>मासिक उपभोग, परिवर्तन लागत, फल राशि व प्रपत्र-1 भरें।</p>
+    </a>
+
+    <div class="act-card" onclick="document.getElementById('monthWiseSection').scrollIntoView({behavior:'smooth'})">
+      <div class="act-top">
+        <div class="act-ico ai-blue">📊</div>
+        <span style="font-size:11px;font-weight:800;color:#0284c7">टेबल →</span>
       </div>
-    </section>
+      <h3>View MonthWise Report</h3>
+      <p>सत्र 2026-27 के महीनेवार कुल दिवस व अवकाश देखें।</p>
+    </div>
 
-    <!-- 2. Quick Stats Row (4 KPI Cards) -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <!-- Meal Days -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">चालू माह भोजन दिवस</p>
-          <h2 id="kpiMealDays" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0</h2>
-          <p id="kpiMealSub" class="text-[10px] text-slate-400 mt-0.5">वर्तमान माह की स्थिति</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">📅</div>
+    <a href="mdm-form.html?blank=1" class="act-card">
+      <div class="act-top">
+        <div class="act-ico ai-green">🖨️</div>
+        <span style="font-size:11px;font-weight:800;color:#16a34a">प्रिंट →</span>
       </div>
-      <!-- Total Benefited Students -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">कुल लाभान्वित छात्र</p>
-          <h2 id="kpiStudents" class="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-1">0</h2>
-          <p id="kpiStudentsSub" class="text-[10px] text-slate-400 mt-0.5">PS: 0 | UPS: 0</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">👧</div>
+      <h3>Blank Form Print</h3>
+      <p>बिना नाम और बैंक डिटेल वाला साफ-सुथरा फॉर्म प्रिंट करें।</p>
+    </a>
+
+    <div class="act-card" onclick="openRateModal()">
+      <div class="act-top">
+        <div class="act-ico ai-purple">⚙️</div>
+        <span style="font-size:11px;font-weight:800;color:#7c3aed">सेटिंग →</span>
       </div>
-      <!-- Total Conversion Cost -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">कुल परिवर्तन लागत (₹)</p>
-          <h2 id="kpiAmount" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">₹ 0.00</h2>
-          <p class="text-[10px] text-slate-400 mt-0.5">मासिक उपभोग राशि</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">💰</div>
-      </div>
-      <!-- Extra Nutrition / Fruit Cost -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">फल / अतिरिक्त पोषण (₹)</p>
-          <h2 id="kpiFruit" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">₹ 0.00</h2>
-          <p id="kpiSuppSub" class="text-[10px] text-slate-400 mt-0.5">सप्लीमेंट्री: ₹ 0.00</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">🍎</div>
-      </div>
-    </section>
+      <h3>MDM Rates Settings</h3>
+      <p>PS, UPS एवं फल की सरकारी दर यहाँ से अपडेट करें।</p>
+    </div>
+  </section>
 
-    <!-- 3. Primary Action Cards -->
-    <section>
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-800">मुख्य विकल्प (Quick Actions)</h2>
-        <span id="ratesBadge" class="text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full">
-          दर: PS ₹6.78 | UPS ₹10.17 | फल ₹4.00
-        </span>
-      </div>
+  <!-- 2027 Holiday Integration Strip -->
+  <section class="holiday-strip">
+    <div class="hs-info">
+      📅 <span>2027 अवकाश तालिका लिंक है:</span> प्रत्येक महीने के रविवार और सरकारी अवकाश (कुल 26 + ग्रीष्म/शीतकालीन अवकाश) नीचे तालिका में स्वतः जुड़े हैं।
+    </div>
+    <button class="btn btn-outline" onclick="openHolModal()">पूरी 2027 सूची देखें (26)</button>
+  </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Fill MDM -->
-        <a href="mdm-form.html" class="action-card block bg-white rounded-2xl p-5 border-2 border-indigo-100 hover:border-indigo-400 shadow-sm group">
-          <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm group-hover:scale-105 transition">📝</div>
-          <h3 class="text-base font-extrabold text-slate-900">Fill MDM (रिपोर्ट भरें)</h3>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">मासिक उपभोग एवं मांगपत्र (संलग्नक-I व प्रपत्र-1) भरें, सेव करें और PDF प्रिंट करें।</p>
-          <p class="text-[10px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-2.5 font-semibold">
-            नोट: अपनी पुरानी <code>mdm.html</code> को <code>mdm-form.html</code> नाम से सेव करें।
-          </p>
-        </a>
+  <!-- MonthWise Report Table -->
+  <section class="panel" id="monthWiseSection">
+    <div class="panel-head">
+      <h3>📋 महीनेवार MDM एवं अवकाश कैलेंडर (सत्र 2026-27)</h3>
+      <button class="btn btn-green" onclick="exportCSV()">📥 Excel / CSV डाउनलोड</button>
+    </div>
+    <div class="table-wrap">
+      <table class="m-table">
+        <thead>
+          <tr>
+            <th class="left">माह / वर्ष</th>
+            <th>कुल दिन</th>
+            <th>रविवार</th>
+            <th>घोषित अवकाश (2027 PDF)</th>
+            <th>अनुमानित MDM दिवस</th>
+            <th>मुख्य अवकाश विवरण</th>
+            <th>एक्शन</th>
+          </tr>
+        </thead>
+        <tbody id="monthWiseTbody"></tbody>
+      </table>
+    </div>
+  </section>
 
-        <!-- View MonthWise Report -->
-        <button type="button" onclick="scrollToReports()" class="action-card text-left bg-white rounded-2xl p-5 border-2 border-blue-100 hover:border-blue-400 shadow-sm group w-full">
-          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm group-hover:scale-105 transition">📊</div>
-          <h3 class="text-base font-extrabold text-slate-900">View MonthWise Report</h3>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">सत्र 2026-27 (अप्रैल से मार्च) के सभी महीनों की सेव रिपोर्ट एक जगह देखें व Excel डाउनलोड करें।</p>
-          <div class="text-xs font-bold text-blue-600 mt-3 flex items-center gap-1">नीचे तालिका देखें ↓</div>
-        </button>
-
-        <!-- Blank Form Print -->
-        <a href="mdm-form.html?print=blank" class="action-card block bg-white rounded-2xl p-5 border-2 border-emerald-100 hover:border-emerald-400 shadow-sm group">
-          <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm group-hover:scale-105 transition">📋</div>
-          <h3 class="text-base font-extrabold text-slate-900">Blank Form Print</h3>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">बिना नाम, बैंक विवरण व हस्ताक्षर वाला यूनिवर्सल ब्लैंक फॉर्म प्रिंट करें (किसी भी स्कूल हेतु)।</p>
-          <div class="text-xs font-bold text-emerald-600 mt-3 flex items-center gap-1">सीधे ब्लैंक फॉर्म खोलें →</div>
-        </a>
-
-        <!-- MDM Rates Settings -->
-        <button type="button" onclick="openRatesModal()" class="action-card text-left bg-white rounded-2xl p-5 border-2 border-amber-100 hover:border-amber-400 shadow-sm group w-full">
-          <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-3 shadow-sm group-hover:scale-105 transition">⚙️</div>
-          <h3 class="text-base font-extrabold text-slate-900">MDM Rates Settings</h3>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">सरकारी दर बदलने पर PS (₹6.78), UPS (₹10.17) और फल (₹4.00) की दर यहाँ से अपडेट करें।</p>
-          <div class="text-xs font-bold text-amber-600 mt-3 flex items-center gap-1">दर सेटिंग बदलें ✎</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. Month-Wise Report Table Section (FY 2026-27) -->
-    <section id="monthWiseSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <!-- Yearly Summary & Export Bar -->
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">वित्तीय वर्ष 2026-27 • महीनेवार MDM रिपोर्ट</h2>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs font-semibold text-slate-600">
-            <span>सेव माह: <b id="sumSavedCount" class="text-indigo-700">0 / 12</b></span>
-            <span>कुल छात्र (Grand Total): <b id="sumTotalStudents" class="text-blue-700">0</b></span>
-            <span>कुल परिवर्तन लागत: <b id="sumTotalAmount" class="text-emerald-700">₹ 0.00</b></span>
-            <span>कुल फल राशि: <b id="sumTotalFruit" class="text-amber-600">₹ 0.00</b></span>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="refreshDashboard()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition flex items-center gap-1.5">
-            🔄 डेटा रीफ्रेश करें
-          </button>
-          <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-            📥 Excel / CSV डाउनलोड करें
-          </button>
-        </div>
-      </div>
-
-      <!-- Responsive Table -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[780px]">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 text-xs font-bold border-b border-slate-200">
-              <th class="py-3 px-4">माह व वर्ष</th>
-              <th class="py-3 px-3 text-center">कुल भोजन दिवस</th>
-              <th class="py-3 px-3 text-center">प्राथमिक छात्र</th>
-              <th class="py-3 px-3 text-center">उच्च प्राथमिक छात्र</th>
-              <th class="py-3 px-3 text-center">कुल छात्र</th>
-              <th class="py-3 px-3 text-right">कुल परिवर्तन लागत (₹)</th>
-              <th class="py-3 px-3 text-right">फल / सप्लीमेंट्री (₹)</th>
-              <th class="py-3 px-3 text-center">स्थिति</th>
-              <th class="py-3 px-4 text-center">एक्शन</th>
-            </tr>
-          </thead>
-          <tbody id="monthTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-            <!-- Dynamically populated -->
-          </tbody>
-          <tfoot class="bg-amber-50/90 border-t-2 border-amber-200 font-extrabold text-xs sm:text-sm text-slate-900">
-            <tr>
-              <td class="py-3 px-4">सालाना योग (Grand Total)</td>
-              <td id="ftMealDays" class="py-3 px-3 text-center">0</td>
-              <td id="ftPrimary" class="py-3 px-3 text-center">0</td>
-              <td id="ftUpper" class="py-3 px-3 text-center">0</td>
-              <td id="ftTotalStudents" class="py-3 px-3 text-center text-blue-700">0</td>
-              <td id="ftTotalAmount" class="py-3 px-3 text-right text-emerald-700">₹ 0.00</td>
-              <td id="ftTotalExtra" class="py-3 px-3 text-right text-amber-700">₹ 0.00</td>
-              <td colspan="2" class="py-3 px-4 text-center text-[11px] text-slate-500">LocalStorage Backup</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 text-center py-3.5 text-xs font-medium mt-6">
-    Designed By- <span class="text-white font-bold">Mukesh Kumar</span> • UPS Chidrai Khas
+  <footer class="footer">
+    © 2026-27 उच्च प्राथमिक विद्यालय चिड़रई खास (ब्लॉक– जसराना, फिरोजाबाद) • Designed By Mukesh Kumar
   </footer>
+</div>
 
-  <!-- MDM Rates Settings Modal -->
-  <div id="ratesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-      <div class="bg-gradient-to-r from-[#123d63] to-indigo-700 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="text-base font-extrabold">⚙️ MDM Rates Settings (दर सेटिंग)</h3>
-        <button type="button" onclick="closeRatesModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">&times;</button>
+<!-- 2027 Holiday Modal -->
+<div class="modal-overlay" id="holModal" onclick="if(event.target===this) closeHolModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📅 उ०प्र० बेसिक शिक्षा परिषद — अवकाश तालिका 2027 (MDM हेतु)</h3>
+      <button class="modal-close" onclick="closeHolModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 8px;font-size:12px;color:#475569;font-weight:600">
+        ☀️ ग्रीष्मावकाश: <b>20 मई – 15 जून</b> &nbsp;|&nbsp; ❄️ शीतकालीन अवकाश: <b>31 दिसम्बर – 14 जनवरी</b> &nbsp;|&nbsp; पत्रांक: बे०शि०प०/21604-774/2026-27
+      </p>
+      <table class="m-table" style="min-width:500px">
+        <thead>
+          <tr><th>क्र.सं.</th><th class="left">अवकाश का नाम</th><th>तिथि</th><th>दिन</th></tr>
+        </thead>
+        <tbody id="holTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Rate Settings Modal -->
+<div class="modal-overlay" id="rateModal" onclick="if(event.target===this) closeRateModal()">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <h3>⚙️ MDM दर सेटिंग (Rates Settings)</h3>
+      <button class="modal-close" onclick="closeRateModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="fg">
+          <label>PS दर (₹)</label>
+          <input type="number" step="0.01" id="inpPsRate">
+        </div>
+        <div class="fg">
+          <label>UPS दर (₹)</label>
+          <input type="number" step="0.01" id="inpUpsRate">
+        </div>
+        <div class="fg">
+          <label>फल दर (₹)</label>
+          <input type="number" step="0.01" id="inpFruitRate">
+        </div>
       </div>
-      <div class="p-5 space-y-4">
-        <p class="text-xs text-slate-500">ये दरें आपके ब्राउज़र में सेव रहेंगी (<code>mdm_rates_config</code>) ताकि भविष्य में बदलने पर आसानी से अपडेट की जा सकें।</p>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">प्राथमिक (PS) परिवर्तन लागत दर (₹ प्रति छात्र)</label>
-          <input type="number" step="0.01" min="0" id="cfgRatePS" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">उच्च प्राथमिक (UPS) परिवर्तन लागत दर (₹ प्रति छात्र)</label>
-          <input type="number" step="0.01" min="0" id="cfgRateUPS" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">फल / अतिरिक्त पोषण दर (₹ प्रति छात्र)</label>
-          <input type="number" step="0.01" min="0" id="cfgRateExtra" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
-        <button type="button" onclick="resetDefaultRates()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100">डिफ़ॉल्ट करें</button>
-        <button type="button" onclick="closeRatesModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">रद्द करें</button>
-        <button type="button" onclick="saveRatesConfig()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">💾 सेव करें</button>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn btn-outline" onclick="closeRateModal()">रद्द करें</button>
+        <button class="btn btn-primary" onclick="saveRates()">सेव करें</button>
       </div>
     </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl"></div>
+</div>
 
 <script>
-  const RATES_KEY = "mdm_rates_config";
-  const DEFAULT_RATES = { ratePS: "6.78", rateUPS: "10.17", rateExtra: "4.00" };
+// Exact 26 Holidays from Basic Edu)_अवकाश 2027.pdf
+const HOLIDAYS_2027 = [
+  { no: 1, name: "मकर संक्रान्ति", date: "2027-01-14", displayDate: "14 जनवरी 2027", day: "गुरुवार" },
+  { no: 2, name: "गणतन्त्र दिवस / बसन्त पंचमी", date: "2027-01-26", displayDate: "26 जनवरी 2027", day: "मंगलवार" },
+  { no: 3, name: "संत रविदास जयन्ती", date: "2027-02-20", displayDate: "20 फरवरी 2027", day: "शनिवार" },
+  { no: 4, name: "महाशिवरात्रि", date: "2027-03-06", displayDate: "06 मार्च 2027", day: "शनिवार" },
+  { no: 5, name: "ईद-उल-फितर", date: "2027-03-10", displayDate: "10 मार्च 2027", day: "बुधवार" },
+  { no: 6, name: "होलिका दहन", date: "2027-03-22", displayDate: "22 मार्च 2027", day: "सोमवार" },
+  { no: 7, name: "होली", date: "2027-03-23", displayDate: "23 मार्च 2027", day: "मंगलवार" },
+  { no: 8, name: "गुड फ्राइडे", date: "2027-03-26", displayDate: "26 मार्च 2027", day: "शुक्रवार" },
+  { no: 9, name: "डॉ० भीमराव अम्बेडकर का जन्म दिवस", date: "2027-04-14", displayDate: "14 अप्रैल 2027", day: "बुधवार" },
+  { no: 10, name: "राम नवमी", date: "2027-04-15", displayDate: "15 अप्रैल 2027", day: "गुरुवार" },
+  { no: 11, name: "महावीर जयन्ती", date: "2027-04-19", displayDate: "19 अप्रैल 2027", day: "सोमवार" },
+  { no: 12, name: "ईदुज्जुहा (बकरीद)", date: "2027-05-17", displayDate: "17 मई 2027", day: "सोमवार" },
+  { no: 13, name: "बुद्ध पूर्णिमा", date: "2027-05-20", displayDate: "20 मई 2027", day: "गुरुवार" },
+  { no: 14, name: "मोहर्रम", date: "2027-06-16", displayDate: "16 जून 2027", day: "बुधवार" },
+  { no: 15, name: "स्वतन्त्रता दिवस / ईद-ए-मिलाद / बारावफात", date: "2027-08-15", displayDate: "15 अगस्त 2027", day: "रविवार" },
+  { no: 16, name: "रक्षाबन्धन", date: "2027-08-17", displayDate: "17 अगस्त 2027", day: "मंगलवार" },
+  { no: 17, name: "जन्माष्टमी", date: "2027-08-24", displayDate: "24 अगस्त 2027", day: "मंगलवार" },
+  { no: 18, name: "महात्मा गाँधी जयन्ती", date: "2027-10-02", displayDate: "02 अक्टूबर 2027", day: "शनिवार" },
+  { no: 19, name: "दशहरा (महानवमी)", date: "2027-10-08", displayDate: "08 अक्टूबर 2027", day: "शुक्रवार" },
+  { no: 20, name: "दशहरा (विजयदशमी)", date: "2027-10-09", displayDate: "09 अक्टूबर 2027", day: "शनिवार" },
+  { no: 21, name: "दीपावली", date: "2027-10-29", displayDate: "29 अक्टूबर 2027", day: "शुक्रवार" },
+  { no: 22, name: "गोवर्धन पूजा", date: "2027-10-30", displayDate: "30 अक्टूबर 2027", day: "शनिवार" },
+  { no: 23, name: "भैयादूज / चित्रगुप्त जयन्ती", date: "2027-10-31", displayDate: "31 अक्टूबर 2027", day: "रविवार" },
+  { no: 24, name: "गुरु नानक जयन्ती / कार्तिक पूर्णिमा", date: "2027-11-14", displayDate: "14 नवम्बर 2027", day: "रविवार" },
+  { no: 25, name: "हजरत अली का जन्म दिवस", date: "2027-12-12", displayDate: "12 दिसम्बर 2027", day: "रविवार" },
+  { no: 26, name: "क्रिसमस-डे", date: "2027-12-25", displayDate: "25 दिसम्बर 2027", day: "शनिवार" }
+];
 
-  // Financial Year 2026-27 (April 2026 to March 2027)
-  const FY_MONTHS = [
-    { m: 4,  y: 2026, name: "अप्रैल" },
-    { m: 5,  y: 2026, name: "मई" },
-    { m: 6,  y: 2026, name: "जून" },
-    { m: 7,  y: 2026, name: "जुलाई" },
-    { m: 8,  y: 2026, name: "अगस्त" },
-    { m: 9,  y: 2026, name: "सितम्बर" },
-    { m: 10, y: 2026, name: "अक्टूबर" },
-    { m: 11, y: 2026, name: "नवम्बर" },
-    { m: 12, y: 2026, name: "दिसम्बर" },
-    { m: 1,  y: 2027, name: "जनवरी" },
-    { m: 2,  y: 2027, name: "फरवरी" },
-    { m: 3,  y: 2027, name: "मार्च" }
-  ];
+// Session 2026-27 months (Apr 2026 to Mar 2027) + 2027 calendar months
+const MONTHS = [
+  { label: "अप्रैल 2026", y: 2026, m: 4 },
+  { label: "मई 2026", y: 2026, m: 5 },
+  { label: "जून 2026", y: 2026, m: 6 },
+  { label: "जुलाई 2026", y: 2026, m: 7 },
+  { label: "अगस्त 2026", y: 2026, m: 8 },
+  { label: "सितम्बर 2026", y: 2026, m: 9 },
+  { label: "अक्टूबर 2026", y: 2026, m: 10 },
+  { label: "नवम्बर 2026", y: 2026, m: 11 },
+  { label: "दिसम्बर 2026", y: 2026, m: 12 },
+  { label: "जनवरी 2027", y: 2027, m: 1 },
+  { label: "फरवरी 2027", y: 2027, m: 2 },
+  { label: "मार्च 2027", y: 2027, m: 3 }
+];
 
-  const MONTH_NAMES = ["","जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
+function getMonthStats(y, m){
+  const totalDays = new Date(y, m, 0).getDate();
+  let sundays = 0;
+  for(let d = 1; d <= totalDays; d++){
+    if(new Date(y, m - 1, d).getDay() === 0) sundays++;
+  }
+  const mm = String(m).padStart(2, "0");
+  const hols = HOLIDAYS_2027.filter(h => h.date.startsWith(`${y}-${mm}`));
+  // Avoid double counting if holiday falls on Sunday
+  const nonSunHols = hols.filter(h => new Date(h.date + "T00:00:00").getDay() !== 0).length;
+  const workDays = Math.max(0, totalDays - sundays - nonSunHols);
+  return { totalDays, sundays, hols, nonSunHols, workDays };
+}
 
-  let tableExportRows = [];
+function getRates(){
+  return {
+    ps: parseFloat(localStorage.getItem("mdm_ps_rate")) || 6.78,
+    ups: parseFloat(localStorage.getItem("mdm_ups_rate")) || 10.17,
+    fruit: parseFloat(localStorage.getItem("mdm_fruit_rate")) || 4.00
+  };
+}
 
-  function num(v) { return Number(v) || 0; }
-  function pad2(n) { return String(n).padStart(2, "0"); }
+function renderDashboard(){
+  const rates = getRates();
+  document.getElementById("kpiUpsRate").textContent = `₹${rates.ups.toFixed(2)}`;
+  document.getElementById("kpiFruitRate").textContent = `PS: ₹${rates.ps.toFixed(2)} | फल: ₹${rates.fruit.toFixed(2)}`;
 
-  function showToast(msg, ms = 2800) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.remove("hidden");
-    t.classList.add("flex");
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => {
-      t.classList.add("hidden");
-      t.classList.remove("flex");
-    }, ms);
+  const now = new Date();
+  const curStats = getMonthStats(now.getFullYear(), now.getMonth() + 1);
+  const hindiMonths = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
+  document.getElementById("kpiWorkDays").textContent = `${curStats.workDays} दिन`;
+  document.getElementById("kpiMonthName").textContent = `${hindiMonths[now.getMonth()]} ${now.getFullYear()} (कुल ${curStats.totalDays})`;
+  document.getElementById("kpiThisMonthHol").textContent = `इस माह अवकाश: ${curStats.hols.length}`;
+
+  // Next Holiday
+  const today = new Date(); today.setHours(0,0,0,0);
+  const next = HOLIDAYS_2027.find(h => new Date(h.date + "T00:00:00") >= today);
+  if(next){
+    document.getElementById("kpiNextHol").textContent = next.name;
+    document.getElementById("kpiNextHolDate").textContent = `${next.displayDate} (${next.day})`;
   }
 
-  function getRates() {
-    try {
-      const raw = localStorage.getItem(RATES_KEY);
-      if (!raw) return { ...DEFAULT_RATES };
-      const parsed = JSON.parse(raw);
-      return {
-        ratePS: parsed.ratePS || DEFAULT_RATES.ratePS,
-        rateUPS: parsed.rateUPS || DEFAULT_RATES.rateUPS,
-        rateExtra: parsed.rateExtra || DEFAULT_RATES.rateExtra
-      };
-    } catch (e) {
-      return { ...DEFAULT_RATES };
-    }
-  }
+  // MonthWise table
+  const tb = document.getElementById("monthWiseTbody");
+  tb.innerHTML = MONTHS.map(item => {
+    const st = getMonthStats(item.y, item.m);
+    const names = st.hols.length ? st.hols.map(h => h.name).join(", ") : "—";
+    const holBadge = st.hols.length ? `<span class="pill-hol">${st.hols.length} अवकाश</span>` : `0`;
+    return `<tr>
+      <td class="left">${item.label}</td>
+      <td>${st.totalDays}</td>
+      <td>${st.sundays}</td>
+      <td>${holBadge}</td>
+      <td><span class="pill-ok">${st.workDays} दिन</span></td>
+      <td class="left" style="font-weight:500;font-size:11.5px;color:#334155">${names}</td>
+      <td><a href="mdm-form.html?month=${item.m}&year=${item.y}" class="btn btn-primary" style="padding:4px 9px;font-size:11px;text-decoration:none">भरें →</a></td>
+    </tr>`;
+  }).join("");
+}
 
-  function renderRatesBadge() {
-    const r = getRates();
-    document.getElementById("ratesBadge").textContent =
-      `दर: PS ₹${num(r.ratePS).toFixed(2)} | UPS ₹${num(r.rateUPS).toFixed(2)} | फल ₹${num(r.rateExtra).toFixed(2)}`;
-  }
+function openHolModal(){
+  document.getElementById("holTbody").innerHTML = HOLIDAYS_2027.map(h => `
+    <tr>
+      <td>${h.no}</td>
+      <td class="left">${h.name}</td>
+      <td>${h.displayDate}</td>
+      <td>${h.day}</td>
+    </tr>
+  `).join("");
+  document.getElementById("holModal").classList.add("open");
+}
+function closeHolModal(){ document.getElementById("holModal").classList.remove("open"); }
 
-  function openRatesModal() {
-    const r = getRates();
-    document.getElementById("cfgRatePS").value = r.ratePS;
-    document.getElementById("cfgRateUPS").value = r.rateUPS;
-    document.getElementById("cfgRateExtra").value = r.rateExtra;
-    const m = document.getElementById("ratesModal");
-    m.classList.remove("hidden");
-    m.classList.add("flex");
-  }
+function openRateModal(){
+  const r = getRates();
+  document.getElementById("inpPsRate").value = r.ps;
+  document.getElementById("inpUpsRate").value = r.ups;
+  document.getElementById("inpFruitRate").value = r.fruit;
+  document.getElementById("rateModal").classList.add("open");
+}
+function closeRateModal(){ document.getElementById("rateModal").classList.remove("open"); }
+function saveRates(){
+  localStorage.setItem("mdm_ps_rate", document.getElementById("inpPsRate").value || "6.78");
+  localStorage.setItem("mdm_ups_rate", document.getElementById("inpUpsRate").value || "10.17");
+  localStorage.setItem("mdm_fruit_rate", document.getElementById("inpFruitRate").value || "4.00");
+  closeRateModal();
+  renderDashboard();
+}
 
-  function closeRatesModal() {
-    const m = document.getElementById("ratesModal");
-    m.classList.add("hidden");
-    m.classList.remove("flex");
-  }
-
-  function resetDefaultRates() {
-    document.getElementById("cfgRatePS").value = DEFAULT_RATES.ratePS;
-    document.getElementById("cfgRateUPS").value = DEFAULT_RATES.rateUPS;
-    document.getElementById("cfgRateExtra").value = DEFAULT_RATES.rateExtra;
-  }
-
-  function saveRatesConfig() {
-    const ps = document.getElementById("cfgRatePS").value.trim() || DEFAULT_RATES.ratePS;
-    const ups = document.getElementById("cfgRateUPS").value.trim() || DEFAULT_RATES.rateUPS;
-    const extra = document.getElementById("cfgRateExtra").value.trim() || DEFAULT_RATES.rateExtra;
-    localStorage.setItem(RATES_KEY, JSON.stringify({ ratePS: ps, rateUPS: ups, rateExtra: extra }));
-    renderRatesBadge();
-    closeRatesModal();
-    showToast("✅ MDM दर सेटिंग सेव हो गई!");
-  }
-
-  function scrollToReports() {
-    document.getElementById("monthWiseSection").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function getArchiveData(y, m) {
-    const key = `mdm_archive_${y}_${pad2(m)}`;
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function countMealDays(data) {
-    if (!data || !Array.isArray(data.rows)) return 0;
-    let count = 0;
-    data.rows.forEach(r => {
-      if (!r.holiday && (num(r.p) > 0 || num(r.up) > 0)) count++;
-    });
-    return count;
-  }
-
-  function loadDashboardData() {
-    const now = new Date();
-    const curM = now.getMonth() + 1;
-    const curY = now.getFullYear();
-    document.getElementById("currentMonthBadge").textContent = `${MONTH_NAMES[curM]} ${curY}`;
-
-    // Current Month KPIs
-    const curData = getArchiveData(curY, curM);
-    if (curData && curData.totals) {
-      const mealDays = countMealDays(curData);
-      const tp = num(curData.totals.tp);
-      const tu = num(curData.totals.tu);
-      const tt = num(curData.totals.tt) || (tp + tu);
-      const tvy = num(curData.totals.tvy);
-      const textra = num(curData.totals.textra);
-      const tadd = num(curData.totals.tadd);
-
-      document.getElementById("kpiMealDays").textContent = mealDays;
-      document.getElementById("kpiMealSub").textContent = `${MONTH_NAMES[curM]} ${curY} • सेव डेटा`;
-      document.getElementById("kpiStudents").textContent = tt;
-      document.getElementById("kpiStudentsSub").textContent = `PS: ${tp} | UPS: ${tu}`;
-      document.getElementById("kpiAmount").textContent = `₹ ${tvy.toFixed(2)}`;
-      document.getElementById("kpiFruit").textContent = `₹ ${textra.toFixed(2)}`;
-      document.getElementById("kpiSuppSub").textContent = `सप्लीमेंट्री: ₹ ${tadd.toFixed(2)}`;
-    } else {
-      document.getElementById("kpiMealDays").textContent = "0";
-      document.getElementById("kpiMealSub").textContent = `${MONTH_NAMES[curM]} ${curY} • अभी सेव नहीं`;
-      document.getElementById("kpiStudents").textContent = "0";
-      document.getElementById("kpiStudentsSub").textContent = "PS: 0 | UPS: 0";
-      document.getElementById("kpiAmount").textContent = "₹ 0.00";
-      document.getElementById("kpiFruit").textContent = "₹ 0.00";
-      document.getElementById("kpiSuppSub").textContent = "सप्लीमेंट्री: ₹ 0.00";
-    }
-
-    // Build Month-wise Table (FY 2026-27)
-    const tbody = document.getElementById("monthTableBody");
-    tbody.innerHTML = "";
-    tableExportRows = [];
-
-    let savedCount = 0;
-    let sumMealDays = 0, sumP = 0, sumU = 0, sumT = 0, sumAmt = 0, sumExtra = 0, sumFruitOnly = 0;
-
-    FY_MONTHS.forEach(item => {
-      const data = getArchiveData(item.y, item.m);
-      const isSaved = !!data;
-      const mealDays = isSaved ? countMealDays(data) : 0;
-      const tp = isSaved ? num(data.totals?.tp) : 0;
-      const tu = isSaved ? num(data.totals?.tu) : 0;
-      const tt = isSaved ? (num(data.totals?.tt) || (tp + tu)) : 0;
-      const tvy = isSaved ? num(data.totals?.tvy) : 0;
-      const textra = isSaved ? num(data.totals?.textra) : 0;
-      const tadd = isSaved ? num(data.totals?.tadd) : 0;
-      const combinedExtra = textra + tadd;
-
-      if (isSaved) {
-        savedCount++;
-        sumMealDays += mealDays;
-        sumP += tp;
-        sumU += tu;
-        sumT += tt;
-        sumAmt += tvy;
-        sumExtra += combinedExtra;
-        sumFruitOnly += textra;
-      }
-
-      tableExportRows.push({
-        monthYear: `${item.name} ${item.y}`,
-        mealDays, tp, tu, tt,
-        amount: tvy.toFixed(2),
-        fruit: textra.toFixed(2),
-        supp: tadd.toFixed(2),
-        combinedExtra: combinedExtra.toFixed(2),
-        status: isSaved ? "Saved" : "Pending"
-      });
-
-      const statusBadge = isSaved
-        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Saved</span>`
-        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">⏳ Pending</span>`;
-
-      const tr = document.createElement("tr");
-      tr.className = "hover:bg-blue-50/40 transition";
-      tr.innerHTML = `
-        <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${item.name} ${item.y}</td>
-        <td class="py-3 px-3 text-center font-semibold text-slate-700">${isSaved ? mealDays : "—"}</td>
-        <td class="py-3 px-3 text-center font-semibold text-slate-700">${isSaved ? tp : "—"}</td>
-        <td class="py-3 px-3 text-center font-semibold text-slate-700">${isSaved ? tu : "—"}</td>
-        <td class="py-3 px-3 text-center font-bold text-blue-700">${isSaved ? tt : "—"}</td>
-        <td class="py-3 px-3 text-right font-bold text-emerald-700 whitespace-nowrap">${isSaved ? "₹ " + tvy.toFixed(2) : "—"}</td>
-        <td class="py-3 px-3 text-right font-semibold text-amber-700 whitespace-nowrap">${isSaved ? "₹ " + combinedExtra.toFixed(2) : "—"}</td>
-        <td class="py-3 px-3 text-center">${statusBadge}</td>
-        <td class="py-3 px-4 text-center whitespace-nowrap">
-          <a href="mdm-form.html?month=${item.m}&year=${item.y}" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold ${isSaved ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'} transition">
-            ${isSaved ? 'देखें / एडिट करें' : '+ रिपोर्ट भरें'}
-          </a>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    // Update Summary & Footer
-    document.getElementById("sumSavedCount").textContent = `${savedCount} / 12`;
-    document.getElementById("sumTotalStudents").textContent = sumT;
-    document.getElementById("sumTotalAmount").textContent = `₹ ${sumAmt.toFixed(2)}`;
-    document.getElementById("sumTotalFruit").textContent = `₹ ${sumFruitOnly.toFixed(2)}`;
-
-    document.getElementById("ftMealDays").textContent = sumMealDays;
-    document.getElementById("ftPrimary").textContent = sumP;
-    document.getElementById("ftUpper").textContent = sumU;
-    document.getElementById("ftTotalStudents").textContent = sumT;
-    document.getElementById("ftTotalAmount").textContent = `₹ ${sumAmt.toFixed(2)}`;
-    document.getElementById("ftTotalExtra").textContent = `₹ ${sumExtra.toFixed(2)}`;
-  }
-
-  function refreshDashboard() {
-    renderRatesBadge();
-    loadDashboardData();
-    showToast("🔄 डेटा रीफ्रेश हो गया!");
-  }
-
-  function exportToCSV() {
-    if (!tableExportRows.length) return;
-    const headers = [
-      "माह व वर्ष",
-      "कुल भोजन दिवस",
-      "प्राथमिक छात्र",
-      "उच्च प्राथमिक छात्र",
-      "कुल छात्र",
-      "कुल परिवर्तन लागत (₹)",
-      "फल / अतिरिक्त पोषण (₹)",
-      "सप्लीमेंट्री न्यूट्रिशन (₹)",
-      "स्थिति"
-    ];
-    let csv = "\uFEFF" + headers.join(",") + "\n";
-    tableExportRows.forEach(r => {
-      csv += `"${r.monthYear}",${r.mealDays},${r.tp},${r.tu},${r.tt},${r.amount},${r.fruit},${r.supp},"${r.status}"\n`;
-    });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "MDM_Yearly_Summary_2026-27_UPS_Chidrai_Khas.csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("📥 Excel / CSV फ़ाइल डाउनलोड हो गई!");
-  }
-
-  // Initialize on load
-  document.addEventListener("DOMContentLoaded", () => {
-    renderRatesBadge();
-    loadDashboardData();
+function exportCSV(){
+  const rows = [["माह/वर्ष","कुल दिन","रविवार","घोषित अवकाश (2027)","अनुमानित MDM दिवस","मुख्य अवकाश"]];
+  MONTHS.forEach(item => {
+    const st = getMonthStats(item.y, item.m);
+    rows.push([item.label, st.totalDays, st.sundays, st.hols.length, st.workDays, `"${st.hols.map(h=>h.name).join('; ')}"`]);
   });
+  const csv = "﻿" + rows.map(r => r.join(",")).join("
+");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "MDM_MonthWise_2026-27_UPS_Chidrai_Khas.csv";
+  a.click();
+}
+
+// Save 2027 Holidays in localStorage so mdm-form.html can also auto-read them
+localStorage.setItem("ups_holidays_2027", JSON.stringify(HOLIDAYS_2027));
+renderDashboard();
 </script>
 </body>
 </html>
